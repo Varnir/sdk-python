@@ -1,0 +1,3118 @@
+{
+  "$comment": "Generated from @varnir/chain-client by generate.ts - do not hand-edit. The TypeScript client is the reference implementation; these pin the Python SDK to it.",
+  "toRawAmount": [
+    {
+      "amount": "1",
+      "decimals": 6,
+      "expected": "1000000"
+    },
+    {
+      "amount": "1.5",
+      "decimals": 6,
+      "expected": "1500000"
+    },
+    {
+      "amount": "0.000001",
+      "decimals": 6,
+      "expected": "1"
+    },
+    {
+      "amount": "1000000",
+      "decimals": 6,
+      "expected": "1000000000000"
+    },
+    {
+      "amount": "1",
+      "decimals": 18,
+      "expected": "1000000000000000000"
+    },
+    {
+      "amount": "0.000000000000000001",
+      "decimals": 18,
+      "expected": "1"
+    },
+    {
+      "amount": "1.5",
+      "decimals": 18,
+      "expected": "1500000000000000000"
+    },
+    {
+      "amount": "123456.789",
+      "decimals": 18,
+      "expected": "123456789000000000000000"
+    },
+    {
+      "amount": "5",
+      "decimals": 0,
+      "expected": "5"
+    },
+    {
+      "amount": ".5",
+      "decimals": 6,
+      "expected": "500000"
+    },
+    {
+      "amount": "1.500000",
+      "decimals": 6,
+      "expected": "1500000"
+    },
+    {
+      "amount": "1",
+      "decimals": 8,
+      "expected": "100000000"
+    },
+    {
+      "amount": "0.00000001",
+      "decimals": 8,
+      "expected": "1"
+    },
+    {
+      "amount": "0.12345678",
+      "decimals": 8,
+      "expected": "12345678"
+    },
+    {
+      "amount": "21000000",
+      "decimals": 8,
+      "expected": "2100000000000000"
+    },
+    {
+      "amount": "0.0001",
+      "decimals": 8,
+      "expected": "10000"
+    }
+  ],
+  "fromRawAmount": [
+    {
+      "raw": "1000000",
+      "decimals": 6,
+      "expected": "1"
+    },
+    {
+      "raw": "1500000",
+      "decimals": 6,
+      "expected": "1.5"
+    },
+    {
+      "raw": "1",
+      "decimals": 6,
+      "expected": "0.000001"
+    },
+    {
+      "raw": "1000000000000000000",
+      "decimals": 18,
+      "expected": "1"
+    },
+    {
+      "raw": "1",
+      "decimals": 18,
+      "expected": "0.000000000000000001"
+    },
+    {
+      "raw": "1500000000000000000",
+      "decimals": 18,
+      "expected": "1.5"
+    },
+    {
+      "raw": "42",
+      "decimals": 0,
+      "expected": "42"
+    },
+    {
+      "raw": "100000000",
+      "decimals": 8,
+      "expected": "1"
+    },
+    {
+      "raw": "1",
+      "decimals": 8,
+      "expected": "0.00000001"
+    },
+    {
+      "raw": "12345678",
+      "decimals": 8,
+      "expected": "0.12345678"
+    },
+    {
+      "raw": "2100000000000000",
+      "decimals": 8,
+      "expected": "21000000"
+    },
+    {
+      "raw": "10000",
+      "decimals": 8,
+      "expected": "0.0001"
+    }
+  ],
+  "chains": [
+    {
+      "alias": "sep",
+      "ledgerCode": "SEP",
+      "nativeDecimals": 18,
+      "nativeSymbol": "ETH",
+      "nativeSendGasReserve": "100000000000000"
+    },
+    {
+      "alias": "niles",
+      "ledgerCode": "TRX-NILE",
+      "nativeDecimals": 6,
+      "nativeSymbol": "TRX",
+      "nativeSendGasReserve": "1100000"
+    },
+    {
+      "alias": "tbnb",
+      "ledgerCode": "tBNB",
+      "nativeDecimals": 18,
+      "nativeSymbol": "BNB",
+      "nativeSendGasReserve": "500000000000000"
+    },
+    {
+      "alias": "base-sepolia",
+      "ledgerCode": "base-sepolia",
+      "nativeDecimals": 18,
+      "nativeSymbol": "ETH",
+      "nativeSendGasReserve": "720000000000000"
+    },
+    {
+      "alias": "arb-sepolia",
+      "ledgerCode": "arb-sepolia",
+      "nativeDecimals": 18,
+      "nativeSymbol": "ETH",
+      "nativeSendGasReserve": "1800000000000000"
+    },
+    {
+      "alias": "polygon-amoy",
+      "ledgerCode": "polygon-amoy",
+      "nativeDecimals": 18,
+      "nativeSymbol": "POL",
+      "nativeSendGasReserve": "24000000000000000"
+    },
+    {
+      "alias": "btc-signet",
+      "ledgerCode": "btc-signet",
+      "nativeDecimals": 8,
+      "nativeSymbol": "BTC",
+      "nativeSendGasReserve": "0"
+    }
+  ],
+  "toLedgerCode": [
+    {
+      "input": "sep",
+      "expected": "SEP"
+    },
+    {
+      "input": "niles",
+      "expected": "TRX-NILE"
+    },
+    {
+      "input": "tbnb",
+      "expected": "tBNB"
+    },
+    {
+      "input": "base-sepolia",
+      "expected": "base-sepolia"
+    },
+    {
+      "input": "arb-sepolia",
+      "expected": "arb-sepolia"
+    },
+    {
+      "input": "polygon-amoy",
+      "expected": "polygon-amoy"
+    },
+    {
+      "input": "SEP",
+      "expected": "SEP"
+    },
+    {
+      "input": "TRX-NILE",
+      "expected": "TRX-NILE"
+    },
+    {
+      "input": "tBNB",
+      "expected": "tBNB"
+    },
+    {
+      "input": "BASE-SEPOLIA",
+      "expected": "base-sepolia"
+    },
+    {
+      "input": "ARB-SEPOLIA",
+      "expected": "arb-sepolia"
+    },
+    {
+      "input": "POLYGON-AMOY",
+      "expected": "polygon-amoy"
+    },
+    {
+      "input": "nonsense",
+      "expected": "NONSENSE"
+    }
+  ],
+  "keyTypeAndIdentity": [
+    {
+      "publicKey": "0x02a1633cafcc01ebfb6d78e39f687a1f0995c62fc95f51ead10a02ee0be551b5dc",
+      "onWire": "0x02a1633cafcc01ebfb6d78e39f687a1f0995c62fc95f51ead10a02ee0be551b5dc",
+      "identity": "61b468b1e8dc361423d5a06f861c1c1ee1f5da2ab188d1104f4796859271f691"
+    },
+    {
+      "publicKey": "02a1633cafcc01ebfb6d78e39f687a1f0995c62fc95f51ead10a02ee0be551b5dc",
+      "onWire": "02a1633cafcc01ebfb6d78e39f687a1f0995c62fc95f51ead10a02ee0be551b5dc",
+      "identity": "c8022baa30072c45acb6ea8dc42db659a948a8d6407f646c164e07cc86d0cf1f"
+    },
+    {
+      "publicKey": "falcon-512:CZjkLNowmpwNPq6Gdm8npsW5AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "onWire": "CZjkLNowmpwNPq6Gdm8npsW5AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "identity": "6fdafdf15b8ba460160ad818e8047dbcfbcf425e283db2b7c93ee32a4060ef1f"
+    },
+    {
+      "publicKey": "ml-dsa-65:CYippHmRAkKGjS+nvJN/q4i8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "onWire": "CYippHmRAkKGjS+nvJN/q4i8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "identity": "6ebcccef882d6612a3faf4f903bcbd97f4986f2885f2f1713238df23a77f54ec"
+    }
+  ],
+  "signing": {
+    "privateKey": "0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d",
+    "publicKey": "0x02ba5734d8f7091719471e7f7ed6b9df170dc70cc661ca05e688601ad984f068b0",
+    "cases": [
+      {
+        "message": "{}",
+        "signature": "MEUCIQDKABzeDCVUIXki+sYLGw6Ct7kTcP46Q97jmBshhujmDQIgdBdWy8xA+2zb9h2eGtky6TNUCU+ng456ZSS3yEkEL9s="
+      },
+      {
+        "message": "{\"a\":1}",
+        "signature": "MEQCIAU3PHxKaRgUU5VwdSavFEs6zX+EHNPfI4RNGMgM/dSOAiAiWD8AjD4et7Pr1LWLk27CllGwEPHvvo2WeTfeslfIeQ=="
+      },
+      {
+        "message": "{\"name\":\"café\"}",
+        "signature": "MEQCIH6gJ2x/2+qrnN3A+ZBodv2rbmBmOPGoWmCPmZ/Krs2gAiAdO75jxC71Mv+XSMQqf5Halsrmf12vQ/zF/YczR3dBOQ=="
+      },
+      {
+        "message": "{\"quote\":\"he said \\\"hi\\\"\"}",
+        "signature": "MEQCIBbl0zr5LM0j0bPSe2VCztIroMdztoItRZ5FmUX1pqNOAiA+pazPEiP4+2Spyi12iuubSPPXz4NqeOCuXQwEJkv40Q=="
+      },
+      {
+        "message": "{\"$namespace\":\"varnir\",\"$contract\":\"onboard\",\"$i\":{\"otk\":{\"publicKey\":\"x\",\"type\":\"secp256k1\"}}}",
+        "signature": "MEQCIFZrwuwjh4kurE8IFEdZIFsYDQ2NGr/CWPFgtqY85m0EAiApIF9uA1mPArjMX4KSG5nkGmMMyOFu/Ln7d007x8VrFA=="
+      }
+    ]
+  },
+  "txShapes": [
+    {
+      "name": "onboard",
+      "canonical": "{\"$contract\":\"onboardcontract\",\"$namespace\":\"varnir\",\"$i\":{\"otk\":{\"publicKey\":\"0xabc\",\"type\":\"secp256k1\"}},\"$expire\":1800000000000}"
+    },
+    {
+      "name": "send-with-to",
+      "canonical": "{\"$contract\":\"transfercontract\",\"$namespace\":\"varnir\",\"$entry\":\"sign\",\"$i\":{\"owner\":{\"$stream\":\"3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256\",\"network\":\"TRX-NILE\",\"token\":\"#native\",\"amount\":\"1000000\",\"to\":\"TSC9KBw\"}},\"$r\":{},\"$expire\":1800000000000}"
+    },
+    {
+      "name": "send-without-to",
+      "canonical": "{\"$contract\":\"transfercontract\",\"$namespace\":\"varnir\",\"$entry\":\"sign\",\"$i\":{\"owner\":{\"$stream\":\"3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256\",\"network\":\"TRX-NILE\",\"token\":\"#native\",\"amount\":\"1000000\"}},\"$r\":{},\"$expire\":1800000000000}"
+    },
+    {
+      "name": "transfer-on-ledger",
+      "canonical": "{\"$contract\":\"transfercontract\",\"$namespace\":\"varnir\",\"$entry\":\"transfer\",\"$i\":{\"owner\":{\"$stream\":\"3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256\",\"network\":\"TRX-NILE\",\"token\":\"#native\",\"amount\":\"1000000\"}},\"$o\":{\"to\":{\"$stream\":\"deadbeef\"}},\"$expire\":1800000000000}"
+    },
+    {
+      "name": "transfer-on-ledger-with-wallet",
+      "canonical": "{\"$contract\":\"transfercontract\",\"$namespace\":\"varnir\",\"$entry\":\"transfer\",\"$i\":{\"owner\":{\"$stream\":\"3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256\",\"network\":\"TRX-NILE\",\"token\":\"#native\",\"amount\":\"1000000\",\"toAddress\":\"0xresolvable\"}},\"$o\":{\"to\":{\"$stream\":\"deadbeef\",\"wallet\":\"W\"}},\"$expire\":1800000000000}"
+    },
+    {
+      "name": "key-change",
+      "canonical": "{\"$contract\":\"keyscontract\",\"$namespace\":\"varnir\",\"$i\":{\"owner\":{\"$stream\":\"3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256\",\"add\":{\"public\":\"0xabc\",\"type\":\"secp256k1\"}}},\"$expire\":1800000000000}"
+    }
+  ],
+  "classifyRejectionMessage": [
+    {
+      "message": "Part-Balance to low : 0",
+      "expected": "INSUFFICIENT_BALANCE"
+    },
+    {
+      "message": "Stake permission denied",
+      "expected": "NOT_OWNER"
+    },
+    {
+      "message": "Approved Already",
+      "expected": "ALREADY_SETTLED"
+    },
+    {
+      "message": "Voided Already",
+      "expected": "ALREADY_SETTLED"
+    },
+    {
+      "message": "Proposal Voided",
+      "expected": "ALREADY_SETTLED"
+    },
+    {
+      "message": "Proposal Expired",
+      "expected": "EXPIRED"
+    },
+    {
+      "message": "Input Signature Expired",
+      "expected": "EXPIRED"
+    },
+    {
+      "message": "Output Signature Expired",
+      "expected": "EXPIRED"
+    },
+    {
+      "message": "Input Signature Incorrect",
+      "expected": "CONTRACT_REJECTED"
+    },
+    {
+      "message": "Stream Name Exists",
+      "expected": "ALREADY_SETTLED"
+    },
+    {
+      "message": "POLICY_PER_TX_EXCEEDED",
+      "expected": "POLICY_PER_TX_EXCEEDED"
+    },
+    {
+      "message": "POLICY_ASSET_DENIED",
+      "expected": "POLICY_ASSET_DENIED"
+    },
+    {
+      "message": "POLICY_RECIPIENT_DENIED",
+      "expected": "POLICY_RECIPIENT_DENIED"
+    },
+    {
+      "message": "POLICY_PERIOD_CAP_EXCEEDED",
+      "expected": "POLICY_PERIOD_CAP_EXCEEDED"
+    },
+    {
+      "message": "POLICY_COSIGN_REQUIRED",
+      "expected": "POLICY_COSIGN_REQUIRED"
+    },
+    {
+      "message": "Off-ledger key: no fund authority",
+      "expected": "NOT_OWNER"
+    },
+    {
+      "message": "This key does not have the 'invoices:create' permission.",
+      "expected": "SCOPE_DENIED"
+    },
+    {
+      "message": "Order has expired",
+      "expected": "EXPIRED"
+    },
+    {
+      "message": "Not a proposal",
+      "expected": "NOT_FOUND"
+    },
+    {
+      "message": "Proposal Mismatched",
+      "expected": "NOT_FOUND"
+    },
+    {
+      "message": "Missing proposal to void",
+      "expected": "VALIDATION"
+    },
+    {
+      "message": "No authority to void this proposal",
+      "expected": "NOT_OWNER"
+    },
+    {
+      "message": "abc is not a treasury proposal on this network.",
+      "expected": "NOT_FOUND"
+    },
+    {
+      "message": "This key's expiry could not be read, so it cannot be used.",
+      "expected": "EXPIRED"
+    },
+    {
+      "message": "Cannot verify your own proposal",
+      "expected": "TREASURY_GATED"
+    },
+    {
+      "message": "A verifier key cannot raise transfers",
+      "expected": "TREASURY_GATED"
+    },
+    {
+      "message": "Something nobody has ever seen",
+      "expected": "CONTRACT_REJECTED"
+    },
+    {
+      "message": "Repeat payment: identical to ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff at 2026-09-25T10:00:00.000Z. Send again with repeat:true if intended.",
+      "expected": "REPEAT_PAYMENT"
+    },
+    {
+      "message": "Repeat override needs the owner key",
+      "expected": "NOT_OWNER"
+    },
+    {
+      "message": "Invalid repeat flag",
+      "expected": "VALIDATION"
+    },
+    {
+      "message": "Invalid payment ref",
+      "expected": "VALIDATION"
+    }
+  ],
+  "repeatRefusals": [
+    {
+      "message": "Repeat payment: identical to ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff at 2026-09-25T10:00:00.000Z. Send again with repeat:true if intended.",
+      "prior": {
+        "priorUmid": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "priorAt": "2026-09-25T10:00:00.000Z"
+      }
+    },
+    {
+      "message": "Varnir.CryptoTransfer: Repeat payment: identical to umid-1 at 2026-01-02T03:04:05Z. Send again with repeat:true if intended.",
+      "prior": {
+        "priorUmid": "umid-1",
+        "priorAt": "2026-01-02T03:04:05Z"
+      }
+    },
+    {
+      "message": "Part-Balance to low : 0 < 1",
+      "prior": null
+    },
+    {
+      "message": "REPEAT PAYMENT: IDENTICAL TO umid-lc AT 2026-09-25t10:00:00.5z. Send again with repeat:true if intended.",
+      "prior": {
+        "priorUmid": "umid-lc",
+        "priorAt": "2026-09-25t10:00:00.5z"
+      }
+    }
+  ],
+  "signedMessages": {
+    "prefix": "\u0019Varnir Signed Message:\n",
+    "maxBytes": 2048,
+    "privateKey": "0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d",
+    "publicKey": "0x02ba5734d8f7091719471e7f7ed6b9df170dc70cc661ca05e688601ad984f068b0",
+    "sign": [
+      {
+        "message": "hello",
+        "text": "\u0019Varnir Signed Message:\n5hello",
+        "signature": "MEQCIDqP6nZBVulf0we54qsYW6wR0BYJTg5JxydJ8yPt5hiGAiAquV9HLF1+Qee7DYFBc2naI0w2598C29figxqCuZXVMQ=="
+      },
+      {
+        "message": "I control this wallet.\nnonce: 42",
+        "text": "\u0019Varnir Signed Message:\n32I control this wallet.\nnonce: 42",
+        "signature": "MEUCIQDh8z7wmiHjJhuJ795cz6Mf12uYOLsxtVP+2qqdcrrC7wIgJA3g+H04aAs9kgrXsjEAHbTpwqwcFi0u/olxNcWWifo="
+      },
+      {
+        "message": "naïve café ✓",
+        "text": "\u0019Varnir Signed Message:\n16naïve café ✓",
+        "signature": "MEUCIQDPsBmUXYU6U+tVuqKTohv89ux0PrOW4MhIlAsTX6atCQIgMXcjlZBiH6vMI4StgK62KzaYVFLM+xjPfSvIH041SNs="
+      },
+      {
+        "message": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "text": "\u0019Varnir Signed Message:\n2048xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "signature": "MEUCIQDc+bbG+wNGzpaqLd1sYpITjR7jyjTlnY1IykkpI2+i3gIgUKxpPXw+69j7o2wLGfxWcRmniyFc8puCFtj+TSZ46Ko="
+      }
+    ],
+    "refuse": [
+      {
+        "message": "",
+        "problem": "Enter a message to sign."
+      },
+      {
+        "message": "   ",
+        "problem": "Enter a message to sign."
+      },
+      {
+        "message": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "problem": "A signed message can be at most 2048 bytes."
+      },
+      {
+        "message": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "problem": "A signed message can be at most 2048 bytes."
+      }
+    ],
+    "verify": [
+      {
+        "message": "hello",
+        "signature": "MEQCIDqP6nZBVulf0we54qsYW6wR0BYJTg5JxydJ8yPt5hiGAiAquV9HLF1+Qee7DYFBc2naI0w2598C29figxqCuZXVMQ==",
+        "publicKey": "0x02ba5734d8f7091719471e7f7ed6b9df170dc70cc661ca05e688601ad984f068b0",
+        "expected": true
+      },
+      {
+        "message": "hello ",
+        "signature": "MEQCIDqP6nZBVulf0we54qsYW6wR0BYJTg5JxydJ8yPt5hiGAiAquV9HLF1+Qee7DYFBc2naI0w2598C29figxqCuZXVMQ==",
+        "publicKey": "0x02ba5734d8f7091719471e7f7ed6b9df170dc70cc661ca05e688601ad984f068b0",
+        "expected": false
+      },
+      {
+        "message": "hello",
+        "signature": "MEQCIDqP6nZBVulf0we54qsYW6wR0BYJTg5JxydJ8yPt5hiGAiAquV9HLF1+Qee7DYFBc2naI0w2598C29figxqCuZXVAAAA",
+        "publicKey": "0x02ba5734d8f7091719471e7f7ed6b9df170dc70cc661ca05e688601ad984f068b0",
+        "expected": false
+      },
+      {
+        "message": "hello",
+        "signature": " MEQCIDqP6nZBVulf0we54qsYW6wR0BYJTg5JxydJ8yPt5hiGAiAquV9HLF1+Qee7DYFBc2naI0w2598C29figxqCuZXVMQ== ",
+        "publicKey": " 0x02ba5734d8f7091719471e7f7ed6b9df170dc70cc661ca05e688601ad984f068b0 ",
+        "expected": true
+      },
+      {
+        "message": "hello",
+        "signature": "MEQCIDqP6nZBVulf0we54qsYW6wR0BYJTg5JxydJ8yPt5hiGAiAquV9HLF1+Qee7DYFBc2naI0w2598C29figxqCuZXVMQ==",
+        "publicKey": "0x02466d7fcae563e5cb09a0d1870bb580344804617879a14949cf22285f1bae3f27",
+        "expected": false
+      },
+      {
+        "message": "hello",
+        "signature": "not base64!",
+        "publicKey": "0x02ba5734d8f7091719471e7f7ed6b9df170dc70cc661ca05e688601ad984f068b0",
+        "expected": false
+      },
+      {
+        "message": "",
+        "signature": "MEQCIDqP6nZBVulf0we54qsYW6wR0BYJTg5JxydJ8yPt5hiGAiAquV9HLF1+Qee7DYFBc2naI0w2598C29figxqCuZXVMQ==",
+        "publicKey": "0x02ba5734d8f7091719471e7f7ed6b9df170dc70cc661ca05e688601ad984f068b0",
+        "expected": false
+      }
+    ]
+  },
+  "findLookalike": [
+    {
+      "name": "EVM strong: same first 3 and last 4",
+      "network": "sep",
+      "candidate": "0x123fffffffffffffffffffffffffffffffff5678",
+      "trusted": [
+        "0x1234567890abcdef1234567890abcdef12345678"
+      ],
+      "expected": {
+        "of": "0x1234567890abcdef1234567890abcdef12345678",
+        "level": "strong",
+        "start": 3,
+        "end": 4
+      }
+    },
+    {
+      "name": "EVM case-insensitive: upper-case lookalike still strong",
+      "network": "sep",
+      "candidate": "0x123FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF5678",
+      "trusted": [
+        "0x1234567890abcdef1234567890abcdef12345678"
+      ],
+      "expected": {
+        "of": "0x1234567890abcdef1234567890abcdef12345678",
+        "level": "strong",
+        "start": 3,
+        "end": 4
+      }
+    },
+    {
+      "name": "EVM identical (different case) is the same address, not a lookalike",
+      "network": "sep",
+      "candidate": "0x1234567890ABCDEF1234567890ABCDEF12345678",
+      "trusted": [
+        "0x1234567890abcdef1234567890abcdef12345678"
+      ],
+      "expected": null
+    },
+    {
+      "name": "EVM 3+3 is only weak",
+      "network": "sep",
+      "candidate": "0x123fffffffffffffffffffffffffffffffffe678",
+      "trusted": [
+        "0x1234567890abcdef1234567890abcdef12345678"
+      ],
+      "expected": {
+        "of": "0x1234567890abcdef1234567890abcdef12345678",
+        "level": "weak",
+        "start": 3,
+        "end": 3
+      }
+    },
+    {
+      "name": "EVM 2+4 is only weak",
+      "network": "sep",
+      "candidate": "0x12efffffffffffffffffffffffffffffffff5678",
+      "trusted": [
+        "0x1234567890abcdef1234567890abcdef12345678"
+      ],
+      "expected": {
+        "of": "0x1234567890abcdef1234567890abcdef12345678",
+        "level": "weak",
+        "start": 2,
+        "end": 4
+      }
+    },
+    {
+      "name": "EVM 2+1 is nothing",
+      "network": "sep",
+      "candidate": "0x12efffffffffffffffffffffffffffffffffeee8",
+      "trusted": [
+        "0x1234567890abcdef1234567890abcdef12345678"
+      ],
+      "expected": null
+    },
+    {
+      "name": "EVM first 3 only is nothing",
+      "network": "sep",
+      "candidate": "0x123fffffffffffffffffffffffffffffffffabcd",
+      "trusted": [
+        "0x1234567890abcdef1234567890abcdef12345678"
+      ],
+      "expected": null
+    },
+    {
+      "name": "EVM picks the strongest of several",
+      "network": "sep",
+      "candidate": "0x123fffffffffffffffffffffffffffffffff5678",
+      "trusted": [
+        "0x12eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa5678",
+        "0x1234567890abcdef1234567890abcdef12345678"
+      ],
+      "expected": {
+        "of": "0x1234567890abcdef1234567890abcdef12345678",
+        "level": "strong",
+        "start": 3,
+        "end": 4
+      }
+    },
+    {
+      "name": "a candidate equal to ANY known address is known, not a lookalike",
+      "network": "sep",
+      "candidate": "0x1234567890abcdef1234567890abcdef12345678",
+      "trusted": [
+        "0x123fffffffffffffffffffffffffffffffff5678",
+        "0x1234567890abcdef1234567890abcdef12345678"
+      ],
+      "expected": null
+    },
+    {
+      "name": "Tron strong",
+      "network": "niles",
+      "candidate": "TJRaxxxxxxxxxxxxxxxxxxxxxxxxxxRTv8",
+      "trusted": [
+        "TJRabPrwbZy45sbavfcjinPJC18kjpRTv8"
+      ],
+      "expected": {
+        "of": "TJRabPrwbZy45sbavfcjinPJC18kjpRTv8",
+        "level": "strong",
+        "start": 3,
+        "end": 4
+      }
+    },
+    {
+      "name": "Tron: a case-only change inside the matched ends is still caught (a person can't tell JRA from JRa): strong",
+      "network": "niles",
+      "candidate": "TJRAxxxxxxxxxxxxxxxxxxxxxxxxxxRTv8",
+      "trusted": [
+        "TJRabPrwbZy45sbavfcjinPJC18kjpRTv8"
+      ],
+      "expected": {
+        "of": "TJRabPrwbZy45sbavfcjinPJC18kjpRTv8",
+        "level": "strong",
+        "start": 3,
+        "end": 4
+      }
+    },
+    {
+      "name": "Tron identical is known",
+      "network": "niles",
+      "candidate": "TJRabPrwbZy45sbavfcjinPJC18kjpRTv8",
+      "trusted": [
+        "TJRabPrwbZy45sbavfcjinPJC18kjpRTv8"
+      ],
+      "expected": null
+    },
+    {
+      "name": "bech32 strong (the leading tb1q is not counted)",
+      "network": "btc-signet",
+      "candidate": "tb1q0jjqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqtnty",
+      "trusted": [
+        "tb1q0jj03gj0xpnj654wjec0k7sr806g4j98y5tnty"
+      ],
+      "expected": {
+        "of": "tb1q0jj03gj0xpnj654wjec0k7sr806g4j98y5tnty",
+        "level": "strong",
+        "start": 3,
+        "end": 4
+      }
+    },
+    {
+      "name": "bech32 all-uppercase still matches (case-insensitive)",
+      "network": "btc-signet",
+      "candidate": "TB1Q0JJQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQTNTY",
+      "trusted": [
+        "tb1q0jj03gj0xpnj654wjec0k7sr806g4j98y5tnty"
+      ],
+      "expected": {
+        "of": "tb1q0jj03gj0xpnj654wjec0k7sr806g4j98y5tnty",
+        "level": "strong",
+        "start": 3,
+        "end": 4
+      }
+    },
+    {
+      "name": "bech32 sharing only the tb1q prefix is nothing",
+      "network": "btc-signet",
+      "candidate": "tb1qaaaaqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqzzzz",
+      "trusted": [
+        "tb1q0jj03gj0xpnj654wjec0k7sr806g4j98y5tnty"
+      ],
+      "expected": null
+    },
+    {
+      "name": "bech32 mixed case is not a valid address: nothing",
+      "network": "btc-signet",
+      "candidate": "tb1q0jJqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqtnty",
+      "trusted": [
+        "tb1q0jj03gj0xpnj654wjec0k7sr806g4j98y5tnty"
+      ],
+      "expected": null
+    },
+    {
+      "name": "legacy Bitcoin strong",
+      "network": "btc-signet",
+      "candidate": "mipcxxxxxxxxxxxxxxxxxxxxxxxxxxJRfn",
+      "trusted": [
+        "mipcBbFg9gMiCh81Kj8tqqdgoZub1ZJRfn"
+      ],
+      "expected": {
+        "of": "mipcBbFg9gMiCh81Kj8tqqdgoZub1ZJRfn",
+        "level": "strong",
+        "start": 3,
+        "end": 4
+      }
+    },
+    {
+      "name": "kinds never meet: a Tron candidate against an EVM-only known list",
+      "network": "niles",
+      "candidate": "TJRaxxxxxxxxxxxxxxxxxxxxxxxxxxRTv8",
+      "trusted": [
+        "0x1234567890abcdef1234567890abcdef12345678"
+      ],
+      "expected": null
+    },
+    {
+      "name": "an address of the wrong kind for the network is nothing",
+      "network": "sep",
+      "candidate": "TJRabPrwbZy45sbavfcjinPJC18kjpRTv8",
+      "trusted": [
+        "0x1234567890abcdef1234567890abcdef12345678"
+      ],
+      "expected": null
+    },
+    {
+      "name": "garbage is nothing",
+      "network": "sep",
+      "candidate": "not an address",
+      "trusted": [
+        "0x1234567890abcdef1234567890abcdef12345678"
+      ],
+      "expected": null
+    },
+    {
+      "name": "unknown network is nothing",
+      "network": "no-such-chain",
+      "candidate": "0x1234567890abcdef1234567890abcdef12345678",
+      "trusted": [
+        "0x1234567890abcdef1234567890abcdef12345678"
+      ],
+      "expected": null
+    },
+    {
+      "name": "invalid known entries are skipped",
+      "network": "sep",
+      "candidate": "0x123fffffffffffffffffffffffffffffffff5678",
+      "trusted": [
+        "junk",
+        "",
+        "0x1234567890abcdef1234567890abcdef12345678"
+      ],
+      "expected": {
+        "of": "0x1234567890abcdef1234567890abcdef12345678",
+        "level": "strong",
+        "start": 3,
+        "end": 4
+      }
+    },
+    {
+      "name": "no known addresses: nothing",
+      "network": "sep",
+      "candidate": "0x1234567890abcdef1234567890abcdef12345678",
+      "trusted": [],
+      "expected": null
+    },
+    {
+      "name": "an inbound-only attacker address is the CANDIDATE, checked against what the user paid: strong",
+      "network": "sep",
+      "candidate": "0x123fffffffffffffffffffffffffffffffff5678",
+      "trusted": [
+        "0x1234567890abcdef1234567890abcdef12345678"
+      ],
+      "expected": {
+        "of": "0x1234567890abcdef1234567890abcdef12345678",
+        "level": "strong",
+        "start": 3,
+        "end": 4
+      }
+    },
+    {
+      "name": "paying the real trusted address is clean (the attacker's dust address is never in the trusted list)",
+      "network": "sep",
+      "candidate": "0x1234567890abcdef1234567890abcdef12345678",
+      "trusted": [
+        "0x1234567890abcdef1234567890abcdef12345678"
+      ],
+      "expected": null
+    },
+    {
+      "name": "Tron: case-only change at the very end (v8 vs V8) is still strong",
+      "network": "niles",
+      "candidate": "TJRaxxxxxxxxxxxxxxxxxxxxxxxxxxRTV8",
+      "trusted": [
+        "TJRabPrwbZy45sbavfcjinPJC18kjpRTv8"
+      ],
+      "expected": {
+        "of": "TJRabPrwbZy45sbavfcjinPJC18kjpRTv8",
+        "level": "strong",
+        "start": 3,
+        "end": 4
+      }
+    },
+    {
+      "name": "Tron: the same address with only a case change is NOT the same address (strong, whole part)",
+      "network": "niles",
+      "candidate": "TJRAbPrwbZy45sbavfcjinPJC18kjpRTv8",
+      "trusted": [
+        "TJRabPrwbZy45sbavfcjinPJC18kjpRTv8"
+      ],
+      "expected": {
+        "of": "TJRabPrwbZy45sbavfcjinPJC18kjpRTv8",
+        "level": "strong",
+        "start": 33,
+        "end": 0
+      }
+    },
+    {
+      "name": "taproot (58 data characters) trusted, P2WPKH-length candidate sharing 3 + 4: caught across different lengths",
+      "network": "btc-signet",
+      "candidate": "tb1q0jjqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqtnty",
+      "trusted": [
+        "tb1p0jjzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzztnty"
+      ],
+      "expected": {
+        "of": "tb1p0jjzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzztnty",
+        "level": "strong",
+        "start": 3,
+        "end": 4
+      }
+    },
+    {
+      "name": "same compared part, different witness letter (tb1q vs tb1p): not the same address, strong",
+      "network": "btc-signet",
+      "candidate": "tb1qabcdabcdabcdabcdabcdabcdabcdabcdabcdab",
+      "trusted": [
+        "tb1pabcdabcdabcdabcdabcdabcdabcdabcdabcdab"
+      ],
+      "expected": {
+        "of": "tb1pabcdabcdabcdabcdabcdabcdabcdabcdabcdab",
+        "level": "strong",
+        "start": 38,
+        "end": 0
+      }
+    },
+    {
+      "name": "only the start matches, 6 characters: weak",
+      "network": "sep",
+      "candidate": "0x123456ffffffffffffffffffffffffffffffffff",
+      "trusted": [
+        "0x1234567890abcdef1234567890abcdef12345678"
+      ],
+      "expected": {
+        "of": "0x1234567890abcdef1234567890abcdef12345678",
+        "level": "weak",
+        "start": 6,
+        "end": 0
+      }
+    },
+    {
+      "name": "only the end matches, 6 characters: weak",
+      "network": "sep",
+      "candidate": "0xffffffffffffffffffffffffffffffffff345678",
+      "trusted": [
+        "0x1234567890abcdef1234567890abcdef12345678"
+      ],
+      "expected": {
+        "of": "0x1234567890abcdef1234567890abcdef12345678",
+        "level": "weak",
+        "start": 0,
+        "end": 6
+      }
+    },
+    {
+      "name": "5 characters at one end alone is nothing",
+      "network": "sep",
+      "candidate": "0x12345fffffffffffffffffffffffffffffffffff",
+      "trusted": [
+        "0x1234567890abcdef1234567890abcdef12345678"
+      ],
+      "expected": null
+    }
+  ],
+  "payoutStatus": [
+    {
+      "input": {
+        "status": "pending",
+        "kind": null
+      },
+      "expected": {
+        "tone": "pending",
+        "label": "Pending",
+        "detail": null,
+        "final": false
+      }
+    },
+    {
+      "input": {
+        "status": "pending",
+        "kind": "withdrawal"
+      },
+      "expected": {
+        "tone": "pending",
+        "label": "Pending",
+        "detail": null,
+        "final": false
+      }
+    },
+    {
+      "input": {
+        "status": "pending",
+        "kind": "transfer"
+      },
+      "expected": {
+        "tone": "pending",
+        "label": "Pending",
+        "detail": null,
+        "final": false
+      }
+    },
+    {
+      "input": {
+        "status": "pending",
+        "kind": "withdrawal",
+        "outcome": "sent"
+      },
+      "expected": {
+        "tone": "confirmed",
+        "label": "Confirmed",
+        "detail": null,
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "pending",
+        "kind": "withdrawal",
+        "outcome": "failed-on-chain"
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed — refunded",
+        "detail": "The payout was included on chain but failed. The full amount was refunded to your balance and Varnir covered the network fee. Recorded on the ledger.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "pending",
+        "kind": "withdrawal",
+        "outcome": "failed-before-inclusion"
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed — refunded",
+        "detail": "The payout never made it into a block (cancelled or expired). The full amount was refunded to your balance. Recorded on the ledger.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "pending",
+        "kind": "withdrawal",
+        "outcome": "unknown-future-value"
+      },
+      "expected": {
+        "tone": "pending",
+        "label": "Pending",
+        "detail": null,
+        "final": false
+      }
+    },
+    {
+      "input": {
+        "status": "pending",
+        "kind": "withdrawal",
+        "hold": "held"
+      },
+      "expected": {
+        "tone": "held",
+        "label": "Held",
+        "detail": "The first payment to a new recipient waits 24 hours. Nothing has been sent yet.",
+        "final": false
+      }
+    },
+    {
+      "input": {
+        "status": "pending",
+        "kind": "withdrawal",
+        "hold": "released"
+      },
+      "expected": {
+        "tone": "pending",
+        "label": "Pending",
+        "detail": null,
+        "final": false
+      }
+    },
+    {
+      "input": {
+        "status": "pending",
+        "kind": "withdrawal",
+        "hold": "released-early"
+      },
+      "expected": {
+        "tone": "pending",
+        "label": "Pending",
+        "detail": null,
+        "final": false
+      }
+    },
+    {
+      "input": {
+        "status": "pending",
+        "kind": "withdrawal",
+        "hold": "cancelled"
+      },
+      "expected": {
+        "tone": "cancelled",
+        "label": "Cancelled",
+        "detail": "Cancelled while held. Nothing was sent.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "confirmed",
+        "kind": null
+      },
+      "expected": {
+        "tone": "confirmed",
+        "label": "Confirmed",
+        "detail": null,
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "confirmed",
+        "kind": "withdrawal"
+      },
+      "expected": {
+        "tone": "confirmed",
+        "label": "Confirmed",
+        "detail": null,
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "confirmed",
+        "kind": "transfer"
+      },
+      "expected": {
+        "tone": "confirmed",
+        "label": "Confirmed",
+        "detail": null,
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "confirmed",
+        "kind": "withdrawal",
+        "outcome": "sent"
+      },
+      "expected": {
+        "tone": "confirmed",
+        "label": "Confirmed",
+        "detail": null,
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "confirmed",
+        "kind": "withdrawal",
+        "outcome": "failed-on-chain"
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed — refunded",
+        "detail": "The payout was included on chain but failed. The full amount was refunded to your balance and Varnir covered the network fee. Recorded on the ledger.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "confirmed",
+        "kind": "withdrawal",
+        "outcome": "failed-before-inclusion"
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed — refunded",
+        "detail": "The payout never made it into a block (cancelled or expired). The full amount was refunded to your balance. Recorded on the ledger.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "confirmed",
+        "kind": "withdrawal",
+        "outcome": "unknown-future-value"
+      },
+      "expected": {
+        "tone": "confirmed",
+        "label": "Confirmed",
+        "detail": null,
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "confirmed",
+        "kind": "withdrawal",
+        "hold": "held"
+      },
+      "expected": {
+        "tone": "held",
+        "label": "Held",
+        "detail": "The first payment to a new recipient waits 24 hours. Nothing has been sent yet.",
+        "final": false
+      }
+    },
+    {
+      "input": {
+        "status": "confirmed",
+        "kind": "withdrawal",
+        "hold": "released"
+      },
+      "expected": {
+        "tone": "confirmed",
+        "label": "Confirmed",
+        "detail": null,
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "confirmed",
+        "kind": "withdrawal",
+        "hold": "released-early"
+      },
+      "expected": {
+        "tone": "confirmed",
+        "label": "Confirmed",
+        "detail": null,
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "confirmed",
+        "kind": "withdrawal",
+        "hold": "cancelled"
+      },
+      "expected": {
+        "tone": "cancelled",
+        "label": "Cancelled",
+        "detail": "Cancelled while held. Nothing was sent.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "failed",
+        "kind": null
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed",
+        "detail": null,
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "failed",
+        "kind": "withdrawal"
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed — refunded",
+        "detail": "The payout failed and the full amount was refunded.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "failed",
+        "kind": "transfer"
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed",
+        "detail": null,
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "failed",
+        "kind": "withdrawal",
+        "outcome": "sent"
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed — refunded",
+        "detail": "The payout failed and the full amount was refunded.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "failed",
+        "kind": "withdrawal",
+        "outcome": "failed-on-chain"
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed — refunded",
+        "detail": "The payout was included on chain but failed. The full amount was refunded to your balance and Varnir covered the network fee. Recorded on the ledger.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "failed",
+        "kind": "withdrawal",
+        "outcome": "failed-before-inclusion"
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed — refunded",
+        "detail": "The payout never made it into a block (cancelled or expired). The full amount was refunded to your balance. Recorded on the ledger.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "failed",
+        "kind": "withdrawal",
+        "outcome": "unknown-future-value"
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed — refunded",
+        "detail": "The payout failed and the full amount was refunded.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "failed",
+        "kind": "withdrawal",
+        "hold": "held"
+      },
+      "expected": {
+        "tone": "held",
+        "label": "Held",
+        "detail": "The first payment to a new recipient waits 24 hours. Nothing has been sent yet.",
+        "final": false
+      }
+    },
+    {
+      "input": {
+        "status": "failed",
+        "kind": "withdrawal",
+        "hold": "released"
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed — refunded",
+        "detail": "The payout failed and the full amount was refunded.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "failed",
+        "kind": "withdrawal",
+        "hold": "released-early"
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed — refunded",
+        "detail": "The payout failed and the full amount was refunded.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "failed",
+        "kind": "withdrawal",
+        "hold": "cancelled"
+      },
+      "expected": {
+        "tone": "cancelled",
+        "label": "Cancelled",
+        "detail": "Cancelled while held. Nothing was sent.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "confirmed",
+        "kind": "withdrawal",
+        "outcome": "failed-on-chain",
+        "hold": "held"
+      },
+      "expected": {
+        "tone": "held",
+        "label": "Held",
+        "detail": "The first payment to a new recipient waits 24 hours. Nothing has been sent yet.",
+        "final": false
+      }
+    },
+    {
+      "input": {
+        "status": "pending",
+        "kind": "withdrawal",
+        "refundAt": "10:20 UTC"
+      },
+      "expected": {
+        "tone": "held",
+        "label": "Awaiting refund",
+        "detail": "The network refused this send to the recipient address (for example, a contract that does not accept coin sends). Varnir keeps re-checking it; if it is still refused at 10:20 UTC, the full amount is refunded to your balance automatically.",
+        "final": false
+      }
+    },
+    {
+      "input": {
+        "status": "pending",
+        "kind": "withdrawal",
+        "outcome": "sent",
+        "refundAt": "10:20 UTC"
+      },
+      "expected": {
+        "tone": "confirmed",
+        "label": "Confirmed",
+        "detail": null,
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "pending",
+        "kind": "withdrawal",
+        "outcome": "failed-on-chain",
+        "refundAt": "10:20 UTC"
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed — refunded",
+        "detail": "The network refused this send to the recipient address (for example, a contract that does not accept coin sends), so the full amount was refunded to your balance and Varnir covered any network fee. Recorded on the ledger.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "pending",
+        "kind": "withdrawal",
+        "outcome": "failed-before-inclusion",
+        "refundAt": "10:20 UTC"
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed — refunded",
+        "detail": "The network refused this send to the recipient address (for example, a contract that does not accept coin sends), so the full amount was refunded to your balance and Varnir covered any network fee. Recorded on the ledger.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "confirmed",
+        "kind": "withdrawal",
+        "refundAt": "10:20 UTC"
+      },
+      "expected": {
+        "tone": "confirmed",
+        "label": "Confirmed",
+        "detail": null,
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "confirmed",
+        "kind": "withdrawal",
+        "outcome": "sent",
+        "refundAt": "10:20 UTC"
+      },
+      "expected": {
+        "tone": "confirmed",
+        "label": "Confirmed",
+        "detail": null,
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "confirmed",
+        "kind": "withdrawal",
+        "outcome": "failed-on-chain",
+        "refundAt": "10:20 UTC"
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed — refunded",
+        "detail": "The network refused this send to the recipient address (for example, a contract that does not accept coin sends), so the full amount was refunded to your balance and Varnir covered any network fee. Recorded on the ledger.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "confirmed",
+        "kind": "withdrawal",
+        "outcome": "failed-before-inclusion",
+        "refundAt": "10:20 UTC"
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed — refunded",
+        "detail": "The network refused this send to the recipient address (for example, a contract that does not accept coin sends), so the full amount was refunded to your balance and Varnir covered any network fee. Recorded on the ledger.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "failed",
+        "kind": "withdrawal",
+        "refundAt": "10:20 UTC"
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed — refunded",
+        "detail": "The network refused this send to the recipient address (for example, a contract that does not accept coin sends), so the full amount was refunded to your balance and Varnir covered any network fee. Recorded on the ledger.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "failed",
+        "kind": "withdrawal",
+        "outcome": "sent",
+        "refundAt": "10:20 UTC"
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed — refunded",
+        "detail": "The network refused this send to the recipient address (for example, a contract that does not accept coin sends), so the full amount was refunded to your balance and Varnir covered any network fee. Recorded on the ledger.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "failed",
+        "kind": "withdrawal",
+        "outcome": "failed-on-chain",
+        "refundAt": "10:20 UTC"
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed — refunded",
+        "detail": "The network refused this send to the recipient address (for example, a contract that does not accept coin sends), so the full amount was refunded to your balance and Varnir covered any network fee. Recorded on the ledger.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "failed",
+        "kind": "withdrawal",
+        "outcome": "failed-before-inclusion",
+        "refundAt": "10:20 UTC"
+      },
+      "expected": {
+        "tone": "failed",
+        "label": "Failed — refunded",
+        "detail": "The network refused this send to the recipient address (for example, a contract that does not accept coin sends), so the full amount was refunded to your balance and Varnir covered any network fee. Recorded on the ledger.",
+        "final": true
+      }
+    },
+    {
+      "input": {
+        "status": "pending",
+        "kind": "withdrawal",
+        "hold": "held",
+        "refundAt": "10:20 UTC"
+      },
+      "expected": {
+        "tone": "held",
+        "label": "Held",
+        "detail": "The first payment to a new recipient waits 24 hours. Nothing has been sent yet.",
+        "final": false
+      }
+    },
+    {
+      "input": {
+        "status": "pending",
+        "kind": "withdrawal",
+        "refundAt": null
+      },
+      "expected": {
+        "tone": "pending",
+        "label": "Pending",
+        "detail": null,
+        "final": false
+      }
+    }
+  ],
+  "parsePlanLimit": [
+    {
+      "body": null,
+      "expected": null
+    },
+    {
+      "body": "plan_limit",
+      "expected": null
+    },
+    {
+      "body": {
+        "error": "something else"
+      },
+      "expected": null
+    },
+    {
+      "body": {
+        "code": "plan_limit",
+        "limit": "standardWallets",
+        "planId": "free",
+        "count": 3,
+        "cap": 3,
+        "network": "sep"
+      },
+      "expected": {
+        "code": "plan_limit",
+        "limit": "standardWallets",
+        "planId": "free",
+        "planName": "Free",
+        "count": 3,
+        "cap": 3,
+        "network": "sep",
+        "error": "The Free plan allows 3 Standard wallets on SEP, and this account has 3."
+      }
+    },
+    {
+      "body": {
+        "code": "plan_limit",
+        "limit": "advancedWallets",
+        "planId": "lite",
+        "count": 0,
+        "cap": 0
+      },
+      "expected": {
+        "code": "plan_limit",
+        "limit": "advancedWallets",
+        "planId": "lite",
+        "planName": "Lite",
+        "count": 0,
+        "cap": 0,
+        "error": "Advanced (MPC-TSS) wallets are not included in the Lite plan."
+      }
+    },
+    {
+      "body": {
+        "code": "plan_limit",
+        "limit": "advancedWallets",
+        "planId": "hobbyist",
+        "count": 2,
+        "cap": 2,
+        "network": "niles"
+      },
+      "expected": {
+        "code": "plan_limit",
+        "limit": "advancedWallets",
+        "planId": "hobbyist",
+        "planName": "Hobbyist",
+        "count": 2,
+        "cap": 2,
+        "network": "niles",
+        "error": "The Hobbyist plan allows 2 Advanced wallets on NILES, and this account has 2."
+      }
+    },
+    {
+      "body": {
+        "code": "plan_limit",
+        "limit": "pendingInvoices",
+        "planId": "trader",
+        "count": 1,
+        "cap": 1,
+        "error": "server words are ignored"
+      },
+      "expected": {
+        "code": "plan_limit",
+        "limit": "pendingInvoices",
+        "planId": "trader",
+        "planName": "Trader",
+        "count": 1,
+        "cap": 1,
+        "error": "The Trader plan allows 1 pending invoice, and this account has 1. An invoice stops counting once it is paid, cancelled or expired."
+      }
+    },
+    {
+      "body": {
+        "code": "plan_limit",
+        "limit": "openOrders",
+        "planId": "free",
+        "count": 5,
+        "cap": 5
+      },
+      "expected": {
+        "code": "plan_limit",
+        "limit": "openOrders",
+        "planId": "free",
+        "planName": "Free",
+        "count": 5,
+        "cap": 5,
+        "error": "The Free plan allows 5 open orders on the book, and this account has 5. Cancel one, or wait for one to fill or expire."
+      }
+    },
+    {
+      "body": {
+        "code": "plan_limit",
+        "limit": "csvExport",
+        "planId": "custom-acme",
+        "planName": "Acme Desk Pro",
+        "count": 0,
+        "cap": 0
+      },
+      "expected": {
+        "code": "plan_limit",
+        "limit": "csvExport",
+        "planId": "custom-acme",
+        "planName": "Acme Desk Pro",
+        "count": 0,
+        "cap": 0,
+        "error": "CSV export is not included in the Acme Desk Pro plan."
+      }
+    },
+    {
+      "body": {
+        "code": "plan_limit",
+        "limit": "standardWallets",
+        "planId": "free",
+        "count": 26,
+        "cap": 25,
+        "network": "tbnb",
+        "over": true
+      },
+      "expected": {
+        "code": "plan_limit",
+        "limit": "standardWallets",
+        "planId": "free",
+        "planName": "Free",
+        "count": 26,
+        "cap": 25,
+        "network": "tbnb",
+        "over": true,
+        "error": "The Free plan allows 25 Standard wallets on TBNB, and this account has 26. New wallets, invoices and orders are paused while it has more than that. Deposits and withdrawals keep working."
+      }
+    },
+    {
+      "body": {
+        "code": "plan_limit",
+        "limit": "advancedWallets",
+        "planId": "lite",
+        "count": 3,
+        "cap": 1,
+        "over": true
+      },
+      "expected": {
+        "code": "plan_limit",
+        "limit": "advancedWallets",
+        "planId": "lite",
+        "planName": "Lite",
+        "count": 3,
+        "cap": 1,
+        "over": true,
+        "error": "The Lite plan allows 1 Advanced wallet, and this account has 3. New wallets, invoices and orders are paused while it has more than that. Deposits and withdrawals keep working."
+      }
+    },
+    {
+      "body": {
+        "code": "plan_limit",
+        "limit": "openOrders",
+        "planId": "free",
+        "count": 5,
+        "cap": 5,
+        "stale": true
+      },
+      "expected": {
+        "code": "plan_limit",
+        "limit": "openOrders",
+        "planId": "free",
+        "planName": "Free",
+        "count": 5,
+        "cap": 5,
+        "stale": true,
+        "error": "This account's plan couldn't be checked just now, so the Free plan's limits were applied. Try again shortly."
+      }
+    },
+    {
+      "body": {
+        "code": "plan_limit",
+        "limit": "openOrders",
+        "planId": "unknown-plan",
+        "count": 1,
+        "cap": 1
+      },
+      "expected": {
+        "code": "plan_limit",
+        "limit": "openOrders",
+        "planId": "unknown-plan",
+        "planName": "current",
+        "count": 1,
+        "cap": 1,
+        "error": "The current plan allows 1 open order on the book, and this account has 1. Cancel one, or wait for one to fill or expire."
+      }
+    },
+    {
+      "body": {
+        "code": "plan_limit",
+        "limit": "openOrders",
+        "planId": "x",
+        "planName": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "count": 1,
+        "cap": 1
+      },
+      "expected": {
+        "code": "plan_limit",
+        "limit": "openOrders",
+        "planId": "x",
+        "planName": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "count": 1,
+        "cap": 1,
+        "error": "The NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN plan allows 1 open order on the book, and this account has 1. Cancel one, or wait for one to fill or expire."
+      }
+    },
+    {
+      "body": {
+        "code": "plan_limit",
+        "limit": "nonsense",
+        "planId": "free",
+        "count": 1,
+        "cap": 1
+      },
+      "expected": null
+    },
+    {
+      "body": {
+        "code": "plan_limit",
+        "limit": "openOrders",
+        "planId": "",
+        "count": 1,
+        "cap": 1
+      },
+      "expected": null
+    },
+    {
+      "body": {
+        "code": "plan_limit",
+        "limit": "openOrders",
+        "planId": "free",
+        "count": "1",
+        "cap": 1
+      },
+      "expected": null
+    }
+  ],
+  "advancedOfferedOn": [
+    {
+      "network": "sep",
+      "environment": "testnet",
+      "expected": true
+    },
+    {
+      "network": "sep",
+      "environment": "production",
+      "expected": false
+    },
+    {
+      "network": "eth",
+      "environment": "testnet",
+      "expected": true
+    },
+    {
+      "network": "eth",
+      "environment": "production",
+      "expected": false
+    },
+    {
+      "network": "niles",
+      "environment": "testnet",
+      "expected": true
+    },
+    {
+      "network": "niles",
+      "environment": "production",
+      "expected": false
+    },
+    {
+      "network": "shasta",
+      "environment": "testnet",
+      "expected": true
+    },
+    {
+      "network": "shasta",
+      "environment": "production",
+      "expected": false
+    },
+    {
+      "network": "trx",
+      "environment": "testnet",
+      "expected": true
+    },
+    {
+      "network": "trx",
+      "environment": "production",
+      "expected": false
+    },
+    {
+      "network": "bnb",
+      "environment": "testnet",
+      "expected": true
+    },
+    {
+      "network": "bnb",
+      "environment": "production",
+      "expected": false
+    },
+    {
+      "network": "tbnb",
+      "environment": "testnet",
+      "expected": true
+    },
+    {
+      "network": "tbnb",
+      "environment": "production",
+      "expected": false
+    },
+    {
+      "network": "sol",
+      "environment": "testnet",
+      "expected": false
+    },
+    {
+      "network": "sol",
+      "environment": "production",
+      "expected": false
+    },
+    {
+      "network": "soldev",
+      "environment": "testnet",
+      "expected": false
+    },
+    {
+      "network": "soldev",
+      "environment": "production",
+      "expected": false
+    },
+    {
+      "network": "base-sepolia",
+      "environment": "testnet",
+      "expected": true
+    },
+    {
+      "network": "base-sepolia",
+      "environment": "production",
+      "expected": false
+    },
+    {
+      "network": "arb-sepolia",
+      "environment": "testnet",
+      "expected": true
+    },
+    {
+      "network": "arb-sepolia",
+      "environment": "production",
+      "expected": false
+    },
+    {
+      "network": "polygon-amoy",
+      "environment": "testnet",
+      "expected": true
+    },
+    {
+      "network": "polygon-amoy",
+      "environment": "production",
+      "expected": false
+    },
+    {
+      "network": "base",
+      "environment": "testnet",
+      "expected": true
+    },
+    {
+      "network": "base",
+      "environment": "production",
+      "expected": false
+    },
+    {
+      "network": "arb",
+      "environment": "testnet",
+      "expected": true
+    },
+    {
+      "network": "arb",
+      "environment": "production",
+      "expected": false
+    },
+    {
+      "network": "polygon",
+      "environment": "testnet",
+      "expected": true
+    },
+    {
+      "network": "polygon",
+      "environment": "production",
+      "expected": false
+    },
+    {
+      "network": "btc-testnet4",
+      "environment": "testnet",
+      "expected": true
+    },
+    {
+      "network": "btc-testnet4",
+      "environment": "production",
+      "expected": false
+    },
+    {
+      "network": "btc-signet",
+      "environment": "testnet",
+      "expected": true
+    },
+    {
+      "network": "btc-signet",
+      "environment": "production",
+      "expected": false
+    },
+    {
+      "network": "TRX-NILE",
+      "environment": "testnet",
+      "expected": true
+    },
+    {
+      "network": "TRX-NILE",
+      "environment": "production",
+      "expected": false
+    },
+    {
+      "network": "SEP",
+      "environment": "testnet",
+      "expected": true
+    },
+    {
+      "network": "SEP",
+      "environment": "production",
+      "expected": false
+    },
+    {
+      "network": "sol-devnet",
+      "environment": "testnet",
+      "expected": false
+    },
+    {
+      "network": "sol-devnet",
+      "environment": "production",
+      "expected": false
+    },
+    {
+      "network": "nonsense",
+      "environment": "testnet",
+      "expected": false
+    },
+    {
+      "network": "nonsense",
+      "environment": "production",
+      "expected": false
+    }
+  ],
+  "marketsAccessMessage": [
+    {
+      "fields": {
+        "operator": "Acme & Co.'s Desk",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "identity": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "nonce": "n-1",
+        "at": 1762905600000
+      },
+      "action": "join",
+      "expected": "Markets access: join\nJoin Acme & Co.'s Desk markets and show my activity on its scanner.\ntenant: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nidentity: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nnonce: n-1\ntime: 1762905600000"
+    },
+    {
+      "fields": {
+        "operator": "Acme & Co.'s Desk",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "identity": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "nonce": "n-1",
+        "at": 1762905600000
+      },
+      "action": "leave",
+      "expected": "Markets access: leave\nLeave Acme & Co.'s Desk markets: stop showing my activity on its scanner.\ntenant: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nidentity: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nnonce: n-1\ntime: 1762905600000"
+    }
+  ],
+  "membershipMasterOf": [
+    {
+      "tm": null,
+      "expected": null
+    },
+    {
+      "tm": "x",
+      "expected": null
+    },
+    {
+      "tm": [],
+      "expected": null
+    },
+    {
+      "tm": {
+        "h": "h",
+        "issued": 1,
+        "expires": 2
+      },
+      "expected": null
+    },
+    {
+      "tm": {
+        "h": "h",
+        "m": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "tm": {
+        "h": "h",
+        "m": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "expected": null
+    },
+    {
+      "tm": {
+        "h": "h",
+        "m": "abc"
+      },
+      "expected": null
+    },
+    {
+      "tm": {
+        "h": "h",
+        "m": 7
+      },
+      "expected": null
+    }
+  ],
+  "orderNeedsApproval": [
+    {
+      "name": "no treasury, no policy",
+      "state": {},
+      "key": {
+        "stake": 80
+      },
+      "give": {
+        "network": "TRX-NILE",
+        "token": "#native",
+        "amount": "1500000"
+      },
+      "expected": false
+    },
+    {
+      "name": "treasury, owner key",
+      "state": {
+        "hasTreasury": true,
+        "requiresTreasury": "0"
+      },
+      "key": {
+        "stake": 100
+      },
+      "give": {
+        "network": "TRX-NILE",
+        "token": "#native",
+        "amount": "1500000"
+      },
+      "expected": false
+    },
+    {
+      "name": "treasury \"0\" (always)",
+      "state": {
+        "hasTreasury": true,
+        "requiresTreasury": "0"
+      },
+      "key": {
+        "stake": 80
+      },
+      "give": {
+        "network": "TRX-NILE",
+        "token": "#native",
+        "amount": "1500000"
+      },
+      "expected": true
+    },
+    {
+      "name": "treasury missing (always)",
+      "state": {
+        "hasTreasury": true
+      },
+      "key": {
+        "stake": 80
+      },
+      "give": {
+        "network": "TRX-NILE",
+        "token": "#native",
+        "amount": "1500000"
+      },
+      "expected": true
+    },
+    {
+      "name": "treasury \"-1\" (never)",
+      "state": {
+        "hasTreasury": true,
+        "requiresTreasury": "-1"
+      },
+      "key": {
+        "stake": 80
+      },
+      "give": {
+        "network": "TRX-NILE",
+        "token": "#native",
+        "amount": "1500000"
+      },
+      "expected": false
+    },
+    {
+      "name": "treasury below amount",
+      "state": {
+        "hasTreasury": true,
+        "requiresTreasury": "1000000"
+      },
+      "key": {
+        "stake": 80
+      },
+      "give": {
+        "network": "TRX-NILE",
+        "token": "#native",
+        "amount": "1500000"
+      },
+      "expected": true
+    },
+    {
+      "name": "treasury at amount",
+      "state": {
+        "hasTreasury": true,
+        "requiresTreasury": "1500000"
+      },
+      "key": {
+        "stake": 80
+      },
+      "give": {
+        "network": "TRX-NILE",
+        "token": "#native",
+        "amount": "1500000"
+      },
+      "expected": false
+    },
+    {
+      "name": "treasury unreadable",
+      "state": {
+        "hasTreasury": true,
+        "requiresTreasury": "abc"
+      },
+      "key": {
+        "stake": 80
+      },
+      "give": {
+        "network": "TRX-NILE",
+        "token": "#native",
+        "amount": "1500000"
+      },
+      "expected": true
+    },
+    {
+      "name": "treasury per asset match",
+      "state": {
+        "hasTreasury": true,
+        "requiresTreasury": {
+          "TRX-NILE.#native": "2000000"
+        }
+      },
+      "key": {
+        "stake": 80
+      },
+      "give": {
+        "network": "TRX-NILE",
+        "token": "#native",
+        "amount": "1500000"
+      },
+      "expected": false
+    },
+    {
+      "name": "treasury per asset other",
+      "state": {
+        "hasTreasury": true,
+        "requiresTreasury": {
+          "SEP.#native": "2000000"
+        }
+      },
+      "key": {
+        "stake": 80
+      },
+      "give": {
+        "network": "TRX-NILE",
+        "token": "#native",
+        "amount": "1500000"
+      },
+      "expected": true
+    },
+    {
+      "name": "coSignOver below",
+      "state": {},
+      "key": {
+        "stake": 80,
+        "policy": {
+          "coSignOver": "1000000"
+        }
+      },
+      "give": {
+        "network": "TRX-NILE",
+        "token": "#native",
+        "amount": "1500000"
+      },
+      "expected": true
+    },
+    {
+      "name": "coSignOver equal",
+      "state": {},
+      "key": {
+        "stake": 80,
+        "policy": {
+          "coSignOver": "1500000"
+        }
+      },
+      "give": {
+        "network": "TRX-NILE",
+        "token": "#native",
+        "amount": "1500000"
+      },
+      "expected": false
+    },
+    {
+      "name": "coSignOver negative (off)",
+      "state": {},
+      "key": {
+        "stake": 80,
+        "policy": {
+          "coSignOver": "-1"
+        }
+      },
+      "give": {
+        "network": "TRX-NILE",
+        "token": "#native",
+        "amount": "1500000"
+      },
+      "expected": false
+    },
+    {
+      "name": "coSignOver zero",
+      "state": {},
+      "key": {
+        "stake": 80,
+        "policy": {
+          "coSignOver": "0"
+        }
+      },
+      "give": {
+        "network": "TRX-NILE",
+        "token": "#native",
+        "amount": "1500000"
+      },
+      "expected": true
+    },
+    {
+      "name": "rule beats top-level (case-insensitive key)",
+      "state": {},
+      "key": {
+        "stake": 80,
+        "policy": {
+          "coSignOver": "0",
+          "rules": {
+            "trx-nile:#NATIVE": {
+              "coSignOver": "9000000"
+            }
+          }
+        }
+      },
+      "give": {
+        "network": "TRX-NILE",
+        "token": "#native",
+        "amount": "1500000"
+      },
+      "expected": false
+    },
+    {
+      "name": "rule without coSignOver falls back",
+      "state": {},
+      "key": {
+        "stake": 80,
+        "policy": {
+          "coSignOver": "1",
+          "rules": {
+            "TRX-NILE:#native": {}
+          }
+        }
+      },
+      "give": {
+        "network": "TRX-NILE",
+        "token": "#native",
+        "amount": "1500000"
+      },
+      "expected": true
+    },
+    {
+      "name": "owner key still bound by its policy",
+      "state": {
+        "hasTreasury": true
+      },
+      "key": {
+        "stake": 100,
+        "policy": {
+          "coSignOver": "1"
+        }
+      },
+      "give": {
+        "network": "TRX-NILE",
+        "token": "#native",
+        "amount": "1500000"
+      },
+      "expected": true
+    },
+    {
+      "name": "coSignOver unreadable",
+      "state": {},
+      "key": {
+        "stake": 80,
+        "policy": {
+          "coSignOver": "abc"
+        }
+      },
+      "give": {
+        "network": "TRX-NILE",
+        "token": "#native",
+        "amount": "1500000"
+      },
+      "expected": false
+    },
+    {
+      "name": "null state",
+      "state": null,
+      "key": {
+        "stake": 80
+      },
+      "give": {
+        "network": "TRX-NILE",
+        "token": "#native",
+        "amount": "1500000"
+      },
+      "expected": false
+    }
+  ],
+  "recoveryIds": [
+    {
+      "publicKey": "0x02a1633cafcc01ebfb6d78e39f687a1f0995c62fc95f51ead10a02ee0be551b5dc",
+      "recordId": "a5af43dd640bd1f0d1b000216df85fe79cf5554f0b80ef84d720c4ccdc0e674b",
+      "newIdentity": "61b468b1e8dc361423d5a06f861c1c1ee1f5da2ab188d1104f4796859271f691"
+    },
+    {
+      "publicKey": "02a1633cafcc01ebfb6d78e39f687a1f0995c62fc95f51ead10a02ee0be551b5dc",
+      "recordId": "78fdeaec0f0e65b347261d71b7a38f0da1d80298986e45085d2198970097a5da",
+      "newIdentity": "c8022baa30072c45acb6ea8dc42db659a948a8d6407f646c164e07cc86d0cf1f"
+    },
+    {
+      "publicKey": "falcon-512:CZjkLNowmpwNPq6Gdm8npsW5AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "recordId": "6421b9e73393215a819eb2ec1bf617306f9a246937446883bb00d728e71f8dc3",
+      "newIdentity": "6fdafdf15b8ba460160ad818e8047dbcfbcf425e283db2b7c93ee32a4060ef1f"
+    },
+    {
+      "publicKey": "ml-dsa-65:CYippHmRAkKGjS+nvJN/q4i8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "recordId": "cea362905ec651457a3a258f9cdd3f6344eaf851eaa63c6791616794d891ab54",
+      "newIdentity": "6ebcccef882d6612a3faf4f903bcbd97f4986f2885f2f1713238df23a77f54ec"
+    },
+    {
+      "publicKey": "0x02ba5734d8f7091719471e7f7ed6b9df170dc70cc661ca05e688601ad984f068b0",
+      "recordId": "cb560bbeedd1041b7bb907fca715e02ae108ddbf54c15c5ed387545ac0cc183b",
+      "newIdentity": "e5ff0e83a236f1fcda2e020f690735621c42c8caf9f2736c560ad76742bf2472"
+    }
+  ],
+  "withdrawalHold": {
+    "now": "2026-11-12T00:00:00.000Z",
+    "constants": {
+      "holdMs": 86400000,
+      "disableDelayMs": 86400000,
+      "maxAttempts": 5,
+      "codePattern": "^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{16}$"
+    },
+    "withdrawalHoldKey": [
+      {
+        "network": "TRX-NILE",
+        "address": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+        "expected": "niles:TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH"
+      },
+      {
+        "network": "niles",
+        "address": " TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH ",
+        "expected": "niles:TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH"
+      },
+      {
+        "network": "SEP",
+        "address": "0xAbCdEf0123456789abcdef0123456789ABCDEF01",
+        "expected": "sep:0xabcdef0123456789abcdef0123456789abcdef01"
+      },
+      {
+        "network": "trx-shasta",
+        "address": "TX",
+        "expected": "shasta:TX"
+      },
+      {
+        "network": "tBNB",
+        "address": "0xabc",
+        "expected": "tbnb:0xabc"
+      }
+    ],
+    "ledgerHoldKey": [
+      {
+        "identity": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "expected": "ledger:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "identity": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "expected": "ledger:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    ],
+    "holdKeyNetwork": [
+      {
+        "network": "TRX-NILE",
+        "expected": "niles"
+      },
+      {
+        "network": "niles",
+        "expected": "niles"
+      },
+      {
+        "network": "TRX-SHASTA",
+        "expected": "shasta"
+      },
+      {
+        "network": "shasta",
+        "expected": "shasta"
+      },
+      {
+        "network": "SEP",
+        "expected": "sep"
+      },
+      {
+        "network": "tBNB",
+        "expected": "tbnb"
+      }
+    ],
+    "code": [
+      {
+        "code": "ABCD-EFGH-JKMN-PQRS",
+        "normalised": "ABCDEFGHJKMNPQRS",
+        "plausible": true
+      },
+      {
+        "code": "abcd efgh jkmn pqrs",
+        "normalised": "ABCDEFGHJKMNPQRS",
+        "plausible": true
+      },
+      {
+        "code": "ABCDEFGHJKMNPQR",
+        "normalised": "ABCDEFGHJKMNPQR",
+        "plausible": false
+      },
+      {
+        "code": "ABCDEFGHJKMNPQRSI",
+        "normalised": "ABCDEFGHJKMNPQRSI",
+        "plausible": false
+      },
+      {
+        "code": "ABCDEFGHJKMNPQR0",
+        "normalised": "ABCDEFGHJKMNPQR0",
+        "plausible": false
+      },
+      {
+        "code": "ABCDEFGHJKMNPQRL",
+        "normalised": "ABCDEFGHJKMNPQRL",
+        "plausible": false
+      },
+      {
+        "code": "",
+        "normalised": "",
+        "plausible": false
+      }
+    ],
+    "holdKindOfDoc": [
+      {
+        "doc": {
+          "toAddress": "T"
+        },
+        "expected": "l1"
+      },
+      {
+        "doc": {
+          "wallet": "W"
+        },
+        "expected": "l1"
+      },
+      {
+        "doc": {
+          "preSignedStream": "P"
+        },
+        "expected": "l1"
+      },
+      {
+        "doc": {
+          "to": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "expected": "l2"
+      },
+      {
+        "doc": {},
+        "expected": "l2"
+      }
+    ],
+    "parseTransferHold": [
+      {
+        "name": "held l1",
+        "raw": {
+          "id": "H1",
+          "kind": "l1",
+          "state": "held",
+          "until": "2099-01-01T00:00:00.000Z",
+          "failedAttempts": 1
+        },
+        "fallback": {},
+        "expected": {
+          "id": "H1",
+          "until": "2099-01-01T00:00:00.000Z",
+          "state": "held",
+          "reason": "new-address",
+          "emailed": null,
+          "kind": "l1",
+          "attemptsLeft": 4
+        }
+      },
+      {
+        "name": "held, until passed -> released",
+        "raw": {
+          "id": "H1",
+          "state": "held",
+          "until": "2020-01-01T00:00:00.000Z"
+        },
+        "fallback": {
+          "kind": "l2"
+        },
+        "expected": {
+          "id": "H1",
+          "until": "2020-01-01T00:00:00.000Z",
+          "state": "released",
+          "reason": "new-address",
+          "emailed": null,
+          "kind": "l2",
+          "attemptsLeft": 5
+        }
+      },
+      {
+        "name": "released-early",
+        "raw": {
+          "id": "H1",
+          "state": "released-early",
+          "until": "2099-01-01T00:00:00.000Z",
+          "failedAttempts": 2
+        },
+        "fallback": {},
+        "expected": {
+          "id": "H1",
+          "until": "2099-01-01T00:00:00.000Z",
+          "state": "released-early",
+          "reason": "new-address",
+          "emailed": null,
+          "kind": "l1",
+          "attemptsLeft": 3
+        }
+      },
+      {
+        "name": "released",
+        "raw": {
+          "id": "H1",
+          "state": "released",
+          "until": "2099-01-01T00:00:00.000Z"
+        },
+        "fallback": {},
+        "expected": {
+          "id": "H1",
+          "until": "2099-01-01T00:00:00.000Z",
+          "state": "released",
+          "reason": "new-address",
+          "emailed": null,
+          "kind": "l1",
+          "attemptsLeft": 5
+        }
+      },
+      {
+        "name": "cancelled",
+        "raw": {
+          "id": "H1",
+          "state": "cancelled",
+          "until": "2020-01-01T00:00:00.000Z"
+        },
+        "fallback": {},
+        "expected": {
+          "id": "H1",
+          "until": "2020-01-01T00:00:00.000Z",
+          "state": "cancelled",
+          "reason": "new-address",
+          "emailed": null,
+          "kind": "l1",
+          "attemptsLeft": 5
+        }
+      },
+      {
+        "name": "unknown state fails safe",
+        "raw": {
+          "id": "H1",
+          "state": "mystery",
+          "until": "2099-01-01T00:00:00.000Z"
+        },
+        "fallback": {},
+        "expected": {
+          "id": "H1",
+          "until": "2099-01-01T00:00:00.000Z",
+          "state": "held",
+          "reason": "new-address",
+          "emailed": null,
+          "kind": "l1",
+          "attemptsLeft": 5
+        }
+      },
+      {
+        "name": "emailed",
+        "raw": {
+          "id": "H1",
+          "until": "2099-01-01T00:00:00.000Z",
+          "notify": {
+            "claimedBy": "g",
+            "sentAt": "2020-01-01T00:00:00.000Z"
+          }
+        },
+        "fallback": {},
+        "expected": {
+          "id": "H1",
+          "until": "2099-01-01T00:00:00.000Z",
+          "state": "held",
+          "reason": "new-address",
+          "emailed": true,
+          "kind": "l1",
+          "attemptsLeft": 5
+        }
+      },
+      {
+        "name": "claimed, not sent",
+        "raw": {
+          "id": "H1",
+          "until": "2099-01-01T00:00:00.000Z",
+          "notify": {
+            "claimedBy": "g"
+          }
+        },
+        "fallback": {},
+        "expected": {
+          "id": "H1",
+          "until": "2099-01-01T00:00:00.000Z",
+          "state": "held",
+          "reason": "new-address",
+          "emailed": null,
+          "kind": "l1",
+          "attemptsLeft": 5
+        }
+      },
+      {
+        "name": "id from stream",
+        "raw": {
+          "stream": "S1",
+          "until": "2099-01-01T00:00:00.000Z"
+        },
+        "fallback": {},
+        "expected": {
+          "id": "S1",
+          "until": "2099-01-01T00:00:00.000Z",
+          "state": "held",
+          "reason": "new-address",
+          "emailed": null,
+          "kind": "l1",
+          "attemptsLeft": 5
+        }
+      },
+      {
+        "name": "id from fallback",
+        "raw": {
+          "until": "2099-01-01T00:00:00.000Z"
+        },
+        "fallback": {
+          "id": "F1",
+          "kind": "l2"
+        },
+        "expected": {
+          "id": "F1",
+          "until": "2099-01-01T00:00:00.000Z",
+          "state": "held",
+          "reason": "new-address",
+          "emailed": null,
+          "kind": "l2",
+          "attemptsLeft": 5
+        }
+      },
+      {
+        "name": "no id",
+        "raw": {
+          "until": "2099-01-01T00:00:00.000Z"
+        },
+        "fallback": {},
+        "expected": null
+      },
+      {
+        "name": "no until",
+        "raw": {
+          "id": "H1"
+        },
+        "fallback": {},
+        "expected": null
+      },
+      {
+        "name": "bad until",
+        "raw": {
+          "id": "H1",
+          "until": "not a date"
+        },
+        "fallback": {},
+        "expected": null
+      },
+      {
+        "name": "attempts exhausted",
+        "raw": {
+          "id": "H1",
+          "until": "2099-01-01T00:00:00.000Z",
+          "failedAttempts": 7
+        },
+        "fallback": {},
+        "expected": {
+          "id": "H1",
+          "until": "2099-01-01T00:00:00.000Z",
+          "state": "held",
+          "reason": "new-address",
+          "emailed": null,
+          "kind": "l1",
+          "attemptsLeft": 0
+        }
+      },
+      {
+        "name": "fractional attempts",
+        "raw": {
+          "id": "H1",
+          "until": "2099-01-01T00:00:00.000Z",
+          "failedAttempts": 2.7
+        },
+        "fallback": {},
+        "expected": {
+          "id": "H1",
+          "until": "2099-01-01T00:00:00.000Z",
+          "state": "held",
+          "reason": "new-address",
+          "emailed": null,
+          "kind": "l1",
+          "attemptsLeft": 3
+        }
+      },
+      {
+        "name": "array",
+        "raw": [],
+        "fallback": {},
+        "expected": null
+      }
+    ],
+    "holdFromResponses": [
+      {
+        "name": "held withdrawal",
+        "responses": [
+          {
+            "hex": "00",
+            "layer2": {},
+            "hold": {
+              "id": "P1",
+              "until": "2099-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "kind": "l1",
+        "expected": {
+          "id": "P1",
+          "until": "2099-01-01T00:00:00.000Z",
+          "state": "held",
+          "reason": "new-address",
+          "emailed": null,
+          "kind": "l1",
+          "attemptsLeft": 5
+        }
+      },
+      {
+        "name": "held transfer (array response)",
+        "responses": [
+          [
+            {
+              "id": "X",
+              "partitions": {}
+            },
+            {
+              "id": "L2H",
+              "hold": {
+                "until": "2099-01-01T00:00:00.000Z"
+              }
+            }
+          ]
+        ],
+        "kind": "l2",
+        "expected": {
+          "id": "L2H",
+          "until": "2099-01-01T00:00:00.000Z",
+          "state": "held",
+          "reason": "new-address",
+          "emailed": null,
+          "kind": "l2",
+          "attemptsLeft": 5
+        }
+      },
+      {
+        "name": "holdrelease wrong code",
+        "responses": [
+          {
+            "hold": {
+              "id": "P1",
+              "state": "held",
+              "until": "2099-01-01T00:00:00.000Z",
+              "failedAttempts": 3
+            }
+          }
+        ],
+        "kind": "l1",
+        "expected": {
+          "id": "P1",
+          "until": "2099-01-01T00:00:00.000Z",
+          "state": "held",
+          "reason": "new-address",
+          "emailed": null,
+          "kind": "l1",
+          "attemptsLeft": 2
+        }
+      },
+      {
+        "name": "no hold",
+        "responses": [
+          {
+            "hex": "00"
+          }
+        ],
+        "kind": "l1",
+        "expected": null
+      },
+      {
+        "name": "not an array",
+        "responses": {
+          "hold": {
+            "id": "P1",
+            "until": "2099-01-01T00:00:00.000Z"
+          }
+        },
+        "kind": "l1",
+        "expected": null
+      },
+      {
+        "name": "nested two levels (still found)",
+        "responses": [
+          [
+            [
+              {
+                "hold": {
+                  "id": "P1",
+                  "until": "2099-01-01T00:00:00.000Z"
+                }
+              }
+            ]
+          ]
+        ],
+        "kind": "l1",
+        "expected": {
+          "id": "P1",
+          "until": "2099-01-01T00:00:00.000Z",
+          "state": "held",
+          "reason": "new-address",
+          "emailed": null,
+          "kind": "l1",
+          "attemptsLeft": 5
+        }
+      },
+      {
+        "name": "nested three levels (too deep)",
+        "responses": [
+          [
+            [
+              [
+                {
+                  "hold": {
+                    "id": "P1",
+                    "until": "2099-01-01T00:00:00.000Z"
+                  }
+                }
+              ]
+            ]
+          ]
+        ],
+        "kind": "l1",
+        "expected": null
+      }
+    ],
+    "readWithdrawalHoldSetting": [
+      {
+        "name": "no block",
+        "stream": {},
+        "expected": {
+          "enabled": false,
+          "disableAt": null,
+          "configured": false,
+          "known": []
+        }
+      },
+      {
+        "name": "on",
+        "stream": {
+          "withdrawHold": {
+            "enabled": true
+          }
+        },
+        "expected": {
+          "enabled": true,
+          "disableAt": null,
+          "configured": true,
+          "known": []
+        }
+      },
+      {
+        "name": "off, never on",
+        "stream": {
+          "withdrawHold": {
+            "enabled": false
+          }
+        },
+        "expected": {
+          "enabled": false,
+          "disableAt": null,
+          "configured": true,
+          "known": []
+        }
+      },
+      {
+        "name": "learn-only block",
+        "stream": {
+          "withdrawHold": {
+            "known": {
+              "ledger:abc": {
+                "at": "2020-01-01T00:00:00.000Z"
+              }
+            }
+          }
+        },
+        "expected": {
+          "enabled": false,
+          "disableAt": null,
+          "configured": true,
+          "known": [
+            "ledger:abc"
+          ]
+        }
+      },
+      {
+        "name": "turn-off pending",
+        "stream": {
+          "withdrawHold": {
+            "enabled": false,
+            "disableAt": "2099-01-01T00:00:00.000Z"
+          }
+        },
+        "expected": {
+          "enabled": true,
+          "disableAt": "2099-01-01T00:00:00.000Z",
+          "configured": true,
+          "known": []
+        }
+      },
+      {
+        "name": "turn-off passed",
+        "stream": {
+          "withdrawHold": {
+            "enabled": false,
+            "disableAt": "2020-01-01T00:00:00.000Z"
+          }
+        },
+        "expected": {
+          "enabled": false,
+          "disableAt": null,
+          "configured": true,
+          "known": []
+        }
+      },
+      {
+        "name": "known: settled and pending",
+        "stream": {
+          "withdrawHold": {
+            "enabled": true,
+            "known": {
+              "niles:TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH": {
+                "until": "2020-01-01T00:00:00.000Z"
+              },
+              "sep:0xabc": {
+                "until": "2099-01-01T00:00:00.000Z"
+              },
+              "ledger:ff": {}
+            }
+          }
+        },
+        "expected": {
+          "enabled": true,
+          "disableAt": null,
+          "configured": true,
+          "known": [
+            "niles:TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+            "ledger:ff"
+          ]
+        }
+      }
+    ]
+  }
+}

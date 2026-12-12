@@ -1,0 +1,17 @@
+# Compiled bytecode. Machine- and version-specific (cpython-314 here), rewritten
+# on every run, and 23 of these reached the repository via a
+# careless `git add` that swept the whole folder. Nothing should track
+# them.
+__pycache__/
+*.py[cod]
+
+# Build and packaging output.
+build/
+dist/
+*.egg-info/
+
+# Virtualenvs a contributor makes in-tree.
+.venv/
+venv/
+
+.pytest_cache/

@@ -1,0 +1,263 @@
+{
+  "cases": [
+    {
+      "name": "clean-success",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "committed",
+        "umid": "umid-ok",
+        "calls": 1
+      }
+    },
+    {
+      "name": "committed-with-error",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 4,
+              "vote": 3,
+              "commit": 1,
+              "errors": [
+                "Input Stream Position Incorrect"
+              ]
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "committed",
+        "umid": "umid-ok",
+        "calls": 1
+      }
+    },
+    {
+      "name": "rejection",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$summary": {
+              "total": 4,
+              "vote": 0,
+              "commit": 0,
+              "errors": [
+                "Part-Balance to low : 0 < 1"
+              ]
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "INSUFFICIENT_BALANCE",
+        "afterTransportFailure": false,
+        "priorUmid": null,
+        "calls": 1
+      }
+    },
+    {
+      "name": "transport-then-rejection",
+      "answers": [
+        {
+          "kind": "transport"
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$summary": {
+              "total": 4,
+              "vote": 0,
+              "commit": 0,
+              "errors": [
+                "Input Stream Position Incorrect"
+              ]
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "CONTRACT_REJECTED",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "calls": 2
+      }
+    },
+    {
+      "name": "unreadable-then-rejection",
+      "answers": [
+        {
+          "kind": "unreadable"
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$summary": {
+              "total": 4,
+              "vote": 0,
+              "commit": 0,
+              "errors": [
+                "Part-Balance to low : 0 < 1"
+              ]
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "INSUFFICIENT_BALANCE",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "calls": 2
+      }
+    },
+    {
+      "name": "transport-then-repeat",
+      "answers": [
+        {
+          "kind": "transport"
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$summary": {
+              "total": 4,
+              "vote": 0,
+              "commit": 0,
+              "errors": [
+                "Repeat payment: identical to ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff at 2026-09-25T10:00:00.000Z. Send again with repeat:true if intended."
+              ]
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "REPEAT_PAYMENT",
+        "afterTransportFailure": true,
+        "priorUmid": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "calls": 2
+      }
+    },
+    {
+      "name": "transport-then-success",
+      "answers": [
+        {
+          "kind": "transport"
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "committed",
+        "umid": "umid-ok",
+        "calls": 2
+      }
+    },
+    {
+      "name": "all-transport",
+      "answers": [
+        {
+          "kind": "transport"
+        },
+        {
+          "kind": "transport"
+        }
+      ],
+      "expected": {
+        "outcome": "error",
+        "code": "NODE_UNREACHABLE",
+        "calls": 2
+      }
+    },
+    {
+      "name": "http-error-json-rejection",
+      "answers": [
+        {
+          "kind": "transport"
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$summary": {
+              "total": 4,
+              "vote": 0,
+              "commit": 0,
+              "errors": [
+                "Part-Balance to low : 0 < 1"
+              ]
+            }
+          },
+          "status": 500
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "INSUFFICIENT_BALANCE",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "calls": 2
+      }
+    },
+    {
+      "name": "rejection-then-success",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$summary": {
+              "total": 4,
+              "vote": 0,
+              "commit": 0,
+              "errors": [
+                "Part-Balance to low : 0 < 1"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "INSUFFICIENT_BALANCE",
+        "afterTransportFailure": false,
+        "priorUmid": null,
+        "calls": 1
+      }
+    }
+  ]
+}

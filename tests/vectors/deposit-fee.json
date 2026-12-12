@@ -1,0 +1,3165 @@
+{
+  "quotes": [
+    {
+      "name": "model-100-usdt-first",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "first": true,
+      "expected": "600000"
+    },
+    {
+      "name": "model-100-usdt-not-first",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "first": false,
+      "expected": "100000"
+    },
+    {
+      "name": "model-1000-usdt-not-first",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "1000000000",
+      "first": false,
+      "expected": "1000000"
+    },
+    {
+      "name": "model-50-usdt-min-applies",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "50000000",
+      "first": false,
+      "expected": "100000"
+    },
+    {
+      "name": "model-1-usdt-first-half-cap",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "1000000",
+      "first": true,
+      "expected": "500000"
+    },
+    {
+      "name": "model-1-usdt-not-first",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "1000000",
+      "first": false,
+      "expected": "100000"
+    },
+    {
+      "name": "model-0.1-usdt-half-cap-below-min",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000",
+      "first": false,
+      "expected": "50000"
+    },
+    {
+      "name": "amount-1-cap-rounds-to-0",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "1",
+      "first": true,
+      "expected": "0"
+    },
+    {
+      "name": "amount-3-cap-is-1",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "3",
+      "first": true,
+      "expected": "1"
+    },
+    {
+      "name": "no-row-for-asset",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "SEP:#native",
+      "amount": "100000000",
+      "first": true,
+      "expected": "0"
+    },
+    {
+      "name": "amount-0",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "0",
+      "first": true,
+      "expected": "0"
+    },
+    {
+      "name": "amount-leading-zeros",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "000100000000",
+      "first": false,
+      "expected": "100000"
+    },
+    {
+      "name": "null-rule",
+      "rule": null,
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "first": true,
+      "expected": "0"
+    },
+    {
+      "name": "zero-row-native",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:#native",
+      "amount": "5000000",
+      "first": true,
+      "expected": "5000"
+    },
+    {
+      "name": "snapshot-shaped-rule",
+      "rule": {
+        "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "version": 3,
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "first": true,
+      "expected": "600000"
+    },
+    {
+      "name": "bps-300-max",
+      "rule": {
+        "bps": 300,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "123456789",
+      "first": false,
+      "expected": "3703703"
+    },
+    {
+      "name": "bps-0-min-only",
+      "rule": {
+        "bps": 0,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "250000",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "first": true,
+      "expected": "250000"
+    },
+    {
+      "name": "huge-2^70-not-first",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "1180591620717411303424",
+      "first": false,
+      "expected": "1180591620717411303"
+    },
+    {
+      "name": "huge-2^128+1-first-bps-300",
+      "rule": {
+        "bps": 300,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "340282366920938463463374607431768211457",
+      "first": true,
+      "expected": "10208471007628153903901238222953546343"
+    },
+    {
+      "name": "huge-min-and-activation",
+      "rule": {
+        "bps": 1,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "99999999999999999999999",
+            "activation": "99999999999999999999999"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "1180591620717411303424",
+      "first": true,
+      "expected": "590295810358705651712"
+    },
+    {
+      "name": "checksum-case-token-matches-lower-case-row",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "SEP:0x1c7d4b196cb0c7b01d743fbc6116a902379c7238": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "SEP:0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+      "amount": "100000000",
+      "first": true,
+      "expected": "600000"
+    },
+    {
+      "name": "upper-case-row-is-never-read",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "SEP:0x1C7D": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "SEP:0x1C7D",
+      "amount": "100000000",
+      "first": true,
+      "expected": "0"
+    },
+    {
+      "name": "non-hex-token-used-as-given",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "trx-nile:txyzopyrdj2d9xrtbg411xzz3km5vkaebf",
+      "amount": "100000000",
+      "first": true,
+      "expected": "0"
+    },
+    {
+      "name": "empty-token-is-native",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:#native": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:",
+      "amount": "100000000",
+      "first": false,
+      "expected": "100000"
+    },
+    {
+      "name": "row-min-number-is-no-row",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": 100000,
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "first": true,
+      "expected": "0"
+    },
+    {
+      "name": "row-activation-missing-is-no-row",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "first": true,
+      "expected": "0"
+    },
+    {
+      "name": "row-not-object-is-no-row",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": "100000"
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "first": true,
+      "expected": "0"
+    },
+    {
+      "name": "bps-negative-is-0",
+      "rule": {
+        "bps": -1,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "first": true,
+      "expected": "0"
+    },
+    {
+      "name": "bps-string-is-0",
+      "rule": {
+        "bps": "10",
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "first": true,
+      "expected": "0"
+    },
+    {
+      "name": "bps-above-300-clamped",
+      "rule": {
+        "bps": 1000,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "1000000000",
+      "first": false,
+      "expected": "30000000"
+    },
+    {
+      "name": "refuse-amount-decimal",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "1.5",
+      "first": false,
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "name": "refuse-amount-negative",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "-1",
+      "first": false,
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "name": "refuse-amount-empty",
+      "rule": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "",
+      "first": false,
+      "expected": {
+        "error": true
+      }
+    }
+  ],
+  "charged": [
+    {
+      "name": "same-rule-ceiling-covers-it",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "600000"
+    },
+    {
+      "name": "same-rule-default-ceiling-clamps-min-and-activation-to-0",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": null,
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "100000"
+    },
+    {
+      "name": "tenant-lowered-current-wins",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 5,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "50000",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "50000"
+    },
+    {
+      "name": "tenant-raised-snapshot-wins",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        },
+        "depositFeeActivated": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "current": {
+        "bps": 50,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "1000000000",
+      "expected": "1000000"
+    },
+    {
+      "name": "current-turned-off",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": null,
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "0"
+    },
+    {
+      "name": "current-has-no-row",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {}
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "0"
+    },
+    {
+      "name": "no-snapshot",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": null
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "0"
+    },
+    {
+      "name": "no-wallet",
+      "wallet": null,
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "0"
+    },
+    {
+      "name": "ceiling-clamps-bps",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 200,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        },
+        "depositFeeActivated": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "current": {
+        "bps": 200,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 50,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "1000000000",
+      "expected": "5000000"
+    },
+    {
+      "name": "ceiling-above-300-clamps-to-300",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 300,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        },
+        "depositFeeActivated": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "current": {
+        "bps": 300,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 1000,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "1000000000",
+      "expected": "30000000"
+    },
+    {
+      "name": "ceiling-caps-min-and-activation",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "20000",
+            "activation": "100000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "50000000",
+      "expected": "150000"
+    },
+    {
+      "name": "ceiling-cap-row-for-other-asset-only",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:#native": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "50000000",
+      "expected": "50000"
+    },
+    {
+      "name": "ceiling-cap-value-malformed-is-0",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": 100000,
+            "activation": "5e5"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "50000000",
+      "expected": "50000"
+    },
+    {
+      "name": "ceiling-cap-row-half-malformed-is-no-cap-row",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "20000",
+            "activation": "x"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "50000000",
+      "expected": "50000"
+    },
+    {
+      "name": "ceiling-bps-malformed-current-charges-0",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": "100",
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "0"
+    },
+    {
+      "name": "ceiling-not-an-object-is-default",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        },
+        "depositFeeActivated": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "current": {
+        "bps": 200,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": "x",
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "1000000000",
+      "expected": "1000000"
+    },
+    {
+      "name": "half-cap-on-both-sides",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "1000000",
+      "expected": "500000"
+    },
+    {
+      "name": "amount-0",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "0",
+      "expected": "0"
+    },
+    {
+      "name": "huge-2^70",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 8,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "1180591620717411303424",
+      "expected": "944473296574429042"
+    },
+    {
+      "name": "huge-2^128+1-snapshot-lower",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 2,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        },
+        "depositFeeActivated": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "current": {
+        "bps": 90,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "340282366920938463463374607431768211457",
+      "expected": "68056473384187692692674921486353642"
+    },
+    {
+      "name": "checksum-case-token-matches-lower-case-row",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "SEP:0x1c7d4b196cb0c7b01d743fbc6116a902379c7238": {
+              "min": "100000",
+              "activation": "500000"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "SEP:0x1c7d4b196cb0c7b01d743fbc6116a902379c7238": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "SEP:0x1c7d4b196cb0c7b01d743fbc6116a902379c7238": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "SEP:0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+      "amount": "100000000",
+      "expected": "600000"
+    },
+    {
+      "name": "lower-case-token-matches-lower-case-row",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "SEP:0x1c7d4b196cb0c7b01d743fbc6116a902379c7238": {
+              "min": "100000",
+              "activation": "500000"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "SEP:0x1c7d4b196cb0c7b01d743fbc6116a902379c7238": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "SEP:0x1c7d4b196cb0c7b01d743fbc6116a902379c7238": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "SEP:0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "amount": "100000000",
+      "expected": "600000"
+    },
+    {
+      "name": "upper-case-row-is-never-read",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "SEP:0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238": {
+              "min": "100000",
+              "activation": "500000"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "SEP:0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "SEP:0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "SEP:0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+      "amount": "100000000",
+      "expected": "0"
+    },
+    {
+      "name": "non-hex-token-used-as-given",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "trx-nile:txyzopyrdj2d9xrtbg411xzz3km5vkaebf",
+      "amount": "100000000",
+      "expected": "0"
+    },
+    {
+      "name": "activation-already-used",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        },
+        "depositFeeActivated": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "100000"
+    },
+    {
+      "name": "activation-marker-null-is-not-used",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        },
+        "depositFeeActivated": null
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "600000"
+    },
+    {
+      "name": "snapshot-row-no-activation-current-has-one",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 100,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "100000"
+    },
+    {
+      "name": "wallet-tenant-differs-from-rule",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "0"
+    },
+    {
+      "name": "wallet-tenant-missing",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "0"
+    },
+    {
+      "name": "wallet-tenant-upper-case",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "depositFeeRule": {
+          "tenantId": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "0"
+    },
+    {
+      "name": "snapshot-bps-301",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 301,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "0"
+    },
+    {
+      "name": "snapshot-assets-array",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": [
+            {
+              "min": "100000",
+              "activation": "500000"
+            }
+          ]
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "0"
+    },
+    {
+      "name": "snapshot-malformed-row-other-asset-still-charges",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": 1
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "600000"
+    },
+    {
+      "name": "snapshot-malformed-row-this-asset",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "0"
+    },
+    {
+      "name": "current-row-min-number",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": 100000,
+            "activation": "500000"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "0"
+    },
+    {
+      "name": "current-row-activation-missing",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "0"
+    },
+    {
+      "name": "current-row-min-31-digits",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "1234567890123456789012345678901",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "0"
+    },
+    {
+      "name": "current-row-not-an-object",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": "100000"
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "0"
+    },
+    {
+      "name": "current-row-malformed-other-asset-only",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "x",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "600000"
+    },
+    {
+      "name": "current-assets-missing",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 10
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "0"
+    },
+    {
+      "name": "current-bps-negative",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": -1,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "0"
+    },
+    {
+      "name": "current-bps-fraction",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": 1.5,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "0"
+    },
+    {
+      "name": "current-bps-string",
+      "wallet": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            },
+            "TRX-NILE:#native": {
+              "min": "0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "current": {
+        "bps": "10",
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          },
+          "TRX-NILE:#native": {
+            "min": "0",
+            "activation": "0"
+          }
+        }
+      },
+      "ceiling": {
+        "bps": 100,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      },
+      "assetKey": "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf",
+      "amount": "100000000",
+      "expected": "0"
+    }
+  ],
+  "parses": [
+    {
+      "name": "valid",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "version": 3,
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      }
+    },
+    {
+      "name": "valid-empty-assets",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {}
+        }
+      },
+      "expected": {
+        "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "version": 3,
+        "bps": 10,
+        "assets": {}
+      }
+    },
+    {
+      "name": "valid-extra-fields-dropped",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000",
+              "extra": 1
+            }
+          },
+          "note": "x"
+        }
+      },
+      "expected": {
+        "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "version": 3,
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      }
+    },
+    {
+      "name": "valid-bps-0",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 0,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "version": 3,
+        "bps": 0,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      }
+    },
+    {
+      "name": "valid-bps-300",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 300,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "version": 3,
+        "bps": 300,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "100000",
+            "activation": "500000"
+          }
+        }
+      }
+    },
+    {
+      "name": "valid-huge-row",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "123456789012345678901234567890",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "expected": {
+        "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "version": 3,
+        "bps": 10,
+        "assets": {
+          "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+            "min": "123456789012345678901234567890",
+            "activation": "0"
+          }
+        }
+      }
+    },
+    {
+      "name": "absent",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE"
+      },
+      "expected": null
+    },
+    {
+      "name": "null-rule",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": null
+      },
+      "expected": null
+    },
+    {
+      "name": "null-state",
+      "state": null,
+      "expected": null
+    },
+    {
+      "name": "rule-is-array",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": [
+          {
+            "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "version": 3,
+            "bps": 10,
+            "assets": {
+              "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+                "min": "100000",
+                "activation": "500000"
+              }
+            }
+          }
+        ]
+      },
+      "expected": null
+    },
+    {
+      "name": "rule-is-string",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": "x"
+      },
+      "expected": null
+    },
+    {
+      "name": "bps-301",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 301,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            }
+          }
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "bps-negative",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": -1,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            }
+          }
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "bps-fraction",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 1.5,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            }
+          }
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "bps-string",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": "10",
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            }
+          }
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "bps-missing",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            }
+          }
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "assets-array",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": [
+            {
+              "min": "100000",
+              "activation": "500000"
+            }
+          ]
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "assets-missing",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "assets-string",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": "x"
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "row-not-object",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": "100000"
+          }
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "row-min-number",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": 100000,
+              "activation": "500000"
+            }
+          }
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "row-activation-negative",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "-1"
+            }
+          }
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "row-min-decimal",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "1.0",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "row-min-empty",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "row-activation-missing",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000"
+            }
+          }
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "row-min-31-digits",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "1234567890123456789012345678901",
+              "activation": "0"
+            }
+          }
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "tenant-id-missing",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            }
+          }
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "version-string",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": "3",
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            }
+          }
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "version-negative",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": -1,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            }
+          }
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "wallet-tenant-differs-from-rule",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            }
+          }
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "wallet-tenant-missing",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "depositFeeRule": {
+          "tenantId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            }
+          }
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "wallet-tenant-upper-case",
+      "state": {
+        "_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "network": "TRX-NILE",
+        "tenant": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "depositFeeRule": {
+          "tenantId": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "version": 3,
+          "bps": 10,
+          "assets": {
+            "TRX-NILE:TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf": {
+              "min": "100000",
+              "activation": "500000"
+            }
+          }
+        }
+      },
+      "expected": null
+    }
+  ]
+}

@@ -1,0 +1,2739 @@
+{
+  "context": {
+    "identity": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+    "publicKey": "0x02c91d295563aa25d500374244b0428ed9d7978740d8dae8e466b8a16c15945b37",
+    "privateKey": "0x4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c",
+    "cryptoTransfer": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f",
+    "namespace": "varnir",
+    "network": "testnet"
+  },
+  "approvals": [
+    {
+      "name": "policy-key-tagged-switch-on-allowed",
+      "payerDoc": {},
+      "key": {
+        "stake": 0,
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "policy": {
+          "rules": {}
+        }
+      },
+      "tagged": true,
+      "tenancyInvoice": false,
+      "tagFreeOn": true,
+      "give": {
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "expected": null
+    },
+    {
+      "name": "policy-key-tagged-switch-off-refused",
+      "payerDoc": {},
+      "key": {
+        "stake": 0,
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "policy": {
+          "rules": {}
+        }
+      },
+      "tagged": true,
+      "tenancyInvoice": false,
+      "tagFreeOn": false,
+      "give": {
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "a key with a spending policy cannot send a payment tagged with its tenancy (the ledger refuses it): pay with the identity's owner key, or pay the invoice's address on L1. Nothing was signed."
+      }
+    },
+    {
+      "name": "policy-key-tagged-switch-absent-refused",
+      "payerDoc": {},
+      "key": {
+        "stake": 0,
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "policy": {
+          "rules": {}
+        }
+      },
+      "tagged": true,
+      "tenancyInvoice": false,
+      "give": {
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "a key with a spending policy cannot send a payment tagged with its tenancy (the ledger refuses it): pay with the identity's owner key, or pay the invoice's address on L1. Nothing was signed."
+      }
+    },
+    {
+      "name": "policy-key-tagged-tenancy-invoice-switch-on-allowed",
+      "payerDoc": {},
+      "key": {
+        "stake": 0,
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "policy": {
+          "rules": {}
+        }
+      },
+      "tagged": true,
+      "tenancyInvoice": true,
+      "tagFreeOn": true,
+      "give": {
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "expected": null
+    },
+    {
+      "name": "policy-from-restrictions-tagged-switch-on-allowed",
+      "payerDoc": {
+        "restrictions": {
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+            "version": 1,
+            "policy": {
+              "rules": {}
+            }
+          }
+        }
+      },
+      "key": {
+        "stake": 0,
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "policy": null
+      },
+      "tagged": true,
+      "tenancyInvoice": false,
+      "tagFreeOn": true,
+      "give": {
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "expected": null
+    },
+    {
+      "name": "cosign-over-tagged-switch-on-allowed",
+      "payerDoc": {},
+      "key": {
+        "stake": 0,
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "policy": {
+          "coSignOver": "1000"
+        }
+      },
+      "tagged": true,
+      "tenancyInvoice": true,
+      "tagFreeOn": true,
+      "give": {
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "expected": null
+    },
+    {
+      "name": "cosign-over-tagged-switch-off-refused",
+      "payerDoc": {},
+      "key": {
+        "stake": 0,
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "policy": {
+          "coSignOver": "1000"
+        }
+      },
+      "tagged": true,
+      "tenancyInvoice": true,
+      "tagFreeOn": false,
+      "give": {
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "a key with a spending policy cannot send a payment tagged with its tenancy (the ledger refuses it): pay with the identity's owner key, or pay the invoice's address on L1. Nothing was signed."
+      }
+    },
+    {
+      "name": "treasury-threshold-tagged-switch-on-allowed",
+      "payerDoc": {
+        "hasTreasury": true,
+        "requiresTreasury": "1000"
+      },
+      "key": {
+        "stake": 0,
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "policy": null
+      },
+      "tagged": true,
+      "tenancyInvoice": false,
+      "tagFreeOn": true,
+      "give": {
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "expected": null
+    },
+    {
+      "name": "treasury-threshold-tagged-switch-off-refused",
+      "payerDoc": {
+        "hasTreasury": true,
+        "requiresTreasury": "1000"
+      },
+      "key": {
+        "stake": 0,
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "policy": null
+      },
+      "tagged": true,
+      "tenancyInvoice": false,
+      "tagFreeOn": false,
+      "give": {
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "this payment needs a co-signer's or the treasury's approval, and a payment that names a tenancy (the payer's tenancy tag) cannot be raised for approval: pay with the identity's owner key, or pay the invoice's address on L1. Nothing was signed."
+      }
+    },
+    {
+      "name": "owner-key-tagged-switch-on-unaffected",
+      "payerDoc": {},
+      "key": {
+        "stake": 100,
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "policy": null
+      },
+      "tagged": true,
+      "tenancyInvoice": true,
+      "tagFreeOn": true,
+      "give": {
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "expected": null
+    },
+    {
+      "name": "owner-key-tagged-switch-off-unaffected",
+      "payerDoc": {},
+      "key": {
+        "stake": 100,
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "policy": null
+      },
+      "tagged": true,
+      "tenancyInvoice": true,
+      "tagFreeOn": false,
+      "give": {
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "expected": null
+    },
+    {
+      "name": "untagged-tenancy-invoice-needs-approval-switch-on-still-refused",
+      "payerDoc": {
+        "hasTreasury": true,
+        "requiresTreasury": "1000"
+      },
+      "key": {
+        "stake": 0,
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "policy": null
+      },
+      "tagged": false,
+      "tenancyInvoice": true,
+      "tagFreeOn": true,
+      "give": {
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "this payment needs a co-signer's or the treasury's approval, and a payment that names a tenancy (a tenancy invoice) cannot be raised for approval: pay with the identity's owner key, or pay the invoice's address on L1. Nothing was signed."
+      }
+    },
+    {
+      "name": "untagged-tenancy-invoice-cosign-switch-on-still-refused",
+      "payerDoc": {},
+      "key": {
+        "stake": 0,
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "policy": {
+          "coSignOver": "1000"
+        }
+      },
+      "tagged": false,
+      "tenancyInvoice": true,
+      "tagFreeOn": true,
+      "give": {
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "this payment needs a co-signer's or the treasury's approval, and a payment that names a tenancy (a tenancy invoice) cannot be raised for approval: pay with the identity's owner key, or pay the invoice's address on L1. Nothing was signed."
+      }
+    },
+    {
+      "name": "untagged-hub-invoice-switch-on-not-checked",
+      "payerDoc": {
+        "hasTreasury": true,
+        "requiresTreasury": "1000"
+      },
+      "key": {
+        "stake": 0,
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "policy": {
+          "coSignOver": "0"
+        }
+      },
+      "tagged": false,
+      "tenancyInvoice": false,
+      "tagFreeOn": true,
+      "give": {
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "expected": null
+    },
+    {
+      "name": "key-not-listed-switch-on-still-retryable",
+      "payerDoc": {},
+      "key": null,
+      "tagged": true,
+      "tenancyInvoice": false,
+      "tagFreeOn": true,
+      "give": {
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "expected": {
+        "code": "NODE_UNREACHABLE",
+        "message": "this client's key was not found among the identity's ledger keys, so whether the payment needs approval is unknown. Nothing was signed. Try again."
+      }
+    }
+  ],
+  "switchReads": [
+    {
+      "name": "all-four-on",
+      "nodes": [
+        "https://n1.test",
+        "https://n2.test",
+        "https://n3.test",
+        "https://n4.test"
+      ],
+      "cryptoTransferId": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f",
+      "replies": {
+        "https://n1.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n2.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n3.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n4.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        }
+      },
+      "expected": true,
+      "asked": [
+        "https://n1.test/a/stream",
+        "https://n2.test/a/stream",
+        "https://n3.test/a/stream",
+        "https://n4.test/a/stream"
+      ],
+      "body": {
+        "$streams": [
+          "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data"
+        ]
+      }
+    },
+    {
+      "name": "three-of-four-on",
+      "nodes": [
+        "https://n1.test",
+        "https://n2.test",
+        "https://n3.test",
+        "https://n4.test"
+      ],
+      "cryptoTransferId": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f",
+      "replies": {
+        "https://n1.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n2.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n3.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n4.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":false}}}]"
+        }
+      },
+      "expected": true,
+      "asked": [
+        "https://n1.test/a/stream",
+        "https://n2.test/a/stream",
+        "https://n3.test/a/stream",
+        "https://n4.test/a/stream"
+      ],
+      "body": {
+        "$streams": [
+          "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data"
+        ]
+      }
+    },
+    {
+      "name": "two-of-four-is-not-a-majority",
+      "nodes": [
+        "https://n1.test",
+        "https://n2.test",
+        "https://n3.test",
+        "https://n4.test"
+      ],
+      "cryptoTransferId": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f",
+      "replies": {
+        "https://n1.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n2.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n3.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":false}}}]"
+        },
+        "https://n4.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":false}}}]"
+        }
+      },
+      "expected": false,
+      "asked": [
+        "https://n1.test/a/stream",
+        "https://n2.test/a/stream",
+        "https://n3.test/a/stream",
+        "https://n4.test/a/stream"
+      ],
+      "body": {
+        "$streams": [
+          "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data"
+        ]
+      }
+    },
+    {
+      "name": "three-on-one-down",
+      "nodes": [
+        "https://n1.test",
+        "https://n2.test",
+        "https://n3.test",
+        "https://n4.test"
+      ],
+      "cryptoTransferId": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f",
+      "replies": {
+        "https://n1.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n2.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n3.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n4.test": "down"
+      },
+      "expected": true,
+      "asked": [
+        "https://n1.test/a/stream",
+        "https://n2.test/a/stream",
+        "https://n3.test/a/stream",
+        "https://n4.test/a/stream"
+      ],
+      "body": {
+        "$streams": [
+          "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data"
+        ]
+      }
+    },
+    {
+      "name": "two-on-two-down-is-off",
+      "nodes": [
+        "https://n1.test",
+        "https://n2.test",
+        "https://n3.test",
+        "https://n4.test"
+      ],
+      "cryptoTransferId": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f",
+      "replies": {
+        "https://n1.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n2.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n3.test": "down",
+        "https://n4.test": "down"
+      },
+      "expected": false,
+      "asked": [
+        "https://n1.test/a/stream",
+        "https://n2.test/a/stream",
+        "https://n3.test/a/stream",
+        "https://n4.test/a/stream"
+      ],
+      "body": {
+        "$streams": [
+          "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data"
+        ]
+      }
+    },
+    {
+      "name": "all-down-is-off",
+      "nodes": [
+        "https://n1.test",
+        "https://n2.test",
+        "https://n3.test",
+        "https://n4.test"
+      ],
+      "cryptoTransferId": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f",
+      "replies": {
+        "https://n1.test": "down",
+        "https://n2.test": "down",
+        "https://n3.test": "down",
+        "https://n4.test": "down"
+      },
+      "expected": false,
+      "asked": [
+        "https://n1.test/a/stream",
+        "https://n2.test/a/stream",
+        "https://n3.test/a/stream",
+        "https://n4.test/a/stream"
+      ],
+      "body": {
+        "$streams": [
+          "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data"
+        ]
+      }
+    },
+    {
+      "name": "http-500-never-counts",
+      "nodes": [
+        "https://n1.test",
+        "https://n2.test",
+        "https://n3.test",
+        "https://n4.test"
+      ],
+      "cryptoTransferId": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f",
+      "replies": {
+        "https://n1.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n2.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n3.test": {
+          "status": 500,
+          "body": "{\"error\":\"x\"}"
+        },
+        "https://n4.test": {
+          "status": 500,
+          "body": "{\"error\":\"x\"}"
+        }
+      },
+      "expected": false,
+      "asked": [
+        "https://n1.test/a/stream",
+        "https://n2.test/a/stream",
+        "https://n3.test/a/stream",
+        "https://n4.test/a/stream"
+      ],
+      "body": {
+        "$streams": [
+          "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data"
+        ]
+      }
+    },
+    {
+      "name": "enabled-string-true-is-off",
+      "nodes": [
+        "https://n1.test",
+        "https://n2.test",
+        "https://n3.test",
+        "https://n4.test"
+      ],
+      "cryptoTransferId": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f",
+      "replies": {
+        "https://n1.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n2.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n3.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":\"true\"}}}]"
+        },
+        "https://n4.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":\"true\"}}}]"
+        }
+      },
+      "expected": false,
+      "asked": [
+        "https://n1.test/a/stream",
+        "https://n2.test/a/stream",
+        "https://n3.test/a/stream",
+        "https://n4.test/a/stream"
+      ],
+      "body": {
+        "$streams": [
+          "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data"
+        ]
+      }
+    },
+    {
+      "name": "enabled-1-is-off",
+      "nodes": [
+        "https://n1.test",
+        "https://n2.test",
+        "https://n3.test",
+        "https://n4.test"
+      ],
+      "cryptoTransferId": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f",
+      "replies": {
+        "https://n1.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n2.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n3.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":1}}}]"
+        },
+        "https://n4.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":1}}}]"
+        }
+      },
+      "expected": false,
+      "asked": [
+        "https://n1.test/a/stream",
+        "https://n2.test/a/stream",
+        "https://n3.test/a/stream",
+        "https://n4.test/a/stream"
+      ],
+      "body": {
+        "$streams": [
+          "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data"
+        ]
+      }
+    },
+    {
+      "name": "switch-absent-is-off",
+      "nodes": [
+        "https://n1.test",
+        "https://n2.test",
+        "https://n3.test",
+        "https://n4.test"
+      ],
+      "cryptoTransferId": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f",
+      "replies": {
+        "https://n1.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n2.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n3.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null}}]"
+        },
+        "https://n4.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null}}]"
+        }
+      },
+      "expected": false,
+      "asked": [
+        "https://n1.test/a/stream",
+        "https://n2.test/a/stream",
+        "https://n3.test/a/stream",
+        "https://n4.test/a/stream"
+      ],
+      "body": {
+        "$streams": [
+          "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data"
+        ]
+      }
+    },
+    {
+      "name": "another-streams-doc-is-off",
+      "nodes": [
+        "https://n1.test",
+        "https://n2.test",
+        "https://n3.test",
+        "https://n4.test"
+      ],
+      "cryptoTransferId": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f",
+      "replies": {
+        "https://n1.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n2.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n3.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"abababababababababababababababababababababababababababababababab:data\",\"data\":{\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n4.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":false}}}]"
+        }
+      },
+      "expected": false,
+      "asked": [
+        "https://n1.test/a/stream",
+        "https://n2.test/a/stream",
+        "https://n3.test/a/stream",
+        "https://n4.test/a/stream"
+      ],
+      "body": {
+        "$streams": [
+          "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data"
+        ]
+      }
+    },
+    {
+      "name": "not-an-array-is-off",
+      "nodes": [
+        "https://n1.test",
+        "https://n2.test",
+        "https://n3.test",
+        "https://n4.test"
+      ],
+      "cryptoTransferId": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f",
+      "replies": {
+        "https://n1.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n2.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n3.test": {
+          "status": 200,
+          "body": "{\"data\":{\"tenantFeeFromIdentity\":{\"enabled\":true}}}"
+        },
+        "https://n4.test": {
+          "status": 200,
+          "body": "not json"
+        }
+      },
+      "expected": false,
+      "asked": [
+        "https://n1.test/a/stream",
+        "https://n2.test/a/stream",
+        "https://n3.test/a/stream",
+        "https://n4.test/a/stream"
+      ],
+      "body": {
+        "$streams": [
+          "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data"
+        ]
+      }
+    },
+    {
+      "name": "one-node-network-on",
+      "nodes": [
+        "https://n1.test"
+      ],
+      "cryptoTransferId": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f",
+      "replies": {
+        "https://n1.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        }
+      },
+      "expected": true,
+      "asked": [
+        "https://n1.test/a/stream"
+      ],
+      "body": {
+        "$streams": [
+          "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data"
+        ]
+      }
+    },
+    {
+      "name": "a-node-listed-twice-counts-once-off",
+      "nodes": [
+        "https://n1.test",
+        "https://n1.test",
+        "https://n2.test"
+      ],
+      "cryptoTransferId": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f",
+      "replies": {
+        "https://n1.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n2.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":false}}}]"
+        }
+      },
+      "expected": false,
+      "asked": [
+        "https://n1.test/a/stream",
+        "https://n2.test/a/stream"
+      ],
+      "body": {
+        "$streams": [
+          "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data"
+        ]
+      }
+    },
+    {
+      "name": "a-node-listed-twice-counts-once-on",
+      "nodes": [
+        "https://n1.test",
+        "https://n1.test",
+        "https://n2.test"
+      ],
+      "cryptoTransferId": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f",
+      "replies": {
+        "https://n1.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n2.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        }
+      },
+      "expected": true,
+      "asked": [
+        "https://n1.test/a/stream",
+        "https://n2.test/a/stream"
+      ],
+      "body": {
+        "$streams": [
+          "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data"
+        ]
+      }
+    },
+    {
+      "name": "no-nodes-is-off",
+      "nodes": [],
+      "cryptoTransferId": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f",
+      "replies": {},
+      "expected": false,
+      "asked": [],
+      "body": null
+    },
+    {
+      "name": "contract-id-not-hex-is-off",
+      "nodes": [
+        "https://n1.test",
+        "https://n2.test",
+        "https://n3.test",
+        "https://n4.test"
+      ],
+      "cryptoTransferId": "088067B4445FE980865AE3C7FCF20564580ABE0CA3F08BF123719C4A75611D1F",
+      "replies": {
+        "https://n1.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n2.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n3.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        },
+        "https://n4.test": {
+          "status": 200,
+          "body": "[{\"_id\":\"088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f:data\",\"_rev\":\"2743-a\",\"data\":{\"minFee\":null,\"tenantFeeFromIdentity\":{\"enabled\":true}}}]"
+        }
+      },
+      "expected": false,
+      "asked": [],
+      "body": null
+    }
+  ],
+  "proposals": [
+    {
+      "name": "payinvoice-with-invoice-and-escrow",
+      "id": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "doc": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "payinvoice",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000",
+          "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "tenant": {
+            "id": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "version": 3,
+            "maxFee": "3500"
+          }
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": {
+          "id": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+        },
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "entry": "payinvoice",
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": {
+          "id": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+        },
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        }
+      }
+    },
+    {
+      "name": "payinvoice-without-escrow",
+      "id": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "doc": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "payinvoice",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000",
+          "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "tenant": {
+            "id": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "version": 3,
+            "maxFee": "3500"
+          }
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": {
+          "id": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "entry": "payinvoice",
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": {
+          "id": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+        },
+        "tenantFee": null
+      }
+    },
+    {
+      "name": "payinvoice-without-invoice",
+      "id": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "doc": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "payinvoice",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000",
+          "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "tenant": {
+            "id": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "version": 3,
+            "maxFee": "3500"
+          }
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "entry": "payinvoice",
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": null,
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        }
+      }
+    },
+    {
+      "name": "invoice-missing-wallet-is-dropped",
+      "id": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "doc": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "payinvoice",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000",
+          "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "tenant": {
+            "id": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "version": 3,
+            "maxFee": "3500"
+          }
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": {
+          "id": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+        },
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "entry": "payinvoice",
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": null,
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        }
+      }
+    },
+    {
+      "name": "invoice-id-not-a-string-is-dropped",
+      "id": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "doc": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "payinvoice",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000",
+          "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "tenant": {
+            "id": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "version": 3,
+            "maxFee": "3500"
+          }
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": {
+          "id": 7,
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+        },
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "entry": "payinvoice",
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": null,
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        }
+      }
+    },
+    {
+      "name": "invoice-not-an-object-is-dropped",
+      "id": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "doc": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "payinvoice",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000",
+          "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "tenant": {
+            "id": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "version": 3,
+            "maxFee": "3500"
+          }
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": "x",
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "entry": "payinvoice",
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": null,
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        }
+      }
+    },
+    {
+      "name": "invoice-extra-fields-are-dropped",
+      "id": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "doc": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "payinvoice",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000",
+          "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "tenant": {
+            "id": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "version": 3,
+            "maxFee": "3500"
+          }
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": {
+          "id": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "extra": 1
+        },
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "entry": "payinvoice",
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": {
+          "id": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+        },
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        }
+      }
+    },
+    {
+      "name": "transfer-entry-carries-no-invoice",
+      "id": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "doc": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "transfer",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000"
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "expected": {
+        "entry": "transfer",
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": null,
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        }
+      }
+    }
+  ],
+  "confirms": [
+    {
+      "name": "tenancy-invoice-escrow-held",
+      "identity": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+      "proposalId": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "proposal": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "payinvoice",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000",
+          "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "tenant": {
+            "id": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "version": 3,
+            "maxFee": "3500"
+          }
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": {
+          "id": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+        },
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "streams": {
+        "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1": {
+          "kind": "varnir.invoice",
+          "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+          "state": "open",
+          "expires": 4102444800000,
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fees": {
+            "service": {
+              "bps": 100,
+              "min": "250000",
+              "flat": "0"
+            },
+            "deposit": null
+          },
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000"
+        },
+        "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7": {
+          "kind": "varnir.tenant",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "feeConfig": {
+            "version": 3,
+            "shards": 4,
+            "rates": {
+              "transfer": {
+                "bps": 10,
+                "flat": "1000"
+              }
+            }
+          },
+          "signing": {
+            "mode": "membership"
+          },
+          "suspended": false
+        },
+        "69e079492d71e9470b0d88091cafed4e264dfd5153c2ce6dcbc06c20a1278fee": {
+          "kind": "varnir.tenant.shard",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "index": 3,
+          "copy": {
+            "epoch": 1,
+            "validUntil": 4102444800000,
+            "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "seq": 1,
+            "feeConfig": {
+              "version": 3,
+              "shards": 4,
+              "rates": {
+                "transfer": {
+                  "bps": 10,
+                  "flat": "1000"
+                }
+              }
+            },
+            "suspended": false,
+            "creditPrices": {
+              "invoice.service": 5
+            }
+          }
+        }
+      },
+      "expected": {
+        "tx": {
+          "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+          "$namespace": "varnir",
+          "$entry": "sign",
+          "$i": {
+            "owner": {
+              "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+              "network": "TRX-NILE",
+              "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+              "amount": "2500000"
+            }
+          },
+          "$o": {
+            "approved": {
+              "$stream": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2"
+            },
+            "to": {
+              "$stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+            },
+            "tenant": {
+              "$stream": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a"
+            },
+            "invoice": {
+              "$stream": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+            },
+            "wallet": {
+              "$stream": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+            },
+            "invoiceTenant": {
+              "$stream": "69e079492d71e9470b0d88091cafed4e264dfd5153c2ce6dcbc06c20a1278fee"
+            }
+          },
+          "$r": {}
+        }
+      }
+    },
+    {
+      "name": "hub-invoice-escrow-held",
+      "identity": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+      "proposalId": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "proposal": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "payinvoice",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000",
+          "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "tenant": {
+            "id": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "version": 3,
+            "maxFee": "3500"
+          }
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": {
+          "id": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+        },
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "streams": {
+        "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1": {
+          "kind": "varnir.invoice",
+          "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+          "state": "open",
+          "expires": 4102444800000,
+          "tenantId": null,
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000"
+        }
+      },
+      "expected": {
+        "tx": {
+          "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+          "$namespace": "varnir",
+          "$entry": "sign",
+          "$i": {
+            "owner": {
+              "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+              "network": "TRX-NILE",
+              "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+              "amount": "2500000"
+            }
+          },
+          "$o": {
+            "approved": {
+              "$stream": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2"
+            },
+            "to": {
+              "$stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+            },
+            "tenant": {
+              "$stream": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a"
+            },
+            "invoice": {
+              "$stream": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+            },
+            "wallet": {
+              "$stream": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+            }
+          },
+          "$r": {}
+        }
+      }
+    },
+    {
+      "name": "hub-invoice-tenant-id-absent",
+      "identity": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+      "proposalId": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "proposal": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "payinvoice",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000",
+          "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "tenant": {
+            "id": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "version": 3,
+            "maxFee": "3500"
+          }
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": {
+          "id": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+        },
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "streams": {
+        "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1": {
+          "kind": "varnir.invoice",
+          "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+          "state": "open",
+          "expires": 4102444800000,
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000"
+        }
+      },
+      "expected": {
+        "tx": {
+          "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+          "$namespace": "varnir",
+          "$entry": "sign",
+          "$i": {
+            "owner": {
+              "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+              "network": "TRX-NILE",
+              "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+              "amount": "2500000"
+            }
+          },
+          "$o": {
+            "approved": {
+              "$stream": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2"
+            },
+            "to": {
+              "$stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+            },
+            "tenant": {
+              "$stream": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a"
+            },
+            "invoice": {
+              "$stream": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+            },
+            "wallet": {
+              "$stream": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+            }
+          },
+          "$r": {}
+        }
+      }
+    },
+    {
+      "name": "malformed-tenancy-invoice-names-no-invoice-tenant",
+      "identity": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+      "proposalId": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "proposal": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "payinvoice",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000",
+          "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "tenant": {
+            "id": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "version": 3,
+            "maxFee": "3500"
+          }
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": {
+          "id": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+        },
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "streams": {
+        "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1": {
+          "kind": "varnir.invoice",
+          "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+          "state": "open",
+          "expires": 4102444800000,
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000"
+        }
+      },
+      "expected": {
+        "tx": {
+          "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+          "$namespace": "varnir",
+          "$entry": "sign",
+          "$i": {
+            "owner": {
+              "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+              "network": "TRX-NILE",
+              "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+              "amount": "2500000"
+            }
+          },
+          "$o": {
+            "approved": {
+              "$stream": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2"
+            },
+            "to": {
+              "$stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+            },
+            "tenant": {
+              "$stream": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a"
+            },
+            "invoice": {
+              "$stream": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+            },
+            "wallet": {
+              "$stream": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+            }
+          },
+          "$r": {}
+        }
+      }
+    },
+    {
+      "name": "tenancy-invoice-no-escrow",
+      "identity": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+      "proposalId": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "proposal": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "payinvoice",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000",
+          "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "tenant": {
+            "id": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "version": 3,
+            "maxFee": "3500"
+          }
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": {
+          "id": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "streams": {
+        "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1": {
+          "kind": "varnir.invoice",
+          "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+          "state": "open",
+          "expires": 4102444800000,
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fees": {
+            "service": {
+              "bps": 100,
+              "min": "250000",
+              "flat": "0"
+            },
+            "deposit": null
+          },
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000"
+        },
+        "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7": {
+          "kind": "varnir.tenant",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "feeConfig": {
+            "version": 3,
+            "shards": 4,
+            "rates": {
+              "transfer": {
+                "bps": 10,
+                "flat": "1000"
+              }
+            }
+          },
+          "signing": {
+            "mode": "membership"
+          },
+          "suspended": false
+        },
+        "69e079492d71e9470b0d88091cafed4e264dfd5153c2ce6dcbc06c20a1278fee": {
+          "kind": "varnir.tenant.shard",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "index": 3,
+          "copy": {
+            "epoch": 1,
+            "validUntil": 4102444800000,
+            "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "seq": 1,
+            "feeConfig": {
+              "version": 3,
+              "shards": 4,
+              "rates": {
+                "transfer": {
+                  "bps": 10,
+                  "flat": "1000"
+                }
+              }
+            },
+            "suspended": false,
+            "creditPrices": {
+              "invoice.service": 5
+            }
+          }
+        }
+      },
+      "expected": {
+        "tx": {
+          "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+          "$namespace": "varnir",
+          "$entry": "sign",
+          "$i": {
+            "owner": {
+              "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+              "network": "TRX-NILE",
+              "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+              "amount": "2500000"
+            }
+          },
+          "$o": {
+            "approved": {
+              "$stream": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2"
+            },
+            "to": {
+              "$stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+            },
+            "invoice": {
+              "$stream": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+            },
+            "wallet": {
+              "$stream": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+            },
+            "invoiceTenant": {
+              "$stream": "69e079492d71e9470b0d88091cafed4e264dfd5153c2ce6dcbc06c20a1278fee"
+            }
+          },
+          "$r": {}
+        }
+      }
+    },
+    {
+      "name": "tenancy-invoice-escrow-already-paid",
+      "identity": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+      "proposalId": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "proposal": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "payinvoice",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000",
+          "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "tenant": {
+            "id": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "version": 3,
+            "maxFee": "3500"
+          }
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": {
+          "id": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+        },
+        "tenantFee": {
+          "state": "paid",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "streams": {
+        "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1": {
+          "kind": "varnir.invoice",
+          "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+          "state": "open",
+          "expires": 4102444800000,
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fees": {
+            "service": {
+              "bps": 100,
+              "min": "250000",
+              "flat": "0"
+            },
+            "deposit": null
+          },
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000"
+        },
+        "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7": {
+          "kind": "varnir.tenant",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "feeConfig": {
+            "version": 3,
+            "shards": 4,
+            "rates": {
+              "transfer": {
+                "bps": 10,
+                "flat": "1000"
+              }
+            }
+          },
+          "signing": {
+            "mode": "membership"
+          },
+          "suspended": false
+        },
+        "69e079492d71e9470b0d88091cafed4e264dfd5153c2ce6dcbc06c20a1278fee": {
+          "kind": "varnir.tenant.shard",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "index": 3,
+          "copy": {
+            "epoch": 1,
+            "validUntil": 4102444800000,
+            "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "seq": 1,
+            "feeConfig": {
+              "version": 3,
+              "shards": 4,
+              "rates": {
+                "transfer": {
+                  "bps": 10,
+                  "flat": "1000"
+                }
+              }
+            },
+            "suspended": false,
+            "creditPrices": {
+              "invoice.service": 5
+            }
+          }
+        }
+      },
+      "expected": {
+        "tx": {
+          "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+          "$namespace": "varnir",
+          "$entry": "sign",
+          "$i": {
+            "owner": {
+              "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+              "network": "TRX-NILE",
+              "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+              "amount": "2500000"
+            }
+          },
+          "$o": {
+            "approved": {
+              "$stream": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2"
+            },
+            "to": {
+              "$stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+            },
+            "invoice": {
+              "$stream": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+            },
+            "wallet": {
+              "$stream": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+            },
+            "invoiceTenant": {
+              "$stream": "69e079492d71e9470b0d88091cafed4e264dfd5153c2ce6dcbc06c20a1278fee"
+            }
+          },
+          "$r": {}
+        }
+      }
+    },
+    {
+      "name": "tenancy-invoice-creator-on-a-priority-shard",
+      "identity": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+      "proposalId": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "proposal": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "payinvoice",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000",
+          "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "tenant": {
+            "id": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "version": 3,
+            "maxFee": "3500"
+          }
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": {
+          "id": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+        },
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "streams": {
+        "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1": {
+          "kind": "varnir.invoice",
+          "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+          "state": "open",
+          "expires": 4102444800000,
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fees": {
+            "service": {
+              "bps": 100,
+              "min": "250000",
+              "flat": "0"
+            },
+            "deposit": null
+          },
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000"
+        },
+        "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7": {
+          "kind": "varnir.tenant",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "feeConfig": {
+            "version": 3,
+            "shards": 4,
+            "rates": {
+              "transfer": {
+                "bps": 10,
+                "flat": "1000"
+              }
+            },
+            "priority": {
+              "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256": 256
+            }
+          },
+          "signing": {
+            "mode": "membership"
+          },
+          "suspended": false
+        },
+        "63cfa454e5202c39dfebd49a4e76024c95e8dc8f3a47e22d0b03653d845a96e0": {
+          "kind": "varnir.tenant.shard",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "index": 256,
+          "copy": {
+            "epoch": 1,
+            "validUntil": 4102444800000,
+            "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "seq": 1,
+            "feeConfig": {
+              "version": 3,
+              "shards": 4,
+              "rates": {
+                "transfer": {
+                  "bps": 10,
+                  "flat": "1000"
+                }
+              },
+              "priority": {
+                "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256": 256
+              }
+            },
+            "suspended": false,
+            "creditPrices": {
+              "invoice.service": 5
+            }
+          }
+        }
+      },
+      "expected": {
+        "tx": {
+          "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+          "$namespace": "varnir",
+          "$entry": "sign",
+          "$i": {
+            "owner": {
+              "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+              "network": "TRX-NILE",
+              "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+              "amount": "2500000"
+            }
+          },
+          "$o": {
+            "approved": {
+              "$stream": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2"
+            },
+            "to": {
+              "$stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+            },
+            "tenant": {
+              "$stream": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a"
+            },
+            "invoice": {
+              "$stream": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+            },
+            "wallet": {
+              "$stream": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+            },
+            "invoiceTenant": {
+              "$stream": "63cfa454e5202c39dfebd49a4e76024c95e8dc8f3a47e22d0b03653d845a96e0"
+            }
+          },
+          "$r": {}
+        }
+      }
+    },
+    {
+      "name": "proposal-records-no-invoice",
+      "identity": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+      "proposalId": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "proposal": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "payinvoice",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000",
+          "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "tenant": {
+            "id": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "version": 3,
+            "maxFee": "3500"
+          }
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "streams": {
+        "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1": {
+          "kind": "varnir.invoice",
+          "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+          "state": "open",
+          "expires": 4102444800000,
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fees": {
+            "service": {
+              "bps": 100,
+              "min": "250000",
+              "flat": "0"
+            },
+            "deposit": null
+          },
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000"
+        },
+        "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7": {
+          "kind": "varnir.tenant",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "feeConfig": {
+            "version": 3,
+            "shards": 4,
+            "rates": {
+              "transfer": {
+                "bps": 10,
+                "flat": "1000"
+              }
+            }
+          },
+          "signing": {
+            "mode": "membership"
+          },
+          "suspended": false
+        },
+        "69e079492d71e9470b0d88091cafed4e264dfd5153c2ce6dcbc06c20a1278fee": {
+          "kind": "varnir.tenant.shard",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "index": 3,
+          "copy": {
+            "epoch": 1,
+            "validUntil": 4102444800000,
+            "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "seq": 1,
+            "feeConfig": {
+              "version": 3,
+              "shards": 4,
+              "rates": {
+                "transfer": {
+                  "bps": 10,
+                  "flat": "1000"
+                }
+              }
+            },
+            "suspended": false,
+            "creditPrices": {
+              "invoice.service": 5
+            }
+          }
+        }
+      },
+      "expected": {
+        "error": {
+          "code": "VALIDATION",
+          "message": "Proposal f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2: PayInvoice - the proposal does not record its invoice; void it and pay again."
+        }
+      }
+    },
+    {
+      "name": "proposal-records-no-recipient",
+      "identity": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+      "proposalId": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "proposal": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "payinvoice",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000",
+          "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "tenant": {
+            "id": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "version": 3,
+            "maxFee": "3500"
+          }
+        },
+        "invoice": {
+          "id": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+        },
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "streams": {
+        "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1": {
+          "kind": "varnir.invoice",
+          "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+          "state": "open",
+          "expires": 4102444800000,
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fees": {
+            "service": {
+              "bps": 100,
+              "min": "250000",
+              "flat": "0"
+            },
+            "deposit": null
+          },
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000"
+        },
+        "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7": {
+          "kind": "varnir.tenant",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "feeConfig": {
+            "version": 3,
+            "shards": 4,
+            "rates": {
+              "transfer": {
+                "bps": 10,
+                "flat": "1000"
+              }
+            }
+          },
+          "signing": {
+            "mode": "membership"
+          },
+          "suspended": false
+        },
+        "69e079492d71e9470b0d88091cafed4e264dfd5153c2ce6dcbc06c20a1278fee": {
+          "kind": "varnir.tenant.shard",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "index": 3,
+          "copy": {
+            "epoch": 1,
+            "validUntil": 4102444800000,
+            "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "seq": 1,
+            "feeConfig": {
+              "version": 3,
+              "shards": 4,
+              "rates": {
+                "transfer": {
+                  "bps": 10,
+                  "flat": "1000"
+                }
+              }
+            },
+            "suspended": false,
+            "creditPrices": {
+              "invoice.service": 5
+            }
+          }
+        }
+      },
+      "expected": {
+        "error": {
+          "code": "VALIDATION",
+          "message": "Proposal f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2: PayInvoice - the proposal does not record its invoice; void it and pay again."
+        }
+      }
+    },
+    {
+      "name": "invoice-not-on-the-ledger",
+      "identity": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+      "proposalId": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "proposal": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "payinvoice",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000",
+          "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "tenant": {
+            "id": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "version": 3,
+            "maxFee": "3500"
+          }
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": {
+          "id": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+        },
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "streams": {},
+      "expected": {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "invoice c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1 is not on the ledger (not found on 2 agreeing nodes). Nothing was signed."
+        }
+      }
+    },
+    {
+      "name": "invoice-unreadable-is-retryable",
+      "identity": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+      "proposalId": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "proposal": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "payinvoice",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000",
+          "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "tenant": {
+            "id": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "version": 3,
+            "maxFee": "3500"
+          }
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": {
+          "id": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+        },
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "streams": {
+        "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1": "unreadable"
+      },
+      "expected": {
+        "error": {
+          "code": "NODE_UNREACHABLE",
+          "message": "invoice c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1 could not be read from the ledger nodes (no quorum of nodes answered). Nothing was signed. Try again."
+        }
+      }
+    },
+    {
+      "name": "tenancy-invoice-names-no-creator",
+      "identity": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+      "proposalId": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "proposal": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "payinvoice",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000",
+          "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "tenant": {
+            "id": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "version": 3,
+            "maxFee": "3500"
+          }
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": {
+          "id": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+        },
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "streams": {
+        "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1": {
+          "kind": "varnir.invoice",
+          "creator": "nobody",
+          "state": "open",
+          "expires": 4102444800000,
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fees": {
+            "service": {
+              "bps": 100,
+              "min": "250000",
+              "flat": "0"
+            },
+            "deposit": null
+          },
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000"
+        },
+        "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7": {
+          "kind": "varnir.tenant",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "feeConfig": {
+            "version": 3,
+            "shards": 4,
+            "rates": {
+              "transfer": {
+                "bps": 10,
+                "flat": "1000"
+              }
+            }
+          },
+          "signing": {
+            "mode": "membership"
+          },
+          "suspended": false
+        },
+        "69e079492d71e9470b0d88091cafed4e264dfd5153c2ce6dcbc06c20a1278fee": {
+          "kind": "varnir.tenant.shard",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "index": 3,
+          "copy": {
+            "epoch": 1,
+            "validUntil": 4102444800000,
+            "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "seq": 1,
+            "feeConfig": {
+              "version": 3,
+              "shards": 4,
+              "rates": {
+                "transfer": {
+                  "bps": 10,
+                  "flat": "1000"
+                }
+              }
+            },
+            "suspended": false,
+            "creditPrices": {
+              "invoice.service": 5
+            }
+          }
+        }
+      },
+      "expected": {
+        "error": {
+          "code": "VALIDATION",
+          "message": "the invoice names no creator. Nothing was signed."
+        }
+      }
+    },
+    {
+      "name": "creator-shard-unreadable-is-retryable",
+      "identity": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+      "proposalId": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "proposal": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "payinvoice",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000",
+          "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "tenant": {
+            "id": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "version": 3,
+            "maxFee": "3500"
+          }
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": {
+          "id": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+        },
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "streams": {
+        "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1": {
+          "kind": "varnir.invoice",
+          "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+          "state": "open",
+          "expires": 4102444800000,
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fees": {
+            "service": {
+              "bps": 100,
+              "min": "250000",
+              "flat": "0"
+            },
+            "deposit": null
+          },
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000"
+        },
+        "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7": {
+          "kind": "varnir.tenant",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "feeConfig": {
+            "version": 3,
+            "shards": 4,
+            "rates": {
+              "transfer": {
+                "bps": 10,
+                "flat": "1000"
+              }
+            }
+          },
+          "signing": {
+            "mode": "membership"
+          },
+          "suspended": false
+        },
+        "69e079492d71e9470b0d88091cafed4e264dfd5153c2ce6dcbc06c20a1278fee": "unreadable"
+      },
+      "expected": {
+        "error": {
+          "code": "NODE_UNREACHABLE",
+          "message": "The invoice's tenancy shard for its creator could not be worked out (a stream could not be read from the ledger nodes: no quorum of nodes answered), so the payment cannot name it. Nothing was signed. Retry later, or pay the invoice's address on L1."
+        }
+      }
+    },
+    {
+      "name": "transfer-entry-ignores-a-recorded-invoice",
+      "identity": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+      "proposalId": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "proposal": {
+        "requiresTreasury": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "entry": "transfer",
+        "request": {
+          "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000"
+        },
+        "recipient": {
+          "stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+        },
+        "invoice": {
+          "id": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+        },
+        "tenantFee": {
+          "state": "held",
+          "shard": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fee": "3500",
+          "asset": "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c"
+        },
+        "proposedBy": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expiresAt": "2100-01-01T00:00:00.000Z"
+      },
+      "streams": {
+        "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1": {
+          "kind": "varnir.invoice",
+          "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+          "state": "open",
+          "expires": 4102444800000,
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "fees": {
+            "service": {
+              "bps": 100,
+              "min": "250000",
+              "flat": "0"
+            },
+            "deposit": null
+          },
+          "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "2500000"
+        },
+        "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7": {
+          "kind": "varnir.tenant",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "feeConfig": {
+            "version": 3,
+            "shards": 4,
+            "rates": {
+              "transfer": {
+                "bps": 10,
+                "flat": "1000"
+              }
+            }
+          },
+          "signing": {
+            "mode": "membership"
+          },
+          "suspended": false
+        },
+        "69e079492d71e9470b0d88091cafed4e264dfd5153c2ce6dcbc06c20a1278fee": {
+          "kind": "varnir.tenant.shard",
+          "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+          "index": 3,
+          "copy": {
+            "epoch": 1,
+            "validUntil": 4102444800000,
+            "tenantId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+            "seq": 1,
+            "feeConfig": {
+              "version": 3,
+              "shards": 4,
+              "rates": {
+                "transfer": {
+                  "bps": 10,
+                  "flat": "1000"
+                }
+              }
+            },
+            "suspended": false,
+            "creditPrices": {
+              "invoice.service": 5
+            }
+          }
+        }
+      },
+      "expected": {
+        "tx": {
+          "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+          "$namespace": "varnir",
+          "$entry": "sign",
+          "$i": {
+            "owner": {
+              "$stream": "ee13197e2ac29ee0369fedcd6dc17f8eb65c17aa96c0828f080a81af003b5d04",
+              "network": "TRX-NILE",
+              "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+              "amount": "2500000"
+            }
+          },
+          "$o": {
+            "approved": {
+              "$stream": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2"
+            },
+            "to": {
+              "$stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+            },
+            "tenant": {
+              "$stream": "8422186e797b2aee8179a6fb2e708a4246d7a5cee8da0a531c8ffdce2529041a"
+            }
+          },
+          "$r": {}
+        }
+      }
+    }
+  ]
+}

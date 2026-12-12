@@ -1,0 +1,437 @@
+{
+  "$comment": "Generated from the chain-client reference (l1AddressProblem) by generate-addresses.ts - do not hand-edit. ok: whether send() accepts `address` as a destination on `network`; a refusal is VALIDATION, raised before any lookup or signature.",
+  "keccak": [
+    {
+      "input": "",
+      "hex": "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+    },
+    {
+      "input": "abc",
+      "hex": "4e03657aea45a94fc7d47ba826c8d667c0d1e6e33a64a036ec44f58fa12d6c45"
+    },
+    {
+      "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "hex": "34367dc248bbd832f4e3e69dfaac2f92638bd0bbd18f2912ba4ef454919cf446"
+    },
+    {
+      "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "hex": "a6c4d403279fe3e0af03729caada8374b5ca54d8065329a3ebcaeb4b60aa386e"
+    },
+    {
+      "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "hex": "96ea54061def936c4be90b518992fdc6f12f535068a256229aca54267b4d084d"
+    }
+  ],
+  "regressions": [
+    {
+      "id": "refuses_unknown_address_family",
+      "network": "sol",
+      "address": "DYw8jCTfwHNRJhhmFcbXvVDTqWMEVFBX6ZKUmG5CNSKK",
+      "settlement": "auto"
+    },
+    {
+      "id": "refuses_unknown_address_family_l1",
+      "network": "soldev",
+      "address": "DYw8jCTfwHNRJhhmFcbXvVDTqWMEVFBX6ZKUmG5CNSKK",
+      "settlement": "l1"
+    },
+    {
+      "id": "refuses_btc_testnet4_mainnet_address_on_send",
+      "network": "btc-testnet4",
+      "address": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+      "settlement": "auto"
+    },
+    {
+      "id": "refuses_btc_testnet4_evm_address_on_send",
+      "network": "btc-testnet4",
+      "address": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "settlement": "l1"
+    },
+    {
+      "id": "refuses_bad_eip55_mixed_case",
+      "network": "sep",
+      "address": "0x5AAeb6053F3E94C9b9A09f33669435E7Ef1BeAed",
+      "settlement": "auto"
+    },
+    {
+      "id": "refuses_surrounding_whitespace_evm",
+      "network": "sep",
+      "address": " 0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "settlement": "auto"
+    },
+    {
+      "id": "refuses_surrounding_whitespace_tron",
+      "network": "niles",
+      "address": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH ",
+      "settlement": "l1"
+    },
+    {
+      "id": "refuses_evm_without_0x",
+      "network": "sep",
+      "address": "5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "settlement": "auto"
+    },
+    {
+      "id": "refuses_tron_hex_41_form",
+      "network": "niles",
+      "address": "415aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "settlement": "auto"
+    },
+    {
+      "id": "refuses_uppercase_identity_id",
+      "network": "niles",
+      "address": "3518A21E0E856E212DD79AB6E381D598388794C9B76F05258845FD2F07B4D256",
+      "settlement": "auto"
+    },
+    {
+      "id": "refuses_identity_id_under_settlement_l1",
+      "network": "niles",
+      "address": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+      "settlement": "l1"
+    },
+    {
+      "id": "refuses_tron_address_on_evm_network",
+      "network": "sep",
+      "address": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+      "settlement": "auto"
+    },
+    {
+      "id": "refuses_evm_address_on_tron_network",
+      "network": "niles",
+      "address": "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed",
+      "settlement": "auto"
+    }
+  ],
+  "cases": [
+    {
+      "network": "sep",
+      "address": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "ok": true,
+      "why": "all lower case carries no checksum"
+    },
+    {
+      "network": "sep",
+      "address": "0x5AAEB6053F3E94C9B9A09F33669435E7EF1BEAED",
+      "ok": true,
+      "why": "all upper case carries no checksum"
+    },
+    {
+      "network": "sep",
+      "address": "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed",
+      "ok": true,
+      "why": "valid EIP-55 checksum"
+    },
+    {
+      "network": "tbnb",
+      "address": "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed",
+      "ok": true,
+      "why": "another EVM network"
+    },
+    {
+      "network": "base-sepolia",
+      "address": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "ok": true,
+      "why": "another EVM network"
+    },
+    {
+      "network": "polygon-amoy",
+      "address": "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed",
+      "ok": true,
+      "why": "another EVM network"
+    },
+    {
+      "network": "sep",
+      "address": "0x5AAeb6053F3E94C9b9A09f33669435E7Ef1BeAed",
+      "ok": false,
+      "why": "mixed case with one letter flipped: bad EIP-55 checksum"
+    },
+    {
+      "network": "sep",
+      "address": "5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "ok": false,
+      "why": "no 0x prefix"
+    },
+    {
+      "network": "sep",
+      "address": "0xaaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "ok": false,
+      "why": "39 hex characters"
+    },
+    {
+      "network": "sep",
+      "address": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed0",
+      "ok": false,
+      "why": "41 hex characters"
+    },
+    {
+      "network": "sep",
+      "address": "0xgaaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "ok": false,
+      "why": "not hex"
+    },
+    {
+      "network": "sep",
+      "address": " 0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "ok": false,
+      "why": "surrounding whitespace"
+    },
+    {
+      "network": "sep",
+      "address": "",
+      "ok": false,
+      "why": "empty"
+    },
+    {
+      "network": "sep",
+      "address": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+      "ok": false,
+      "why": "a Tron address on an EVM network"
+    },
+    {
+      "network": "sep",
+      "address": "tb1qw508d6qejxtdg4y5r3zarvary0c5xw7kxpjzsx",
+      "ok": false,
+      "why": "a Bitcoin address on an EVM network"
+    },
+    {
+      "network": "sep",
+      "address": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+      "ok": false,
+      "why": "a Varnir identity id is not an L1 address"
+    },
+    {
+      "network": "niles",
+      "address": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+      "ok": true,
+      "why": "valid T-address"
+    },
+    {
+      "network": "niles",
+      "address": "TJRabPrwbZy45sbavfcjinPJC18kjpRTv8",
+      "ok": true,
+      "why": "valid T-address"
+    },
+    {
+      "network": "niles",
+      "address": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYJ",
+      "ok": false,
+      "why": "bad base58check checksum"
+    },
+    {
+      "network": "niles",
+      "address": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZY",
+      "ok": false,
+      "why": "truncated"
+    },
+    {
+      "network": "niles",
+      "address": "tLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+      "ok": false,
+      "why": "lower-case first letter is not base58 of this payload"
+    },
+    {
+      "network": "niles",
+      "address": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "ok": false,
+      "why": "an EVM address on Tron"
+    },
+    {
+      "network": "niles",
+      "address": "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed",
+      "ok": false,
+      "why": "an EVM address on Tron"
+    },
+    {
+      "network": "niles",
+      "address": "415aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "ok": false,
+      "why": "Tron hex form is not accepted for a send"
+    },
+    {
+      "network": "niles",
+      "address": "mipcBbFg9gMiCh81Kj8tqqdgoZub1ZJRfn",
+      "ok": false,
+      "why": "a Bitcoin address on Tron"
+    },
+    {
+      "network": "niles",
+      "address": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+      "ok": false,
+      "why": "a Varnir identity id is not an L1 address"
+    },
+    {
+      "network": "niles",
+      "address": "",
+      "ok": false,
+      "why": "empty"
+    },
+    {
+      "network": "btc-testnet4",
+      "address": "tb1qw508d6qejxtdg4y5r3zarvary0c5xw7kxpjzsx",
+      "ok": true,
+      "why": "testnet P2WPKH"
+    },
+    {
+      "network": "btc-testnet4",
+      "address": "TB1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KXPJZSX",
+      "ok": true,
+      "why": "upper-case bech32 is valid"
+    },
+    {
+      "network": "btc-testnet4",
+      "address": "tb1pqqqqp399et2xygdj5xreqhjjvcmzhxw4aywxecjdzew6hylgvsesf3hn0c",
+      "ok": true,
+      "why": "testnet P2TR"
+    },
+    {
+      "network": "btc-testnet4",
+      "address": "mipcBbFg9gMiCh81Kj8tqqdgoZub1ZJRfn",
+      "ok": true,
+      "why": "testnet P2PKH"
+    },
+    {
+      "network": "btc-testnet4",
+      "address": "2MzQwSSnBHWHqSAqtTVQ6v47XtaisrJa1Vc",
+      "ok": true,
+      "why": "testnet P2SH"
+    },
+    {
+      "network": "btc-testnet4",
+      "address": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+      "ok": false,
+      "why": "mainnet bech32 on testnet4: wrong HRP"
+    },
+    {
+      "network": "btc-testnet4",
+      "address": "1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2",
+      "ok": false,
+      "why": "mainnet base58 on testnet4: wrong version byte"
+    },
+    {
+      "network": "btc-testnet4",
+      "address": "bcrt1qw508d6qejxtdg4y5r3zarvary0c5xw7kygt080",
+      "ok": false,
+      "why": "regtest HRP on testnet4"
+    },
+    {
+      "network": "btc-testnet4",
+      "address": "tb1qw508d6qejxtdg4y5r3zarvary0c5xw7kxpjzsq",
+      "ok": false,
+      "why": "bad bech32 checksum"
+    },
+    {
+      "network": "btc-testnet4",
+      "address": "tb1qW508d6qejxtdg4y5r3zarvary0c5xw7kxpjzsx",
+      "ok": false,
+      "why": "mixed-case bech32"
+    },
+    {
+      "network": "btc-testnet4",
+      "address": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "ok": false,
+      "why": "an EVM address on Bitcoin"
+    },
+    {
+      "network": "btc-testnet4",
+      "address": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+      "ok": false,
+      "why": "a Tron address on Bitcoin"
+    },
+    {
+      "network": "btc-testnet4",
+      "address": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+      "ok": false,
+      "why": "a Varnir identity id is not an L1 address"
+    },
+    {
+      "network": "btc-testnet4",
+      "address": "",
+      "ok": false,
+      "why": "empty"
+    },
+    {
+      "network": "btc-signet",
+      "address": "tb1qw508d6qejxtdg4y5r3zarvary0c5xw7kxpjzsx",
+      "ok": true,
+      "why": "signet P2WPKH (same tb1 form as testnet4)"
+    },
+    {
+      "network": "btc-signet",
+      "address": "tb1pqqqqp399et2xygdj5xreqhjjvcmzhxw4aywxecjdzew6hylgvsesf3hn0c",
+      "ok": true,
+      "why": "signet P2TR"
+    },
+    {
+      "network": "btc-signet",
+      "address": "mipcBbFg9gMiCh81Kj8tqqdgoZub1ZJRfn",
+      "ok": true,
+      "why": "signet P2PKH"
+    },
+    {
+      "network": "btc-signet",
+      "address": "2MzQwSSnBHWHqSAqtTVQ6v47XtaisrJa1Vc",
+      "ok": true,
+      "why": "signet P2SH"
+    },
+    {
+      "network": "btc-signet",
+      "address": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+      "ok": false,
+      "why": "mainnet bech32 on signet: wrong HRP"
+    },
+    {
+      "network": "btc-signet",
+      "address": "1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2",
+      "ok": false,
+      "why": "mainnet base58 on signet: wrong version byte"
+    },
+    {
+      "network": "btc-signet",
+      "address": "bcrt1qw508d6qejxtdg4y5r3zarvary0c5xw7kygt080",
+      "ok": false,
+      "why": "regtest HRP on signet"
+    },
+    {
+      "network": "btc-signet",
+      "address": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "ok": false,
+      "why": "an EVM address on Bitcoin"
+    },
+    {
+      "network": "sol",
+      "address": "DYw8jCTfwHNRJhhmFcbXvVDTqWMEVFBX6ZKUmG5CNSKK",
+      "ok": false,
+      "why": "solana is an unchecked family: refused"
+    },
+    {
+      "network": "soldev",
+      "address": "DYw8jCTfwHNRJhhmFcbXvVDTqWMEVFBX6ZKUmG5CNSKK",
+      "ok": false,
+      "why": "solana is an unchecked family: refused"
+    },
+    {
+      "network": "sep",
+      "address": " 0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "ok": false,
+      "why": "surrounding whitespace"
+    },
+    {
+      "network": "sep",
+      "address": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed\n",
+      "ok": false,
+      "why": "trailing newline"
+    },
+    {
+      "network": "niles",
+      "address": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH ",
+      "ok": false,
+      "why": "trailing space"
+    },
+    {
+      "network": "sep",
+      "address": "3518A21E0E856E212DD79AB6E381D598388794C9B76F05258845FD2F07B4D256",
+      "ok": false,
+      "why": "an upper-case identity id is neither an address nor a valid identity id"
+    }
+  ]
+}

@@ -1,0 +1,3800 @@
+{
+  "$comment": "Generated from @varnir/chain-client by generate-results.ts - do not hand-edit. Pins what a method RETURNS or throws for scripted answers, and every request it makes on the way (not deduplicated). See the generator header for the answer format.",
+  "identityPlaceholder": "{identity}",
+  "otherIdentityPlaceholder": "{other}",
+  "privateKey": "0xe01fea8a48e2854fdd0255c12b1d704967d9401f11c3f4980006ced8977574dc",
+  "tenantsContract": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "cases": [
+    {
+      "name": "getBalances: native, registry token, legacy symbol, unknown token, held order, reserved order",
+      "method": "getBalances",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/console/stream/{identity}": [
+          {
+            "status": 200,
+            "body": {
+              "layer2": {
+                "TRX-NILE": {
+                  "#native": {
+                    "balance": "2500000"
+                  },
+                  "a614f803b6fd780986a42c78ec9c7f77e6ded13c": {
+                    "balance": "1230000"
+                  },
+                  "USDT": {
+                    "balance": "7000000"
+                  },
+                  "ffff": {
+                    "balance": "5"
+                  }
+                },
+                "SEP": {
+                  "#native": {
+                    "balance": "1000000000000000000"
+                  }
+                },
+                "UNKNOWN-NET": {
+                  "#native": {
+                    "balance": "9"
+                  }
+                }
+              },
+              "orderHold": {
+                "HASHHELD": {
+                  "network": "TRX-NILE",
+                  "token": "#native",
+                  "amount": "300000"
+                },
+                "HASHHELD2": {
+                  "network": "tBNB",
+                  "amount": "42"
+                }
+              }
+            }
+          }
+        ],
+        "/console/stream/cfc6d4133fbe5ea99762c7b8dd9925074b158bf3ad24dc88cd2c5113f2dc02c0": [
+          {
+            "status": 200,
+            "body": {
+              "tokens": {
+                "TRX-NILE": {
+                  "a614f803b6fd780986a42c78ec9c7f77e6ded13c": {
+                    "symbol": "USDT",
+                    "decimals": 6,
+                    "chargeable": true
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "/book/orders": [
+          {
+            "status": 200,
+            "body": [
+              {
+                "orderHash": "HASHOPEN",
+                "order": {
+                  "maker": "{identity}",
+                  "give": {
+                    "network": "TRX-NILE",
+                    "token": "#native",
+                    "amount": "1000000"
+                  }
+                }
+              },
+              {
+                "orderHash": "HASHHELD",
+                "order": {
+                  "maker": "{identity}",
+                  "give": {
+                    "network": "TRX-NILE",
+                    "token": "#native",
+                    "amount": "300000"
+                  }
+                }
+              },
+              {
+                "orderHash": "HASHOTHER",
+                "order": {
+                  "maker": "{other}",
+                  "give": {
+                    "network": "TRX-NILE",
+                    "token": "#native",
+                    "amount": "5"
+                  }
+                }
+              },
+              {
+                "orderHash": "HASHTOKEN",
+                "order": {
+                  "maker": "{identity}",
+                  "give": {
+                    "network": "TRX-NILE",
+                    "token": "a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+                    "amount": "2000000"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/cfc6d4133fbe5ea99762c7b8dd9925074b158bf3ad24dc88cd2c5113f2dc02c0"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/book/orders"
+        }
+      ],
+      "result": [
+        {
+          "chain": "niles",
+          "token": null,
+          "symbol": "TRX",
+          "raw": "2500000",
+          "amount": "2.5",
+          "decimals": 6,
+          "reserved": "1000000",
+          "available": "1500000",
+          "reservedKnown": true,
+          "held": "300000"
+        },
+        {
+          "chain": "niles",
+          "token": "a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "symbol": "USDT",
+          "raw": "1230000",
+          "amount": "1.23",
+          "decimals": 6,
+          "reserved": "2000000",
+          "available": "0",
+          "reservedKnown": true,
+          "held": "0"
+        },
+        {
+          "chain": "niles",
+          "token": "USDT",
+          "symbol": "USDT",
+          "raw": "7000000",
+          "amount": "7",
+          "decimals": 6,
+          "reserved": "0",
+          "available": "7000000",
+          "reservedKnown": true,
+          "held": "0"
+        },
+        {
+          "chain": "niles",
+          "token": "ffff",
+          "symbol": "ffff",
+          "raw": "5",
+          "amount": null,
+          "decimals": null,
+          "reserved": "0",
+          "available": "5",
+          "reservedKnown": true,
+          "held": "0"
+        },
+        {
+          "chain": "sep",
+          "token": null,
+          "symbol": "ETH",
+          "raw": "1000000000000000000",
+          "amount": "1",
+          "decimals": 18,
+          "reserved": "0",
+          "available": "1000000000000000000",
+          "reservedKnown": true,
+          "held": "0"
+        },
+        {
+          "chain": null,
+          "token": null,
+          "symbol": "UNKNOWN-NET",
+          "raw": "9",
+          "amount": null,
+          "decimals": null,
+          "reserved": "0",
+          "available": "9",
+          "reservedKnown": true,
+          "held": "0"
+        },
+        {
+          "chain": "tbnb",
+          "token": null,
+          "symbol": "BNB",
+          "raw": "0",
+          "amount": "0",
+          "decimals": 18,
+          "reserved": "0",
+          "available": "0",
+          "reservedKnown": true,
+          "held": "42"
+        }
+      ]
+    },
+    {
+      "name": "getBalances: order book unreadable -> reservedKnown false; registry unreadable -> token scale unknown",
+      "method": "getBalances",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/console/stream/{identity}": [
+          {
+            "status": 200,
+            "body": {
+              "layer2": {
+                "TRX-NILE": {
+                  "#native": {
+                    "balance": "2500000"
+                  },
+                  "a614f803b6fd780986a42c78ec9c7f77e6ded13c": {
+                    "balance": "1230000"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/cfc6d4133fbe5ea99762c7b8dd9925074b158bf3ad24dc88cd2c5113f2dc02c0"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/cfc6d4133fbe5ea99762c7b8dd9925074b158bf3ad24dc88cd2c5113f2dc02c0"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/cfc6d4133fbe5ea99762c7b8dd9925074b158bf3ad24dc88cd2c5113f2dc02c0"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/cfc6d4133fbe5ea99762c7b8dd9925074b158bf3ad24dc88cd2c5113f2dc02c0"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/book/orders"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/book/orders"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/book/orders"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/book/orders"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/orders"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/orders"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/orders"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/orders"
+        }
+      ],
+      "result": [
+        {
+          "chain": "niles",
+          "token": null,
+          "symbol": "TRX",
+          "raw": "2500000",
+          "amount": "2.5",
+          "decimals": 6,
+          "reserved": "0",
+          "available": "2500000",
+          "reservedKnown": false,
+          "held": "0"
+        },
+        {
+          "chain": "niles",
+          "token": "a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "symbol": "a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+          "raw": "1230000",
+          "amount": null,
+          "decimals": null,
+          "reserved": "0",
+          "available": "1230000",
+          "reservedKnown": false,
+          "held": "0"
+        }
+      ]
+    },
+    {
+      "name": "getBalances: /book/orders not a list -> /orders",
+      "method": "getBalances",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/console/stream/{identity}": [
+          {
+            "status": 200,
+            "body": {
+              "layer2": {
+                "TRX-NILE": {
+                  "#native": {
+                    "balance": "2500000"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "/console/stream/cfc6d4133fbe5ea99762c7b8dd9925074b158bf3ad24dc88cd2c5113f2dc02c0": [
+          {
+            "status": 200,
+            "body": {
+              "tokens": {}
+            }
+          }
+        ],
+        "/book/orders": [
+          {
+            "status": 200,
+            "body": {
+              "error": "LEVEL_NOT_FOUND"
+            }
+          }
+        ],
+        "/orders": [
+          {
+            "status": 200,
+            "body": [
+              {
+                "orderHash": "H",
+                "order": {
+                  "maker": "{identity}",
+                  "give": {
+                    "network": "TRX-NILE",
+                    "token": "#native",
+                    "amount": "500000"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/cfc6d4133fbe5ea99762c7b8dd9925074b158bf3ad24dc88cd2c5113f2dc02c0"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/book/orders"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/orders"
+        }
+      ],
+      "result": [
+        {
+          "chain": "niles",
+          "token": null,
+          "symbol": "TRX",
+          "raw": "2500000",
+          "amount": "2.5",
+          "decimals": 6,
+          "reserved": "500000",
+          "available": "2000000",
+          "reservedKnown": true,
+          "held": "0"
+        }
+      ]
+    },
+    {
+      "name": "transferOnLedger: hold reported in $responses",
+      "method": "transferOnLedger",
+      "client": "default",
+      "args": [
+        {
+          "to": "{other}",
+          "chain": "niles",
+          "amount": "1.5"
+        }
+      ],
+      "reads": {
+        "/console/stream/{identity}": [
+          {
+            "status": 200,
+            "body": {
+              "layer2": {
+                "TRX-NILE": {
+                  "#native": {
+                    "balance": "9000000"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "/book/orders": [
+          {
+            "status": 200,
+            "body": []
+          }
+        ]
+      },
+      "ledger": [
+        {
+          "$umid": "abababababababababababababababababababababababababababababababab",
+          "$summary": {
+            "total": 4,
+            "vote": 4,
+            "commit": 1
+          },
+          "$streams": {
+            "new": [],
+            "updated": []
+          },
+          "$responses": [
+            [
+              {
+                "id": "X",
+                "partitions": {}
+              },
+              {
+                "id": "HOLDL2",
+                "hold": {
+                  "kind": "l2",
+                  "state": "held",
+                  "until": "2099-01-01T00:00:00.000Z"
+                }
+              }
+            ]
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "verb": "POST",
+          "base": "gateway",
+          "path": "/a/stream",
+          "body": {
+            "$streams": [
+              "{identity}",
+              "{identity}:stream"
+            ]
+          }
+        },
+        {
+          "verb": "POST",
+          "base": "gateway",
+          "path": "/a/stream",
+          "body": {
+            "$streams": [
+              "{identity}",
+              "{identity}:stream"
+            ]
+          }
+        },
+        {
+          "verb": "POST",
+          "base": "gateway",
+          "path": "/a/stream",
+          "body": {
+            "$streams": [
+              "{identity}",
+              "{identity}:stream"
+            ]
+          }
+        },
+        {
+          "verb": "POST",
+          "base": "gateway",
+          "path": "/a/stream",
+          "body": {
+            "$streams": [
+              "{identity}",
+              "{identity}:stream"
+            ]
+          }
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/book/orders"
+        },
+        {
+          "verb": "POST",
+          "base": "ledger",
+          "path": "/",
+          "body": {
+            "$sigs": {
+              "{identity}": "{sig}"
+            },
+            "$tx": {
+              "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+              "$namespace": "varnir",
+              "$entry": "transfer",
+              "$i": {
+                "owner": {
+                  "$stream": "{identity}",
+                  "network": "TRX-NILE",
+                  "token": "#native",
+                  "amount": "1500000"
+                }
+              },
+              "$o": {
+                "to": {
+                  "$stream": "{other}"
+                }
+              },
+              "$expire": "{expire}"
+            }
+          }
+        }
+      ],
+      "result": {
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "hold": {
+          "id": "HOLDL2",
+          "until": "2099-01-01T00:00:00.000Z",
+          "state": "held",
+          "reason": "new-address",
+          "emailed": null,
+          "kind": "l2",
+          "attemptsLeft": 5
+        }
+      }
+    },
+    {
+      "name": "transferOnLedger: hold read off the created l2.hold stream",
+      "method": "transferOnLedger",
+      "client": "default",
+      "args": [
+        {
+          "to": "{other}",
+          "chain": "niles",
+          "amount": "1.5"
+        }
+      ],
+      "reads": {
+        "/console/stream/{identity}": [
+          {
+            "status": 200,
+            "body": {
+              "layer2": {
+                "TRX-NILE": {
+                  "#native": {
+                    "balance": "9000000"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "/book/orders": [
+          {
+            "status": 200,
+            "body": []
+          }
+        ],
+        "/console/stream/HOLDL2": [
+          {
+            "status": 200,
+            "body": {
+              "to": "{other}",
+              "hold": {
+                "id": "HOLDL2",
+                "kind": "l2",
+                "reason": "new-address",
+                "until": "2099-01-01T00:00:00.000Z",
+                "state": "held",
+                "notify": {
+                  "claimedBy": "g",
+                  "sentAt": "2020-01-01T00:00:00.000Z"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [
+        {
+          "$umid": "abababababababababababababababababababababababababababababababab",
+          "$summary": {
+            "total": 4,
+            "vote": 4,
+            "commit": 1
+          },
+          "$streams": {
+            "new": [
+              {
+                "id": "HOLDL2"
+              }
+            ],
+            "updated": []
+          }
+        }
+      ],
+      "requests": [
+        {
+          "verb": "POST",
+          "base": "gateway",
+          "path": "/a/stream",
+          "body": {
+            "$streams": [
+              "{identity}",
+              "{identity}:stream"
+            ]
+          }
+        },
+        {
+          "verb": "POST",
+          "base": "gateway",
+          "path": "/a/stream",
+          "body": {
+            "$streams": [
+              "{identity}",
+              "{identity}:stream"
+            ]
+          }
+        },
+        {
+          "verb": "POST",
+          "base": "gateway",
+          "path": "/a/stream",
+          "body": {
+            "$streams": [
+              "{identity}",
+              "{identity}:stream"
+            ]
+          }
+        },
+        {
+          "verb": "POST",
+          "base": "gateway",
+          "path": "/a/stream",
+          "body": {
+            "$streams": [
+              "{identity}",
+              "{identity}:stream"
+            ]
+          }
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/book/orders"
+        },
+        {
+          "verb": "POST",
+          "base": "ledger",
+          "path": "/",
+          "body": {
+            "$sigs": {
+              "{identity}": "{sig}"
+            },
+            "$tx": {
+              "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+              "$namespace": "varnir",
+              "$entry": "transfer",
+              "$i": {
+                "owner": {
+                  "$stream": "{identity}",
+                  "network": "TRX-NILE",
+                  "token": "#native",
+                  "amount": "1500000"
+                }
+              },
+              "$o": {
+                "to": {
+                  "$stream": "{other}"
+                }
+              },
+              "$expire": "{expire}"
+            }
+          }
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL2"
+        }
+      ],
+      "result": {
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "hold": {
+          "id": "HOLDL2",
+          "until": "2099-01-01T00:00:00.000Z",
+          "state": "held",
+          "reason": "new-address",
+          "emailed": true,
+          "kind": "l2",
+          "attemptsLeft": 5
+        }
+      }
+    },
+    {
+      "name": "send to an external address: hold off the created l1.presign stream",
+      "method": "send",
+      "client": "default",
+      "args": [
+        {
+          "chain": "niles",
+          "to": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+          "amount": "1.5"
+        }
+      ],
+      "reads": {
+        "/console/stream/{identity}": [
+          {
+            "status": 200,
+            "body": {
+              "layer2": {
+                "TRX-NILE": {
+                  "#native": {
+                    "balance": "9000000"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "/book/orders": [
+          {
+            "status": 200,
+            "body": []
+          }
+        ],
+        "/wallets/by-address/TRX-NILE/TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH": [
+          {
+            "status": 404,
+            "body": {
+              "error": "not found"
+            }
+          }
+        ],
+        "/console/stream/HOLDL1": [
+          {
+            "status": 200,
+            "body": {
+              "toAddress": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+              "wallet": "WALLETSTREAM1",
+              "hold": {
+                "id": "HOLDL1",
+                "kind": "l1",
+                "reason": "new-address",
+                "until": "2099-01-01T00:00:00.000Z",
+                "state": "held",
+                "failedAttempts": 0
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [
+        {
+          "$umid": "abababababababababababababababababababababababababababababababab",
+          "$summary": {
+            "total": 4,
+            "vote": 4,
+            "commit": 1
+          },
+          "$streams": {
+            "new": [
+              {
+                "id": "HOLDL1"
+              }
+            ],
+            "updated": []
+          }
+        }
+      ],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/wallets/by-address/TRX-NILE/TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/wallets/by-address/TRX-NILE/TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/wallets/by-address/TRX-NILE/TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/wallets/by-address/TRX-NILE/TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH"
+        },
+        {
+          "verb": "POST",
+          "base": "gateway",
+          "path": "/a/stream",
+          "body": {
+            "$streams": [
+              "{identity}",
+              "{identity}:stream"
+            ]
+          }
+        },
+        {
+          "verb": "POST",
+          "base": "gateway",
+          "path": "/a/stream",
+          "body": {
+            "$streams": [
+              "{identity}",
+              "{identity}:stream"
+            ]
+          }
+        },
+        {
+          "verb": "POST",
+          "base": "gateway",
+          "path": "/a/stream",
+          "body": {
+            "$streams": [
+              "{identity}",
+              "{identity}:stream"
+            ]
+          }
+        },
+        {
+          "verb": "POST",
+          "base": "gateway",
+          "path": "/a/stream",
+          "body": {
+            "$streams": [
+              "{identity}",
+              "{identity}:stream"
+            ]
+          }
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/book/orders"
+        },
+        {
+          "verb": "POST",
+          "base": "ledger",
+          "path": "/",
+          "body": {
+            "$sigs": {
+              "{identity}": "{sig}"
+            },
+            "$tx": {
+              "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+              "$namespace": "varnir",
+              "$entry": "sign",
+              "$i": {
+                "owner": {
+                  "$stream": "{identity}",
+                  "network": "TRX-NILE",
+                  "token": "#native",
+                  "amount": "1500000",
+                  "to": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH"
+                }
+              },
+              "$r": {},
+              "$expire": "{expire}"
+            }
+          }
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL1"
+        }
+      ],
+      "result": {
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "settledOn": "l1",
+        "speed": "economy",
+        "hold": {
+          "id": "HOLDL1",
+          "until": "2099-01-01T00:00:00.000Z",
+          "state": "held",
+          "reason": "new-address",
+          "emailed": null,
+          "kind": "l1",
+          "attemptsLeft": 5
+        }
+      }
+    },
+    {
+      "name": "getTransferHold: l1",
+      "method": "getTransferHold",
+      "client": "default",
+      "args": [
+        "HOLDL1"
+      ],
+      "reads": {
+        "/console/stream/HOLDL1": [
+          {
+            "status": 200,
+            "body": {
+              "toAddress": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+              "wallet": "WALLETSTREAM1",
+              "hold": {
+                "id": "HOLDL1",
+                "kind": "l1",
+                "reason": "new-address",
+                "until": "2099-01-01T00:00:00.000Z",
+                "state": "held",
+                "failedAttempts": 2
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL1"
+        }
+      ],
+      "result": {
+        "id": "HOLDL1",
+        "until": "2099-01-01T00:00:00.000Z",
+        "state": "held",
+        "reason": "new-address",
+        "emailed": null,
+        "kind": "l1",
+        "attemptsLeft": 3
+      }
+    },
+    {
+      "name": "getTransferHold: l2 released early",
+      "method": "getTransferHold",
+      "client": "default",
+      "args": [
+        "HOLDL2"
+      ],
+      "reads": {
+        "/console/stream/HOLDL2": [
+          {
+            "status": 200,
+            "body": {
+              "to": "{other}",
+              "hold": {
+                "id": "HOLDL2",
+                "kind": "l2",
+                "reason": "new-address",
+                "until": "2099-01-01T00:00:00.000Z",
+                "state": "released-early"
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL2"
+        }
+      ],
+      "result": {
+        "id": "HOLDL2",
+        "until": "2099-01-01T00:00:00.000Z",
+        "state": "released-early",
+        "reason": "new-address",
+        "emailed": null,
+        "kind": "l2",
+        "attemptsLeft": 5
+      }
+    },
+    {
+      "name": "getTransferHold: no hold block",
+      "method": "getTransferHold",
+      "client": "default",
+      "args": [
+        "PLAIN"
+      ],
+      "reads": {
+        "/console/stream/PLAIN": [
+          {
+            "status": 200,
+            "body": {
+              "to": "{other}"
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/PLAIN"
+        }
+      ],
+      "result": null
+    },
+    {
+      "name": "getTransferHold: not found",
+      "method": "getTransferHold",
+      "client": "default",
+      "args": [
+        "GONE"
+      ],
+      "reads": {
+        "/console/stream/GONE": [
+          {
+            "status": 200,
+            "body": {
+              "error": "Stream not found"
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/GONE"
+        }
+      ],
+      "result": null
+    },
+    {
+      "name": "getWithdrawalHoldSetting: pending turn-off and known recipients",
+      "method": "getWithdrawalHoldSetting",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/console/stream/{identity}": [
+          {
+            "status": 200,
+            "body": {
+              "withdrawHold": {
+                "enabled": false,
+                "disableAt": "2099-01-01T00:00:00.000Z",
+                "known": {
+                  "ledger:ff": {
+                    "at": "2020-01-01T00:00:00.000Z"
+                  },
+                  "sep:0xabc": {
+                    "until": "2099-01-01T00:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}"
+        }
+      ],
+      "result": {
+        "enabled": true,
+        "disableAt": "2099-01-01T00:00:00.000Z",
+        "configured": true,
+        "known": [
+          "ledger:ff"
+        ]
+      }
+    },
+    {
+      "name": "speedUpTransfer: released",
+      "method": "speedUpTransfer",
+      "client": "default",
+      "args": [
+        "HOLDL1",
+        "ABCD-EFGH-JKMN-PQRS"
+      ],
+      "reads": {
+        "/console/stream/{identity}%3Astream": [
+          {
+            "status": 200,
+            "body": {
+              "authorities": [
+                {
+                  "public": "0x02a7451395735369f2ecdfc829c0f774e88ef1303dfe5b2f04dbaab30a535dfdd6",
+                  "type": "secp256k1",
+                  "stake": 100,
+                  "label": "owner"
+                }
+              ]
+            }
+          }
+        ],
+        "/console/stream/{identity}": [
+          {
+            "status": 200,
+            "body": {
+              "restrictions": {}
+            }
+          }
+        ],
+        "/console/stream/HOLDL1": [
+          {
+            "status": 200,
+            "body": {
+              "toAddress": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+              "wallet": "WALLETSTREAM1",
+              "hold": {
+                "id": "HOLDL1",
+                "kind": "l1",
+                "reason": "new-address",
+                "until": "2099-01-01T00:00:00.000Z",
+                "state": "held",
+                "failedAttempts": 1
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [
+        {
+          "$umid": "abababababababababababababababababababababababababababababababab",
+          "$summary": {
+            "total": 4,
+            "vote": 4,
+            "commit": 1
+          },
+          "$streams": {
+            "new": [],
+            "updated": []
+          },
+          "$responses": [
+            {
+              "hold": {
+                "id": "HOLDL1",
+                "kind": "l1",
+                "state": "released-early",
+                "until": "2099-01-01T00:00:00.000Z",
+                "failedAttempts": 1
+              }
+            }
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}%3Astream"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL1"
+        },
+        {
+          "verb": "POST",
+          "base": "ledger",
+          "path": "/",
+          "body": {
+            "$sigs": {
+              "{identity}": "{sig}"
+            },
+            "$tx": {
+              "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+              "$namespace": "varnir",
+              "$entry": "holdrelease",
+              "$i": {
+                "owner": {
+                  "$stream": "{identity}",
+                  "code": "ABCDEFGHJKMNPQRS"
+                }
+              },
+              "$o": {
+                "hold": {
+                  "$stream": "HOLDL1"
+                }
+              },
+              "$r": {},
+              "$expire": "{expire}"
+            }
+          }
+        }
+      ],
+      "result": {
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "released": true,
+        "attemptsLeft": 4
+      }
+    },
+    {
+      "name": "speedUpTransfer: wrong code is not an error",
+      "method": "speedUpTransfer",
+      "client": "default",
+      "args": [
+        "HOLDL1",
+        "ABCD-EFGH-JKMN-PQRS"
+      ],
+      "reads": {
+        "/console/stream/{identity}%3Astream": [
+          {
+            "status": 200,
+            "body": {
+              "authorities": [
+                {
+                  "public": "0x02a7451395735369f2ecdfc829c0f774e88ef1303dfe5b2f04dbaab30a535dfdd6",
+                  "type": "secp256k1",
+                  "stake": 100,
+                  "label": "owner"
+                }
+              ]
+            }
+          }
+        ],
+        "/console/stream/{identity}": [
+          {
+            "status": 200,
+            "body": {
+              "restrictions": {}
+            }
+          }
+        ],
+        "/console/stream/HOLDL1": [
+          {
+            "status": 200,
+            "body": {
+              "toAddress": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+              "wallet": "WALLETSTREAM1",
+              "hold": {
+                "id": "HOLDL1",
+                "kind": "l1",
+                "reason": "new-address",
+                "until": "2099-01-01T00:00:00.000Z",
+                "state": "held",
+                "failedAttempts": 1
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [
+        {
+          "$umid": "abababababababababababababababababababababababababababababababab",
+          "$summary": {
+            "total": 4,
+            "vote": 4,
+            "commit": 1
+          },
+          "$streams": {
+            "new": [],
+            "updated": []
+          },
+          "$responses": [
+            {
+              "hold": {
+                "id": "HOLDL1",
+                "kind": "l1",
+                "state": "held",
+                "until": "2099-01-01T00:00:00.000Z",
+                "failedAttempts": 2
+              }
+            }
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}%3Astream"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL1"
+        },
+        {
+          "verb": "POST",
+          "base": "ledger",
+          "path": "/",
+          "body": {
+            "$sigs": {
+              "{identity}": "{sig}"
+            },
+            "$tx": {
+              "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+              "$namespace": "varnir",
+              "$entry": "holdrelease",
+              "$i": {
+                "owner": {
+                  "$stream": "{identity}",
+                  "code": "ABCDEFGHJKMNPQRS"
+                }
+              },
+              "$o": {
+                "hold": {
+                  "$stream": "HOLDL1"
+                }
+              },
+              "$r": {},
+              "$expire": "{expire}"
+            }
+          }
+        }
+      ],
+      "result": {
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "released": false,
+        "attemptsLeft": 3
+      }
+    },
+    {
+      "name": "speedUpTransfer: no $responses and the read-back fails -> one attempt assumed used",
+      "method": "speedUpTransfer",
+      "client": "default",
+      "args": [
+        "HOLDL1",
+        "ABCD-EFGH-JKMN-PQRS"
+      ],
+      "reads": {
+        "/console/stream/{identity}%3Astream": [
+          {
+            "status": 200,
+            "body": {
+              "authorities": [
+                {
+                  "public": "0x02a7451395735369f2ecdfc829c0f774e88ef1303dfe5b2f04dbaab30a535dfdd6",
+                  "type": "secp256k1",
+                  "stake": 100,
+                  "label": "owner"
+                }
+              ]
+            }
+          }
+        ],
+        "/console/stream/{identity}": [
+          {
+            "status": 200,
+            "body": {
+              "restrictions": {}
+            }
+          }
+        ],
+        "/console/stream/HOLDL1": [
+          {
+            "status": 200,
+            "body": {
+              "toAddress": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+              "wallet": "WALLETSTREAM1",
+              "hold": {
+                "id": "HOLDL1",
+                "kind": "l1",
+                "reason": "new-address",
+                "until": "2099-01-01T00:00:00.000Z",
+                "state": "held",
+                "failedAttempts": 1
+              }
+            }
+          },
+          {
+            "status": 200,
+            "body": {
+              "error": "Stream not found"
+            }
+          }
+        ]
+      },
+      "ledger": [
+        {
+          "$umid": "abababababababababababababababababababababababababababababababab",
+          "$summary": {
+            "total": 4,
+            "vote": 4,
+            "commit": 1
+          },
+          "$streams": {
+            "new": [],
+            "updated": []
+          }
+        }
+      ],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}%3Astream"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL1"
+        },
+        {
+          "verb": "POST",
+          "base": "ledger",
+          "path": "/",
+          "body": {
+            "$sigs": {
+              "{identity}": "{sig}"
+            },
+            "$tx": {
+              "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+              "$namespace": "varnir",
+              "$entry": "holdrelease",
+              "$i": {
+                "owner": {
+                  "$stream": "{identity}",
+                  "code": "ABCDEFGHJKMNPQRS"
+                }
+              },
+              "$o": {
+                "hold": {
+                  "$stream": "HOLDL1"
+                }
+              },
+              "$r": {},
+              "$expire": "{expire}"
+            }
+          }
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL1"
+        }
+      ],
+      "result": {
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "released": false,
+        "attemptsLeft": 3
+      }
+    },
+    {
+      "name": "speedUpTransfer: l2 names its recipient",
+      "method": "speedUpTransfer",
+      "client": "default",
+      "args": [
+        "HOLDL2",
+        "ABCD-EFGH-JKMN-PQRS"
+      ],
+      "reads": {
+        "/console/stream/{identity}%3Astream": [
+          {
+            "status": 200,
+            "body": {
+              "authorities": [
+                {
+                  "public": "0x02a7451395735369f2ecdfc829c0f774e88ef1303dfe5b2f04dbaab30a535dfdd6",
+                  "type": "secp256k1",
+                  "stake": 100,
+                  "label": "owner"
+                }
+              ]
+            }
+          }
+        ],
+        "/console/stream/{identity}": [
+          {
+            "status": 200,
+            "body": {
+              "restrictions": {}
+            }
+          }
+        ],
+        "/console/stream/HOLDL2": [
+          {
+            "status": 200,
+            "body": {
+              "to": "{other}",
+              "hold": {
+                "id": "HOLDL2",
+                "kind": "l2",
+                "reason": "new-address",
+                "until": "2099-01-01T00:00:00.000Z",
+                "state": "held"
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [
+        {
+          "$umid": "abababababababababababababababababababababababababababababababab",
+          "$summary": {
+            "total": 4,
+            "vote": 4,
+            "commit": 1
+          },
+          "$streams": {
+            "new": [],
+            "updated": []
+          },
+          "$responses": [
+            {
+              "hold": {
+                "id": "HOLDL2",
+                "kind": "l2",
+                "state": "released-early",
+                "until": "2099-01-01T00:00:00.000Z"
+              }
+            }
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}%3Astream"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL2"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL2"
+        },
+        {
+          "verb": "POST",
+          "base": "ledger",
+          "path": "/",
+          "body": {
+            "$sigs": {
+              "{identity}": "{sig}"
+            },
+            "$tx": {
+              "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+              "$namespace": "varnir",
+              "$entry": "holdrelease",
+              "$i": {
+                "owner": {
+                  "$stream": "{identity}",
+                  "code": "ABCDEFGHJKMNPQRS"
+                }
+              },
+              "$o": {
+                "hold": {
+                  "$stream": "HOLDL2"
+                },
+                "recipient": {
+                  "$stream": "{other}"
+                }
+              },
+              "$r": {},
+              "$expire": "{expire}"
+            }
+          }
+        }
+      ],
+      "result": {
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "released": true,
+        "attemptsLeft": 5
+      }
+    },
+    {
+      "name": "speedUpTransfer: implausible code, nothing sent",
+      "method": "speedUpTransfer",
+      "client": "default",
+      "args": [
+        "HOLDL1",
+        "ABCD-0000"
+      ],
+      "reads": {},
+      "ledger": [],
+      "requests": [],
+      "error": {
+        "name": "VarnirError",
+        "code": "HOLD_CODE_INVALID",
+        "message": "That is not a speed-up code: it is 16 letters and digits (no 0, 1, I, L or O), exactly as in the hold email. Nothing was sent, so no attempt was used."
+      }
+    },
+    {
+      "name": "speedUpTransfer: not the owner key",
+      "method": "speedUpTransfer",
+      "client": "default",
+      "args": [
+        "HOLDL1",
+        "ABCD-EFGH-JKMN-PQRS"
+      ],
+      "reads": {
+        "/console/stream/{identity}%3Astream": [
+          {
+            "status": 200,
+            "body": {
+              "authorities": [
+                {
+                  "public": "0x02a7451395735369f2ecdfc829c0f774e88ef1303dfe5b2f04dbaab30a535dfdd6",
+                  "type": "secp256k1",
+                  "stake": 80,
+                  "label": "treasury"
+                }
+              ]
+            }
+          }
+        ],
+        "/console/stream/{identity}": [
+          {
+            "status": 200,
+            "body": {
+              "restrictions": {}
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}%3Astream"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}"
+        }
+      ],
+      "error": {
+        "name": "VarnirError",
+        "code": "HOLD_OWNER_KEY_REQUIRED",
+        "message": "Speeding up a held payment needs the identity's owner key (stake 100) as well as the code. This client signs with another key. Wait for the hold to end, or use the owner key."
+      }
+    },
+    {
+      "name": "speedUpTransfer: locked after too many wrong codes",
+      "method": "speedUpTransfer",
+      "client": "default",
+      "args": [
+        "HOLDL1",
+        "ABCD-EFGH-JKMN-PQRS"
+      ],
+      "reads": {
+        "/console/stream/{identity}%3Astream": [
+          {
+            "status": 200,
+            "body": {
+              "authorities": [
+                {
+                  "public": "0x02a7451395735369f2ecdfc829c0f774e88ef1303dfe5b2f04dbaab30a535dfdd6",
+                  "type": "secp256k1",
+                  "stake": 100,
+                  "label": "owner"
+                }
+              ]
+            }
+          }
+        ],
+        "/console/stream/{identity}": [
+          {
+            "status": 200,
+            "body": {
+              "restrictions": {}
+            }
+          }
+        ],
+        "/console/stream/HOLDL1": [
+          {
+            "status": 200,
+            "body": {
+              "toAddress": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+              "wallet": "WALLETSTREAM1",
+              "hold": {
+                "id": "HOLDL1",
+                "kind": "l1",
+                "reason": "new-address",
+                "until": "2099-01-01T00:00:00.000Z",
+                "state": "held",
+                "failedAttempts": 5
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}%3Astream"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL1"
+        }
+      ],
+      "error": {
+        "name": "VarnirError",
+        "code": "HOLD_SPEEDUP_LOCKED",
+        "message": "Speed-up is locked for hold HOLDL1 after too many wrong codes. It will be released at 2099-01-01T00:00:00.000Z, or can still be cancelled."
+      }
+    },
+    {
+      "name": "cancelHeldTransfer: hold no longer active",
+      "method": "cancelHeldTransfer",
+      "client": "default",
+      "args": [
+        "HOLDL1"
+      ],
+      "reads": {
+        "/console/stream/HOLDL1": [
+          {
+            "status": 200,
+            "body": {
+              "toAddress": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+              "wallet": "WALLETSTREAM1",
+              "hold": {
+                "id": "HOLDL1",
+                "kind": "l1",
+                "reason": "new-address",
+                "until": "2099-01-01T00:00:00.000Z",
+                "state": "cancelled"
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL1"
+        }
+      ],
+      "error": {
+        "name": "VarnirError",
+        "code": "HOLD_NOT_ACTIVE",
+        "message": "cancelHeldTransfer: hold HOLDL1 is no longer active - it was cancelled."
+      }
+    },
+    {
+      "name": "cancelHeldTransfer",
+      "method": "cancelHeldTransfer",
+      "client": "default",
+      "args": [
+        "HOLDL1"
+      ],
+      "reads": {
+        "/console/stream/HOLDL1": [
+          {
+            "status": 200,
+            "body": {
+              "toAddress": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+              "wallet": "WALLETSTREAM1",
+              "hold": {
+                "id": "HOLDL1",
+                "kind": "l1",
+                "reason": "new-address",
+                "until": "2099-01-01T00:00:00.000Z",
+                "state": "held"
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [
+        {
+          "$umid": "abababababababababababababababababababababababababababababababab",
+          "$summary": {
+            "total": 4,
+            "vote": 4,
+            "commit": 1
+          },
+          "$streams": {
+            "new": [],
+            "updated": []
+          }
+        }
+      ],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL1"
+        },
+        {
+          "verb": "POST",
+          "base": "ledger",
+          "path": "/",
+          "body": {
+            "$sigs": {
+              "{identity}": "{sig}"
+            },
+            "$tx": {
+              "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+              "$namespace": "varnir",
+              "$entry": "holdcancel",
+              "$i": {
+                "owner": {
+                  "$stream": "{identity}"
+                }
+              },
+              "$o": {
+                "hold": {
+                  "$stream": "HOLDL1"
+                }
+              },
+              "$r": {},
+              "$expire": "{expire}"
+            }
+          }
+        }
+      ],
+      "result": {
+        "umid": "abababababababababababababababababababababababababababababababab"
+      }
+    },
+    {
+      "name": "setWithdrawalHold(false): effectiveAt from $responses",
+      "method": "setWithdrawalHold",
+      "client": "default",
+      "args": [
+        false
+      ],
+      "reads": {
+        "/console/stream/{identity}%3Astream": [
+          {
+            "status": 200,
+            "body": {
+              "authorities": [
+                {
+                  "public": "0x02a7451395735369f2ecdfc829c0f774e88ef1303dfe5b2f04dbaab30a535dfdd6",
+                  "type": "secp256k1",
+                  "stake": 100,
+                  "label": "owner"
+                }
+              ]
+            }
+          }
+        ],
+        "/console/stream/{identity}": [
+          {
+            "status": 200,
+            "body": {
+              "restrictions": {}
+            }
+          }
+        ]
+      },
+      "ledger": [
+        {
+          "$umid": "abababababababababababababababababababababababababababababababab",
+          "$summary": {
+            "total": 4,
+            "vote": 4,
+            "commit": 1
+          },
+          "$streams": {
+            "new": [],
+            "updated": []
+          },
+          "$responses": [
+            {
+              "withdrawHold": {
+                "enabled": false,
+                "disableAt": "2099-01-01T00:00:00.000Z"
+              },
+              "effectiveAt": "2099-01-01T00:00:00.000Z"
+            }
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}%3Astream"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}"
+        },
+        {
+          "verb": "POST",
+          "base": "ledger",
+          "path": "/",
+          "body": {
+            "$sigs": {
+              "{identity}": "{sig}"
+            },
+            "$tx": {
+              "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+              "$namespace": "varnir",
+              "$entry": "holdconfig",
+              "$i": {
+                "owner": {
+                  "$stream": "{identity}",
+                  "enabled": false
+                }
+              },
+              "$r": {},
+              "$expire": "{expire}"
+            }
+          }
+        }
+      ],
+      "result": {
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "effectiveAt": "2099-01-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "setWithdrawalHold(false): effectiveAt read back off the identity",
+      "method": "setWithdrawalHold",
+      "client": "default",
+      "args": [
+        false
+      ],
+      "reads": {
+        "/console/stream/{identity}%3Astream": [
+          {
+            "status": 200,
+            "body": {
+              "authorities": [
+                {
+                  "public": "0x02a7451395735369f2ecdfc829c0f774e88ef1303dfe5b2f04dbaab30a535dfdd6",
+                  "type": "secp256k1",
+                  "stake": 100,
+                  "label": "owner"
+                }
+              ]
+            }
+          }
+        ],
+        "/console/stream/{identity}": [
+          {
+            "status": 200,
+            "body": {
+              "restrictions": {}
+            }
+          },
+          {
+            "status": 200,
+            "body": {
+              "withdrawHold": {
+                "enabled": false,
+                "disableAt": "2099-01-01T00:00:00.000Z"
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [
+        {
+          "$umid": "abababababababababababababababababababababababababababababababab",
+          "$summary": {
+            "total": 4,
+            "vote": 4,
+            "commit": 1
+          },
+          "$streams": {
+            "new": [],
+            "updated": []
+          }
+        }
+      ],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}%3Astream"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}"
+        },
+        {
+          "verb": "POST",
+          "base": "ledger",
+          "path": "/",
+          "body": {
+            "$sigs": {
+              "{identity}": "{sig}"
+            },
+            "$tx": {
+              "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+              "$namespace": "varnir",
+              "$entry": "holdconfig",
+              "$i": {
+                "owner": {
+                  "$stream": "{identity}",
+                  "enabled": false
+                }
+              },
+              "$r": {},
+              "$expire": "{expire}"
+            }
+          }
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}"
+        }
+      ],
+      "result": {
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "effectiveAt": "2099-01-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "learnKnownAddresses: 25 ids in two batches, added from $responses",
+      "method": "learnKnownAddresses",
+      "client": "default",
+      "args": [
+        [
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "0101010101010101010101010101010101010101010101010101010101010101",
+          "0202020202020202020202020202020202020202020202020202020202020202",
+          "0303030303030303030303030303030303030303030303030303030303030303",
+          "0404040404040404040404040404040404040404040404040404040404040404",
+          "0505050505050505050505050505050505050505050505050505050505050505",
+          "0606060606060606060606060606060606060606060606060606060606060606",
+          "0707070707070707070707070707070707070707070707070707070707070707",
+          "0808080808080808080808080808080808080808080808080808080808080808",
+          "0909090909090909090909090909090909090909090909090909090909090909",
+          "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+          "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+          "0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d",
+          "0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e",
+          "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+          "1010101010101010101010101010101010101010101010101010101010101010",
+          "1111111111111111111111111111111111111111111111111111111111111111",
+          "1212121212121212121212121212121212121212121212121212121212121212",
+          "1313131313131313131313131313131313131313131313131313131313131313",
+          "1414141414141414141414141414141414141414141414141414141414141414",
+          "1515151515151515151515151515151515151515151515151515151515151515"
+        ],
+        {
+          "ledgerTransferUmids": [
+            "1616161616161616161616161616161616161616161616161616161616161616",
+            "1717171717171717171717171717171717171717171717171717171717171717",
+            "1818181818181818181818181818181818181818181818181818181818181818"
+          ]
+        }
+      ],
+      "reads": {
+        "/console/stream/{identity}": [
+          {
+            "status": 200,
+            "body": {
+              "withdrawHold": {
+                "known": {}
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [
+        {
+          "$umid": "abababababababababababababababababababababababababababababababab",
+          "$summary": {
+            "total": 4,
+            "vote": 4,
+            "commit": 1
+          },
+          "$streams": {
+            "new": [],
+            "updated": []
+          },
+          "$responses": [
+            {
+              "added": 18
+            }
+          ]
+        },
+        {
+          "$umid": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+          "$summary": {
+            "total": 4,
+            "vote": 4,
+            "commit": 1
+          },
+          "$streams": {
+            "new": [],
+            "updated": []
+          },
+          "$responses": [
+            {
+              "added": 4
+            }
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}"
+        },
+        {
+          "verb": "POST",
+          "base": "ledger",
+          "path": "/",
+          "body": {
+            "$sigs": {
+              "{identity}": "{sig}"
+            },
+            "$tx": {
+              "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+              "$namespace": "varnir",
+              "$entry": "holdlearn",
+              "$i": {
+                "owner": {
+                  "$stream": "{identity}"
+                }
+              },
+              "$r": {
+                "sign0": "0000000000000000000000000000000000000000000000000000000000000000",
+                "sign1": "0101010101010101010101010101010101010101010101010101010101010101",
+                "sign2": "0202020202020202020202020202020202020202020202020202020202020202",
+                "sign3": "0303030303030303030303030303030303030303030303030303030303030303",
+                "sign4": "0404040404040404040404040404040404040404040404040404040404040404",
+                "sign5": "0505050505050505050505050505050505050505050505050505050505050505",
+                "sign6": "0606060606060606060606060606060606060606060606060606060606060606",
+                "sign7": "0707070707070707070707070707070707070707070707070707070707070707",
+                "sign8": "0808080808080808080808080808080808080808080808080808080808080808",
+                "sign9": "0909090909090909090909090909090909090909090909090909090909090909",
+                "sign10": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+                "sign11": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+                "sign12": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+                "sign13": "0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d",
+                "sign14": "0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e",
+                "sign15": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+                "sign16": "1010101010101010101010101010101010101010101010101010101010101010",
+                "sign17": "1111111111111111111111111111111111111111111111111111111111111111",
+                "sign18": "1212121212121212121212121212121212121212121212121212121212121212",
+                "sign19": "1313131313131313131313131313131313131313131313131313131313131313"
+              },
+              "$expire": "{expire}"
+            }
+          }
+        },
+        {
+          "verb": "POST",
+          "base": "ledger",
+          "path": "/",
+          "body": {
+            "$sigs": {
+              "{identity}": "{sig}"
+            },
+            "$tx": {
+              "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+              "$namespace": "varnir",
+              "$entry": "holdlearn",
+              "$i": {
+                "owner": {
+                  "$stream": "{identity}",
+                  "umids": [
+                    "1616161616161616161616161616161616161616161616161616161616161616",
+                    "1717171717171717171717171717171717171717171717171717171717171717",
+                    "1818181818181818181818181818181818181818181818181818181818181818"
+                  ]
+                }
+              },
+              "$r": {
+                "sign0": "1414141414141414141414141414141414141414141414141414141414141414",
+                "sign1": "1515151515151515151515151515151515151515151515151515151515151515"
+              },
+              "$expire": "{expire}"
+            }
+          }
+        }
+      ],
+      "result": {
+        "umid": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+        "umids": [
+          "abababababababababababababababababababababababababababababababab",
+          "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+        ],
+        "added": 22
+      }
+    },
+    {
+      "name": "learnKnownAddresses: no count in $responses -> known before/after",
+      "method": "learnKnownAddresses",
+      "client": "default",
+      "args": [
+        [
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "reads": {
+        "/console/stream/{identity}": [
+          {
+            "status": 200,
+            "body": {
+              "withdrawHold": {
+                "known": {
+                  "ledger:aa": {}
+                }
+              }
+            }
+          },
+          {
+            "status": 200,
+            "body": {
+              "withdrawHold": {
+                "known": {
+                  "ledger:aa": {},
+                  "niles:T1": {},
+                  "niles:T2": {}
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [
+        {
+          "$umid": "abababababababababababababababababababababababababababababababab",
+          "$summary": {
+            "total": 4,
+            "vote": 4,
+            "commit": 1
+          },
+          "$streams": {
+            "new": [],
+            "updated": []
+          }
+        }
+      ],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}"
+        },
+        {
+          "verb": "POST",
+          "base": "ledger",
+          "path": "/",
+          "body": {
+            "$sigs": {
+              "{identity}": "{sig}"
+            },
+            "$tx": {
+              "$contract": "088067b4445fe980865ae3c7fcf20564580abe0ca3f08bf123719c4a75611d1f@1",
+              "$namespace": "varnir",
+              "$entry": "holdlearn",
+              "$i": {
+                "owner": {
+                  "$stream": "{identity}"
+                }
+              },
+              "$r": {
+                "sign0": "0000000000000000000000000000000000000000000000000000000000000000",
+                "sign1": "0101010101010101010101010101010101010101010101010101010101010101"
+              },
+              "$expire": "{expire}"
+            }
+          }
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}"
+        }
+      ],
+      "result": {
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "umids": [
+          "abababababababababababababababababababababababababababababababab"
+        ],
+        "added": 2
+      }
+    },
+    {
+      "name": "waitForTransfer: no receipt yet, then one",
+      "method": "waitForTransfer",
+      "client": "default",
+      "args": [
+        "abababababababababababababababababababababababababababababababab",
+        {
+          "intervalMs": 0
+        }
+      ],
+      "reads": {
+        "/receipt/abababababababababababababababababababababababababababababababab": [
+          {
+            "status": 200,
+            "text": "Invalid UMID"
+          },
+          {
+            "status": 200,
+            "body": {
+              "success": true,
+              "umid": "abababababababababababababababababababababababababababababababab",
+              "confirmed": {
+                "txHash": "0xabc"
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/receipt/abababababababababababababababababababababababababababababababab"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/receipt/abababababababababababababababababababababababababababababababab"
+        }
+      ],
+      "result": {
+        "success": true,
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "confirmed": {
+          "txHash": "0xabc"
+        }
+      }
+    },
+    {
+      "name": "waitForTransfer: failed on chain and refunded",
+      "method": "waitForTransfer",
+      "client": "default",
+      "args": [
+        "abababababababababababababababababababababababababababababababab",
+        {
+          "intervalMs": 0
+        }
+      ],
+      "reads": {
+        "/receipt/abababababababababababababababababababababababababababababababab": [
+          {
+            "status": 200,
+            "body": {
+              "success": false,
+              "confirmed": {
+                "gasFee": "123"
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/receipt/abababababababababababababababababababababababababababababababab"
+        }
+      ],
+      "error": {
+        "name": "VarnirError",
+        "code": "CONTRACT_REJECTED",
+        "message": "Transfer abababababababababababababababababababababababababababababababab failed on-chain and was refunded (gas fee 123 charged)."
+      }
+    },
+    {
+      "name": "waitForTransfer: held, refused at once",
+      "method": "waitForTransfer",
+      "client": "default",
+      "args": [
+        {
+          "umid": "abababababababababababababababababababababababababababababababab",
+          "hold": {
+            "id": "HOLDL1",
+            "until": "2099-01-01T00:00:00.000Z",
+            "state": "held",
+            "reason": "new-address",
+            "emailed": null,
+            "kind": "l1",
+            "attemptsLeft": 5
+          }
+        },
+        {
+          "intervalMs": 0
+        }
+      ],
+      "reads": {
+        "/console/stream/HOLDL1": [
+          {
+            "status": 200,
+            "body": {
+              "toAddress": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+              "wallet": "WALLETSTREAM1",
+              "hold": {
+                "id": "HOLDL1",
+                "kind": "l1",
+                "reason": "new-address",
+                "until": "2099-01-01T00:00:00.000Z",
+                "state": "held"
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL1"
+        }
+      ],
+      "error": {
+        "name": "VarnirError",
+        "code": "WITHDRAWAL_HELD",
+        "message": "Transfer abababababababababababababababababababababababababababababababab is held until 2099-01-01T00:00:00.000Z: it is the first payment to this recipient, and new-recipient protection holds it for 24 hours. Nothing has gone out yet. The owner can cancel it or speed it up with the emailed code (cancelHeldTransfer / speedUpTransfer on hold HOLDL1)."
+      }
+    },
+    {
+      "name": "waitForTransfer: held then sped up -> polls as normal",
+      "method": "waitForTransfer",
+      "client": "default",
+      "args": [
+        {
+          "umid": "abababababababababababababababababababababababababababababababab",
+          "hold": {
+            "id": "HOLDL1",
+            "until": "2099-01-01T00:00:00.000Z",
+            "state": "held",
+            "reason": "new-address",
+            "emailed": null,
+            "kind": "l1",
+            "attemptsLeft": 5
+          }
+        },
+        {
+          "intervalMs": 0
+        }
+      ],
+      "reads": {
+        "/console/stream/HOLDL1": [
+          {
+            "status": 200,
+            "body": {
+              "toAddress": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+              "wallet": "WALLETSTREAM1",
+              "hold": {
+                "id": "HOLDL1",
+                "kind": "l1",
+                "reason": "new-address",
+                "until": "2099-01-01T00:00:00.000Z",
+                "state": "released-early"
+              }
+            }
+          }
+        ],
+        "/receipt/abababababababababababababababababababababababababababababababab": [
+          {
+            "status": 200,
+            "body": {
+              "success": true,
+              "umid": "abababababababababababababababababababababababababababababababab"
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL1"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/receipt/abababababababababababababababababababababababababababababababab"
+        }
+      ],
+      "result": {
+        "success": true,
+        "umid": "abababababababababababababababababababababababababababababababab"
+      }
+    },
+    {
+      "name": "waitForTransfer: held then cancelled",
+      "method": "waitForTransfer",
+      "client": "default",
+      "args": [
+        {
+          "umid": "abababababababababababababababababababababababababababababababab",
+          "hold": {
+            "id": "HOLDL1",
+            "until": "2099-01-01T00:00:00.000Z",
+            "state": "held",
+            "reason": "new-address",
+            "emailed": null,
+            "kind": "l1",
+            "attemptsLeft": 5
+          }
+        },
+        {
+          "intervalMs": 0
+        }
+      ],
+      "reads": {
+        "/console/stream/HOLDL1": [
+          {
+            "status": 200,
+            "body": {
+              "toAddress": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+              "wallet": "WALLETSTREAM1",
+              "hold": {
+                "id": "HOLDL1",
+                "kind": "l1",
+                "reason": "new-address",
+                "until": "2099-01-01T00:00:00.000Z",
+                "state": "cancelled"
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL1"
+        }
+      ],
+      "error": {
+        "name": "VarnirError",
+        "code": "CONTRACT_REJECTED",
+        "message": "Transfer abababababababababababababababababababababababababababababababab was held and then cancelled (hold HOLDL1); the full amount went back to the sender's balance."
+      }
+    },
+    {
+      "name": "waitForTransfer: hold re-read fails -> the passed hold is used",
+      "method": "waitForTransfer",
+      "client": "default",
+      "args": [
+        {
+          "umid": "abababababababababababababababababababababababababababababababab",
+          "hold": {
+            "id": "HOLDL1",
+            "until": "2099-01-01T00:00:00.000Z",
+            "state": "held",
+            "reason": "new-address",
+            "emailed": null,
+            "kind": "l1",
+            "attemptsLeft": 5
+          }
+        },
+        {
+          "intervalMs": 0
+        }
+      ],
+      "reads": {},
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL1"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL1"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL1"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL1"
+        }
+      ],
+      "error": {
+        "name": "VarnirError",
+        "code": "WITHDRAWAL_HELD",
+        "message": "Transfer abababababababababababababababababababababababababababababababab is held until 2099-01-01T00:00:00.000Z: it is the first payment to this recipient, and new-recipient protection holds it for 24 hours. Nothing has gone out yet. The owner can cancel it or speed it up with the emailed code (cancelHeldTransfer / speedUpTransfer on hold HOLDL1)."
+      }
+    },
+    {
+      "name": "quoteWalletCheck: basic",
+      "method": "quoteWalletCheck",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/api/check/quote?depth=basic&identity={identity}": [
+          {
+            "status": 200,
+            "body": {
+              "depth": "basic",
+              "size": "small",
+              "multisig": false,
+              "premium": false,
+              "service": "check",
+              "priceKeys": [
+                "check.basic"
+              ],
+              "breakdown": [
+                {
+                  "key": "check.basic",
+                  "credits": 20
+                }
+              ],
+              "price": 20,
+              "cap": 1000,
+              "ref": "c1.bs00.1fy5dzpc0.AAAAAAAAAAAAAAAAAAAAAA.BBBBBBBBBBBBBBBBBBBBBB",
+              "notAfter": 4070908800000,
+              "holdMs": 900000,
+              "freeEligible": false,
+              "freeReason": "used",
+              "freeNextAt": null,
+              "disclaimer": "An internal indicator, not advice."
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "api",
+          "path": "/api/check/quote?depth=basic&identity={identity}"
+        }
+      ],
+      "result": {
+        "depth": "basic",
+        "size": "small",
+        "multisig": false,
+        "premium": false,
+        "service": "check",
+        "priceKeys": [
+          "check.basic"
+        ],
+        "breakdown": [
+          {
+            "key": "check.basic",
+            "credits": 20
+          }
+        ],
+        "price": 20,
+        "cap": 1000,
+        "ref": "c1.bs00.1fy5dzpc0.AAAAAAAAAAAAAAAAAAAAAA.BBBBBBBBBBBBBBBBBBBBBB",
+        "notAfter": 4070908800000,
+        "holdMs": 900000,
+        "freeEligible": false,
+        "freeReason": "used",
+        "freeNextAt": null,
+        "disclaimer": "An internal indicator, not advice."
+      }
+    },
+    {
+      "name": "quoteWalletCheck: malformed answer",
+      "method": "quoteWalletCheck",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/api/check/quote?depth=basic&identity={identity}": [
+          {
+            "status": 200,
+            "body": {
+              "depth": "basic"
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "api",
+          "path": "/api/check/quote?depth=basic&identity={identity}"
+        }
+      ],
+      "error": {
+        "name": "WalletCheckUnavailableError",
+        "code": "CHECK_UNAVAILABLE",
+        "message": "The server answered the quote in an unexpected shape.",
+        "retry": "same-ref",
+        "serverCode": "malformed_response"
+      }
+    },
+    {
+      "name": "quoteWalletCheck: refused (402)",
+      "method": "quoteWalletCheck",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/api/check/quote?depth=basic&identity={identity}": [
+          {
+            "status": 402,
+            "body": {
+              "error": "insufficient_credits",
+              "message": "Not enough credits."
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "api",
+          "path": "/api/check/quote?depth=basic&identity={identity}"
+        }
+      ],
+      "error": {
+        "name": "WalletCheckUnavailableError",
+        "code": "CHECK_UNAVAILABLE",
+        "message": "Not enough credits.",
+        "retry": "same-ref",
+        "serverCode": "insufficient_credits",
+        "status": 402
+      }
+    },
+    {
+      "name": "quoteWalletCheck: refused 429 rate_limited",
+      "method": "quoteWalletCheck",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/api/check/quote?depth=basic&identity={identity}": [
+          {
+            "status": 429,
+            "body": {
+              "error": "rate_limited",
+              "message": "Refused: rate_limited."
+            },
+            "headers": {
+              "retry-after": "7"
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "api",
+          "path": "/api/check/quote?depth=basic&identity={identity}"
+        }
+      ],
+      "error": {
+        "name": "RateLimitedError",
+        "code": "RATE_LIMITED",
+        "message": "Refused: rate_limited.",
+        "retry": "later",
+        "serverCode": "rate_limited",
+        "status": 429,
+        "retryAfterMs": 7000
+      }
+    },
+    {
+      "name": "quoteWalletCheck: refused 503 paused",
+      "method": "quoteWalletCheck",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/api/check/quote?depth=basic&identity={identity}": [
+          {
+            "status": 503,
+            "body": {
+              "error": "paused",
+              "message": "Refused: paused."
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "api",
+          "path": "/api/check/quote?depth=basic&identity={identity}"
+        }
+      ],
+      "error": {
+        "name": "WalletCheckNotEnabledError",
+        "code": "CHECK_NOT_ENABLED",
+        "message": "Refused: paused.",
+        "retry": "later",
+        "serverCode": "paused",
+        "status": 503
+      }
+    },
+    {
+      "name": "quoteWalletCheck: refused 403 plan_not_allowed",
+      "method": "quoteWalletCheck",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/api/check/quote?depth=basic&identity={identity}": [
+          {
+            "status": 403,
+            "body": {
+              "error": "plan_not_allowed",
+              "message": "Refused: plan_not_allowed."
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "api",
+          "path": "/api/check/quote?depth=basic&identity={identity}"
+        }
+      ],
+      "error": {
+        "name": "WalletCheckNotEnabledError",
+        "code": "CHECK_NOT_ENABLED",
+        "message": "Refused: plan_not_allowed.",
+        "retry": "never",
+        "serverCode": "plan_not_allowed",
+        "status": 403
+      }
+    },
+    {
+      "name": "quoteWalletCheck: refused 503 busy",
+      "method": "quoteWalletCheck",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/api/check/quote?depth=basic&identity={identity}": [
+          {
+            "status": 503,
+            "body": {
+              "error": "busy",
+              "message": "Refused: busy."
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "api",
+          "path": "/api/check/quote?depth=basic&identity={identity}"
+        }
+      ],
+      "error": {
+        "name": "WalletCheckUnavailableError",
+        "code": "CHECK_UNAVAILABLE",
+        "message": "Refused: busy.",
+        "retry": "later",
+        "serverCode": "busy",
+        "status": 503
+      }
+    },
+    {
+      "name": "quoteWalletCheck: refused 409 quote_expired",
+      "method": "quoteWalletCheck",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/api/check/quote?depth=basic&identity={identity}": [
+          {
+            "status": 409,
+            "body": {
+              "error": "quote_expired",
+              "message": "Refused: quote_expired."
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "api",
+          "path": "/api/check/quote?depth=basic&identity={identity}"
+        }
+      ],
+      "error": {
+        "name": "QuoteExpiredError",
+        "code": "QUOTE_EXPIRED",
+        "message": "Refused: quote_expired.",
+        "retry": "new-quote",
+        "serverCode": "quote_expired",
+        "status": 409
+      }
+    },
+    {
+      "name": "quoteWalletCheck: refused 409 hold_missing",
+      "method": "quoteWalletCheck",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/api/check/quote?depth=basic&identity={identity}": [
+          {
+            "status": 409,
+            "body": {
+              "error": "hold_missing",
+              "message": "Refused: hold_missing."
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "api",
+          "path": "/api/check/quote?depth=basic&identity={identity}"
+        }
+      ],
+      "error": {
+        "name": "HoldRejectedError",
+        "code": "HOLD_REJECTED",
+        "message": "Refused: hold_missing.",
+        "retry": "same-ref",
+        "serverCode": "hold_missing",
+        "status": 409
+      }
+    },
+    {
+      "name": "quoteWalletCheck: refused 402 payment_failed",
+      "method": "quoteWalletCheck",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/api/check/quote?depth=basic&identity={identity}": [
+          {
+            "status": 402,
+            "body": {
+              "error": "payment_failed",
+              "message": "Refused: payment_failed."
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "api",
+          "path": "/api/check/quote?depth=basic&identity={identity}"
+        }
+      ],
+      "error": {
+        "name": "HoldRejectedError",
+        "code": "HOLD_REJECTED",
+        "message": "Refused: payment_failed.",
+        "retry": "new-quote",
+        "serverCode": "payment_failed",
+        "status": 402
+      }
+    },
+    {
+      "name": "quoteWalletCheck: refused 422 invalid_upload",
+      "method": "quoteWalletCheck",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/api/check/quote?depth=basic&identity={identity}": [
+          {
+            "status": 422,
+            "body": {
+              "error": "invalid_upload",
+              "message": "Refused: invalid_upload.",
+              "reasons": [
+                "r1",
+                7,
+                "r2"
+              ]
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "api",
+          "path": "/api/check/quote?depth=basic&identity={identity}"
+        }
+      ],
+      "error": {
+        "name": "UploadRejectedError",
+        "code": "UPLOAD_REJECTED",
+        "message": "Refused: invalid_upload.",
+        "retry": "new-quote",
+        "serverCode": "invalid_upload",
+        "status": 422,
+        "reasons": [
+          "r1",
+          "r2"
+        ]
+      }
+    },
+    {
+      "name": "quoteWalletCheck: refused 409 in_progress",
+      "method": "quoteWalletCheck",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/api/check/quote?depth=basic&identity={identity}": [
+          {
+            "status": 409,
+            "body": {
+              "error": "in_progress",
+              "message": "Refused: in_progress."
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "api",
+          "path": "/api/check/quote?depth=basic&identity={identity}"
+        }
+      ],
+      "error": {
+        "name": "WalletCheckUnavailableError",
+        "code": "CHECK_UNAVAILABLE",
+        "message": "Refused: in_progress.",
+        "retry": "same-ref",
+        "serverCode": "in_progress",
+        "status": 409
+      }
+    },
+    {
+      "name": "quoteWalletCheck: refused 400 bad_request",
+      "method": "quoteWalletCheck",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/api/check/quote?depth=basic&identity={identity}": [
+          {
+            "status": 400,
+            "body": {
+              "error": "bad_request",
+              "message": "Refused: bad_request."
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "api",
+          "path": "/api/check/quote?depth=basic&identity={identity}"
+        }
+      ],
+      "error": {
+        "name": "VarnirError",
+        "code": "VALIDATION",
+        "message": "Refused: bad_request."
+      }
+    },
+    {
+      "name": "quoteWalletCheck: refused 401 unauthorised",
+      "method": "quoteWalletCheck",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/api/check/quote?depth=basic&identity={identity}": [
+          {
+            "status": 401,
+            "body": {
+              "error": "unauthorised",
+              "message": "Refused: unauthorised."
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "api",
+          "path": "/api/check/quote?depth=basic&identity={identity}"
+        }
+      ],
+      "error": {
+        "name": "VarnirError",
+        "code": "NOT_OWNER",
+        "message": "Refused: unauthorised."
+      }
+    },
+    {
+      "name": "quoteWalletCheck: refused 404 not_found",
+      "method": "quoteWalletCheck",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/api/check/quote?depth=basic&identity={identity}": [
+          {
+            "status": 404,
+            "body": {
+              "error": "not_found",
+              "message": "Refused: not_found."
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "api",
+          "path": "/api/check/quote?depth=basic&identity={identity}"
+        }
+      ],
+      "error": {
+        "name": "VarnirError",
+        "code": "NOT_FOUND",
+        "message": "Refused: not_found."
+      }
+    },
+    {
+      "name": "quoteWalletCheck: refused 409 not_shareable",
+      "method": "quoteWalletCheck",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/api/check/quote?depth=basic&identity={identity}": [
+          {
+            "status": 409,
+            "body": {
+              "error": "not_shareable",
+              "message": "Refused: not_shareable."
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "api",
+          "path": "/api/check/quote?depth=basic&identity={identity}"
+        }
+      ],
+      "error": {
+        "name": "VarnirError",
+        "code": "VALIDATION",
+        "message": "Refused: not_shareable."
+      }
+    },
+    {
+      "name": "quoteWalletCheck: refused 500 unknown_thing",
+      "method": "quoteWalletCheck",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/api/check/quote?depth=basic&identity={identity}": [
+          {
+            "status": 500,
+            "body": {
+              "error": "unknown_thing",
+              "message": "Refused: unknown_thing."
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "api",
+          "path": "/api/check/quote?depth=basic&identity={identity}"
+        }
+      ],
+      "error": {
+        "name": "WalletCheckUnavailableError",
+        "code": "CHECK_UNAVAILABLE",
+        "message": "Refused: unknown_thing.",
+        "retry": "same-ref",
+        "serverCode": "unknown_thing",
+        "status": 500
+      }
+    },
+    {
+      "name": "listWalletChecks: one page",
+      "method": "listWalletChecks",
+      "client": "default",
+      "args": [
+        {
+          "limit": 2
+        }
+      ],
+      "reads": {
+        "/api/check/reports?identity={identity}&limit=2": [
+          {
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "0123456789abcdef0123456789abcdef",
+                  "chain": "tron",
+                  "address": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+                  "depth": "basic",
+                  "requestedDepth": "basic",
+                  "score": 72,
+                  "band": "low",
+                  "credits": 20,
+                  "free": false,
+                  "cached": false,
+                  "shared": true,
+                  "status": "charged",
+                  "checkedAt": 1577836800000,
+                  "createdAt": 1577836800000,
+                  "extra": "dropped"
+                }
+              ],
+              "nextCursor": "1577836800000.0123456789abcdef0123456789abcdef"
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "api",
+          "path": "/api/check/reports?identity={identity}&limit=2"
+        }
+      ],
+      "result": {
+        "items": [
+          {
+            "id": "0123456789abcdef0123456789abcdef",
+            "chain": "tron",
+            "address": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+            "depth": "basic",
+            "requestedDepth": "basic",
+            "score": 72,
+            "band": "low",
+            "credits": 20,
+            "free": false,
+            "cached": false,
+            "shared": true,
+            "status": "charged",
+            "checkedAt": 1577836800000,
+            "createdAt": 1577836800000
+          }
+        ],
+        "nextCursor": "1577836800000.0123456789abcdef0123456789abcdef"
+      }
+    },
+    {
+      "name": "getWalletCheck: none",
+      "method": "getWalletCheck",
+      "client": "default",
+      "args": [
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "reads": {
+        "/api/check/report/0123456789abcdef0123456789abcdef?identity={identity}": [
+          {
+            "status": 404,
+            "body": {
+              "error": "not_found"
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "api",
+          "path": "/api/check/report/0123456789abcdef0123456789abcdef?identity={identity}"
+        }
+      ],
+      "result": null
+    },
+    {
+      "name": "shareWalletCheck",
+      "method": "shareWalletCheck",
+      "client": "default",
+      "args": [
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "reads": {},
+      "ledger": [],
+      "posts": {
+        "/api/check/report/0123456789abcdef0123456789abcdef/share": {
+          "status": 200,
+          "body": {
+            "id": "0123456789abcdef0123456789abcdef",
+            "token": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "url": "https://scanner.test/check/s/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "sharedAt": 1577836800000
+          }
+        }
+      },
+      "requests": [
+        {
+          "verb": "POST",
+          "base": "api",
+          "path": "/api/check/report/0123456789abcdef0123456789abcdef/share",
+          "body": {
+            "owner": "{identity}"
+          }
+        }
+      ],
+      "result": {
+        "id": "0123456789abcdef0123456789abcdef",
+        "token": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "url": "https://scanner.test/check/s/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "sharedAt": 1577836800000
+      }
+    },
+    {
+      "name": "revokeWalletCheckShare",
+      "method": "revokeWalletCheckShare",
+      "client": "default",
+      "args": [
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "reads": {
+        "/api/check/report/0123456789abcdef0123456789abcdef/share?identity={identity}": [
+          {
+            "status": 200,
+            "body": {
+              "id": "0123456789abcdef0123456789abcdef",
+              "shared": false
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "DELETE",
+          "base": "api",
+          "path": "/api/check/report/0123456789abcdef0123456789abcdef/share?identity={identity}"
+        }
+      ],
+      "result": null
+    },
+    {
+      "name": "leaveTenant: left",
+      "method": "leaveTenant",
+      "client": "tenants",
+      "args": [
+        {}
+      ],
+      "reads": {},
+      "ledger": [
+        {
+          "$umid": "abababababababababababababababababababababababababababababababab",
+          "$summary": {
+            "total": 4,
+            "vote": 4,
+            "commit": 1
+          },
+          "$streams": {
+            "new": [],
+            "updated": []
+          }
+        }
+      ],
+      "requests": [
+        {
+          "verb": "POST",
+          "base": "ledger",
+          "path": "/",
+          "body": {
+            "$sigs": {
+              "{identity}": "{sig}"
+            },
+            "$tx": {
+              "$contract": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd@1",
+              "$namespace": "varnir",
+              "$entry": "leave",
+              "$i": {
+                "owner": {
+                  "$stream": "{identity}"
+                }
+              },
+              "$r": {},
+              "$expire": "{expire}"
+            }
+          }
+        }
+      ],
+      "result": {
+        "umid": "abababababababababababababababababababababababababababababababab",
+        "alreadyLeft": false
+      }
+    },
+    {
+      "name": "leaveTenant: nothing to leave",
+      "method": "leaveTenant",
+      "client": "tenants",
+      "args": [
+        {}
+      ],
+      "reads": {},
+      "ledger": [
+        {
+          "$summary": {
+            "total": 4,
+            "vote": 0,
+            "commit": 0,
+            "errors": [
+              "Varnir.Tenants: {identity} holds no membership record: there is nothing to leave."
+            ]
+          }
+        }
+      ],
+      "requests": [
+        {
+          "verb": "POST",
+          "base": "ledger",
+          "path": "/",
+          "body": {
+            "$sigs": {
+              "{identity}": "{sig}"
+            },
+            "$tx": {
+              "$contract": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd@1",
+              "$namespace": "varnir",
+              "$entry": "leave",
+              "$i": {
+                "owner": {
+                  "$stream": "{identity}"
+                }
+              },
+              "$r": {},
+              "$expire": "{expire}"
+            }
+          }
+        }
+      ],
+      "result": {
+        "umid": null,
+        "alreadyLeft": true
+      }
+    },
+    {
+      "name": "leaveTenant: no contract id",
+      "method": "leaveTenant",
+      "client": "default",
+      "args": [
+        {}
+      ],
+      "reads": {},
+      "ledger": [],
+      "requests": [],
+      "error": {
+        "name": "VarnirError",
+        "code": "VALIDATION",
+        "message": "leaveTenant needs the Varnir.Tenants contract id, which this network's config does not carry. Pass it as endpoints.contracts.tenants when constructing the client."
+      }
+    },
+    {
+      "name": "leaveTenant: bad tenantId",
+      "method": "leaveTenant",
+      "client": "tenants",
+      "args": [
+        {
+          "tenantId": "ABC"
+        }
+      ],
+      "reads": {},
+      "ledger": [],
+      "requests": [],
+      "error": {
+        "name": "VarnirError",
+        "code": "VALIDATION",
+        "message": "leaveTenant: tenantId must be the 64-character lowercase hex id of the tenant master stream."
+      }
+    },
+    {
+      "name": "getBalances: a 503 then the identity stream",
+      "method": "getBalances",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/console/stream/{identity}": [
+          {
+            "status": 503,
+            "body": {
+              "status": 503,
+              "error": "Store unavailable"
+            }
+          },
+          {
+            "status": 200,
+            "body": {
+              "layer2": {
+                "TRX-NILE": {
+                  "#native": {
+                    "balance": "2500000"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/cfc6d4133fbe5ea99762c7b8dd9925074b158bf3ad24dc88cd2c5113f2dc02c0"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/cfc6d4133fbe5ea99762c7b8dd9925074b158bf3ad24dc88cd2c5113f2dc02c0"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/cfc6d4133fbe5ea99762c7b8dd9925074b158bf3ad24dc88cd2c5113f2dc02c0"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/cfc6d4133fbe5ea99762c7b8dd9925074b158bf3ad24dc88cd2c5113f2dc02c0"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/book/orders"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/book/orders"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/book/orders"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/book/orders"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/orders"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/orders"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/orders"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/orders"
+        }
+      ],
+      "result": [
+        {
+          "chain": "niles",
+          "token": null,
+          "symbol": "TRX",
+          "raw": "2500000",
+          "amount": "2.5",
+          "decimals": 6,
+          "reserved": "0",
+          "available": "2500000",
+          "reservedKnown": false,
+          "held": "0"
+        }
+      ]
+    },
+    {
+      "name": "getTransferHold: a 503 then the hold",
+      "method": "getTransferHold",
+      "client": "default",
+      "args": [
+        "HOLDL1"
+      ],
+      "reads": {
+        "/console/stream/HOLDL1": [
+          {
+            "status": 503,
+            "body": {
+              "status": 503,
+              "error": "Store unavailable"
+            }
+          },
+          {
+            "status": 200,
+            "body": {
+              "toAddress": "TLyqzVGLV1srkB7dToTAEqgDSfPtXRJZYH",
+              "wallet": "WALLETSTREAM1",
+              "hold": {
+                "id": "HOLDL1",
+                "kind": "l1",
+                "reason": "new-address",
+                "until": "2099-01-01T00:00:00.000Z",
+                "state": "held",
+                "failedAttempts": 0
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL1"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/HOLDL1"
+        }
+      ],
+      "result": {
+        "id": "HOLDL1",
+        "until": "2099-01-01T00:00:00.000Z",
+        "state": "held",
+        "reason": "new-address",
+        "emailed": null,
+        "kind": "l1",
+        "attemptsLeft": 5
+      }
+    },
+    {
+      "name": "getWithdrawalHoldSetting: a 503 then the identity stream",
+      "method": "getWithdrawalHoldSetting",
+      "client": "default",
+      "args": [],
+      "reads": {
+        "/console/stream/{identity}": [
+          {
+            "status": 503,
+            "body": {
+              "status": 503,
+              "error": "Store unavailable"
+            }
+          },
+          {
+            "status": 200,
+            "body": {
+              "withdrawHold": {
+                "enabled": true,
+                "known": {
+                  "sep:0xabc": {
+                    "at": "2020-01-01T00:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ledger": [],
+      "requests": [
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}"
+        },
+        {
+          "verb": "GET",
+          "base": "gateway",
+          "path": "/console/stream/{identity}"
+        }
+      ],
+      "result": {
+        "enabled": true,
+        "disableAt": null,
+        "configured": true,
+        "known": [
+          "sep:0xabc"
+        ]
+      }
+    }
+  ]
+}

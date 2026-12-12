@@ -1,0 +1,994 @@
+{
+  "networks": [
+    {
+      "aliases": [
+        "ethereum-sepolia",
+        "eth_sepolia",
+        "sepolia"
+      ],
+      "blockSeconds": 12,
+      "browserRpcUrl": "https://ethereum-sepolia-rpc.publicnode.com",
+      "canonical": "sep",
+      "chainId": 11155111,
+      "coingeckoId": "ethereum",
+      "credits": {
+        "liveGasFactor": {
+          "economy": 1.3,
+          "instant": 2.5,
+          "standard": 1.8
+        },
+        "minimum": {
+          "economy": 120,
+          "instant": 300,
+          "standard": 200
+        },
+        "tokenWeights": {
+          "economy": 120,
+          "instant": 300,
+          "standard": 200
+        }
+      },
+      "deposit": {
+        "blocks": 3,
+        "kind": "depth"
+      },
+      "enabled": true,
+      "environment": "testnet",
+      "explorer": {
+        "address": "https://sepolia.etherscan.io/address/{address}",
+        "name": "Etherscan",
+        "tx": "https://sepolia.etherscan.io/tx/{hash}"
+      },
+      "family": "evm",
+      "gas": {
+        "model": "eip1559"
+      },
+      "gasLimits": {
+        "cancel": 21000,
+        "native": 250000,
+        "token": 200000
+      },
+      "gasPriceCapWei": "20000000000",
+      "label": "Ethereum Sepolia",
+      "ledger": "SEP",
+      "nativeDecimals": 18,
+      "nativeGasReserve": "100000000000000",
+      "nativeSymbol": "ETH",
+      "pool": {
+        "symbol": "eth"
+      },
+      "publicRpcUrls": [
+        "https://ethereum-sepolia-rpc.publicnode.com",
+        "https://ethereum-sepolia-public.nodies.app",
+        "https://ethereum-sepolia-rpc.blockreq.com"
+      ],
+      "rotationCycleSeconds": 80,
+      "scanner": {
+        "intervalMs": 30000,
+        "lookbackBlocks": 200,
+        "maxBlocksPerCycle": 100,
+        "nativeFetchConcurrency": 1,
+        "rpcUrls": [
+          "https://ethereum-sepolia-rpc.publicnode.com",
+          "https://ethereum-sepolia-rpc.blockreq.com",
+          "https://11155111.rpc.thirdweb.com"
+        ],
+        "tickPath": "/internal/sepolia-scan-tick"
+      },
+      "shortLabel": "Sepolia",
+      "withdrawal": {
+        "blocks": 12,
+        "kind": "depth"
+      }
+    },
+    {
+      "aliases": [
+        "ethereum",
+        "ethereum-mainnet",
+        "eth_mainnet"
+      ],
+      "blockSeconds": 12,
+      "browserRpcUrl": "https://ethereum-rpc.publicnode.com",
+      "canonical": "eth",
+      "chainId": 1,
+      "coingeckoId": "ethereum",
+      "credits": {
+        "liveGasFactor": {
+          "economy": 1.3,
+          "instant": 2.5,
+          "standard": 1.8
+        },
+        "minimum": {
+          "economy": 120,
+          "instant": 300,
+          "standard": 200
+        },
+        "tokenWeights": {
+          "economy": 120,
+          "instant": 300,
+          "standard": 200
+        }
+      },
+      "deposit": {
+        "blocks": 12,
+        "kind": "depth"
+      },
+      "enabled": false,
+      "environment": "production",
+      "explorer": {
+        "address": "https://etherscan.io/address/{address}",
+        "name": "Etherscan",
+        "tx": "https://etherscan.io/tx/{hash}"
+      },
+      "family": "evm",
+      "gas": {
+        "model": "eip1559"
+      },
+      "gasLimits": {
+        "cancel": 21000,
+        "native": 100000,
+        "token": 84000
+      },
+      "gasPriceCapWei": "50000000000",
+      "label": "Ethereum",
+      "ledger": "ETH",
+      "nativeDecimals": 18,
+      "nativeGasReserve": "100000000000000",
+      "nativeSymbol": "ETH",
+      "pool": {
+        "symbol": "eth"
+      },
+      "publicRpcUrls": [
+        "https://ethereum-rpc.publicnode.com",
+        "https://0xrpc.io/eth",
+        "https://eth.drpc.org",
+        "https://1.rpc.thirdweb.com",
+        "https://eth.merkle.io"
+      ],
+      "rotationCycleSeconds": 80,
+      "shortLabel": "Ethereum",
+      "withdrawal": {
+        "blocks": 12,
+        "kind": "depth"
+      }
+    },
+    {
+      "aliases": [
+        "trx-niles",
+        "nile",
+        "tron-nile"
+      ],
+      "blockSeconds": 3,
+      "browserRpcUrl": "https://nile.trongrid.io",
+      "canonical": "niles",
+      "coingeckoId": "tron",
+      "credits": {
+        "tokenWeights": {
+          "economy": 300,
+          "instant": 600,
+          "standard": 400
+        }
+      },
+      "deposit": {
+        "blocks": 0,
+        "kind": "depth"
+      },
+      "enabled": true,
+      "environment": "testnet",
+      "explorer": {
+        "address": "https://nile.tronscan.org/#/address/{address}",
+        "name": "Tronscan",
+        "tx": "https://nile.tronscan.org/#/transaction/{hash}"
+      },
+      "family": "tron",
+      "label": "Tron Nile",
+      "ledger": "TRX-NILE",
+      "nativeDecimals": 6,
+      "nativeGasReserve": "1100000",
+      "nativeSymbol": "TRX",
+      "pool": {
+        "symbol": "trx"
+      },
+      "publicRpcUrls": [
+        "https://nile.trongrid.io",
+        "https://api.nileex.io"
+      ],
+      "rotationCycleSeconds": 120,
+      "scanner": {
+        "intervalMs": 30000,
+        "lookbackBlocks": 200,
+        "maxBlocksPerCycle": 100,
+        "rpcUrls": [
+          "https://nile.trongrid.io",
+          "https://api.nileex.io"
+        ],
+        "tickPath": "/internal/tron-scan-tick"
+      },
+      "shortLabel": "Nile",
+      "withdrawal": {
+        "blocks": 19,
+        "kind": "depth"
+      }
+    },
+    {
+      "aliases": [
+        "tron-shasta"
+      ],
+      "blockSeconds": 3,
+      "canonical": "shasta",
+      "coingeckoId": "tron",
+      "deposit": {
+        "blocks": 0,
+        "kind": "depth"
+      },
+      "enabled": false,
+      "environment": "testnet",
+      "explorer": {
+        "address": "https://shasta.tronscan.org/#/address/{address}",
+        "name": "Tronscan",
+        "tx": "https://shasta.tronscan.org/#/transaction/{hash}"
+      },
+      "family": "tron",
+      "label": "Tron Shasta",
+      "ledger": "TRX-SHASTA",
+      "nativeDecimals": 6,
+      "nativeGasReserve": "1100000",
+      "nativeSymbol": "TRX",
+      "publicRpcUrls": [
+        "https://api.shasta.trongrid.io"
+      ],
+      "rotationCycleSeconds": 120,
+      "shortLabel": "Shasta",
+      "withdrawal": {
+        "blocks": 19,
+        "kind": "depth"
+      }
+    },
+    {
+      "aliases": [
+        "tron",
+        "tron-mainnet"
+      ],
+      "blockSeconds": 3,
+      "canonical": "trx",
+      "coingeckoId": "tron",
+      "credits": {
+        "tokenWeights": {
+          "economy": 300,
+          "instant": 600,
+          "standard": 400
+        }
+      },
+      "deposit": {
+        "blocks": 19,
+        "kind": "depth"
+      },
+      "enabled": false,
+      "environment": "production",
+      "explorer": {
+        "address": "https://tronscan.org/#/address/{address}",
+        "name": "Tronscan",
+        "tx": "https://tronscan.org/#/transaction/{hash}"
+      },
+      "family": "tron",
+      "label": "Tron",
+      "ledger": "TRX",
+      "nativeDecimals": 6,
+      "nativeGasReserve": "1100000",
+      "nativeSymbol": "TRX",
+      "pool": {
+        "symbol": "trx"
+      },
+      "publicRpcUrls": [
+        "https://api.trongrid.io"
+      ],
+      "rotationCycleSeconds": 40,
+      "shortLabel": "Tron",
+      "withdrawal": {
+        "blocks": 19,
+        "kind": "depth"
+      }
+    },
+    {
+      "aliases": [
+        "bnbchain-mainnet",
+        "bsc"
+      ],
+      "blockSeconds": 3,
+      "browserRpcUrl": "https://bsc-rpc.publicnode.com",
+      "canonical": "bnb",
+      "chainId": 56,
+      "coingeckoId": "binancecoin",
+      "credits": {
+        "tokenWeights": {
+          "economy": 10,
+          "instant": 40,
+          "standard": 20
+        }
+      },
+      "deposit": {
+        "blocks": 12,
+        "kind": "depth"
+      },
+      "enabled": false,
+      "environment": "production",
+      "explorer": {
+        "address": "https://bscscan.com/address/{address}",
+        "name": "BscScan",
+        "tx": "https://bscscan.com/tx/{hash}"
+      },
+      "family": "evm",
+      "gas": {
+        "consolidateLegacy": true,
+        "fixedMaxFeeWei": "5000000000",
+        "fixedTipWei": "1000000000",
+        "model": "eip1559"
+      },
+      "gasLimits": {
+        "cancel": 21000,
+        "native": 100000,
+        "token": 84000
+      },
+      "gasPriceCapWei": "5000000000",
+      "label": "BNB Smart Chain",
+      "ledger": "BNB",
+      "nativeDecimals": 18,
+      "nativeGasReserve": "500000000000000",
+      "nativeSymbol": "BNB",
+      "pool": {
+        "symbol": "eth"
+      },
+      "publicRpcUrls": [
+        "https://bsc-dataseed.bnbchain.org",
+        "https://bsc-dataseed.nariox.org",
+        "https://bsc-dataseed.defibit.io",
+        "https://bsc.nodereal.io",
+        "https://bsc-rpc.publicnode.com",
+        "https://56.rpc.thirdweb.com"
+      ],
+      "rotationCycleSeconds": 120,
+      "shortLabel": "BNB",
+      "withdrawal": {
+        "blocks": 12,
+        "kind": "depth"
+      }
+    },
+    {
+      "aliases": [
+        "bnbchain-testnet"
+      ],
+      "blockSeconds": 0.45,
+      "browserRpcUrl": "https://bsc-testnet-rpc.publicnode.com",
+      "canonical": "tbnb",
+      "chainId": 97,
+      "coingeckoId": "binancecoin",
+      "credits": {
+        "tokenWeights": {
+          "economy": 10,
+          "instant": 40,
+          "standard": 20
+        }
+      },
+      "deposit": {
+        "blocks": 6,
+        "kind": "depth"
+      },
+      "enabled": true,
+      "environment": "testnet",
+      "explorer": {
+        "address": "https://testnet.bscscan.com/address/{address}",
+        "name": "BscScan",
+        "tx": "https://testnet.bscscan.com/tx/{hash}"
+      },
+      "family": "evm",
+      "gas": {
+        "consolidateLegacy": true,
+        "fixedMaxFeeWei": "5000000000",
+        "fixedTipWei": "1000000000",
+        "model": "eip1559"
+      },
+      "gasLimits": {
+        "cancel": 21000,
+        "native": 100000,
+        "token": 84000
+      },
+      "gasPriceCapWei": "5000000000",
+      "label": "BNB Smart Chain Testnet",
+      "ledger": "tBNB",
+      "nativeDecimals": 18,
+      "nativeGasReserve": "500000000000000",
+      "nativeSymbol": "BNB",
+      "pool": {
+        "symbol": "eth"
+      },
+      "publicRpcUrls": [
+        "https://bsc-testnet-dataseed.bnbchain.org",
+        "https://bsc-testnet.bnbchain.org",
+        "https://bsc-testnet-rpc.publicnode.com",
+        "https://bsc-testnet.drpc.org",
+        "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
+        "https://data-seed-prebsc-2-s1.bnbchain.org:8545",
+        "https://97.rpc.thirdweb.com"
+      ],
+      "rotationCycleSeconds": 120,
+      "scanner": {
+        "intervalMs": 30000,
+        "lookbackBlocks": 200,
+        "maxBlocksPerCycle": 500,
+        "nativeFetchConcurrency": 12,
+        "rpcUrls": [
+          "https://bsc-testnet-rpc.publicnode.com",
+          "https://bsc-testnet.drpc.org",
+          "https://97.rpc.thirdweb.com"
+        ],
+        "tickPath": "/internal/bsc-scan-tick"
+      },
+      "shortLabel": "tBNB",
+      "withdrawal": {
+        "blocks": 12,
+        "kind": "depth"
+      }
+    },
+    {
+      "aliases": [
+        "solana",
+        "solana-mainnet"
+      ],
+      "blockSeconds": 0.4,
+      "canonical": "sol",
+      "coingeckoId": "solana",
+      "deposit": {
+        "kind": "tag",
+        "tag": "finalized"
+      },
+      "enabled": false,
+      "environment": "production",
+      "explorer": {
+        "address": "https://explorer.solana.com/address/{address}",
+        "name": "Solana Explorer",
+        "tx": "https://explorer.solana.com/tx/{hash}"
+      },
+      "family": "solana",
+      "label": "Solana",
+      "ledger": "SOL",
+      "nativeDecimals": 9,
+      "nativeGasReserve": "5000",
+      "nativeSymbol": "SOL",
+      "publicRpcUrls": [
+        "https://api.mainnet-beta.solana.com"
+      ],
+      "rotationCycleSeconds": 60,
+      "shortLabel": "Solana",
+      "withdrawal": {
+        "kind": "tag",
+        "tag": "finalized"
+      }
+    },
+    {
+      "aliases": [
+        "solana-devnet"
+      ],
+      "blockSeconds": 0.4,
+      "canonical": "soldev",
+      "coingeckoId": "solana",
+      "deposit": {
+        "kind": "tag",
+        "tag": "finalized"
+      },
+      "enabled": false,
+      "environment": "testnet",
+      "explorer": {
+        "address": "https://explorer.solana.com/address/{address}?cluster=devnet",
+        "name": "Solana Explorer",
+        "tx": "https://explorer.solana.com/tx/{hash}?cluster=devnet"
+      },
+      "family": "solana",
+      "label": "Solana Devnet",
+      "ledger": "SOLDEV",
+      "nativeDecimals": 9,
+      "nativeGasReserve": "5000",
+      "nativeSymbol": "SOL",
+      "publicRpcUrls": [
+        "https://api.devnet.solana.com"
+      ],
+      "rotationCycleSeconds": 120,
+      "shortLabel": "Devnet",
+      "withdrawal": {
+        "kind": "tag",
+        "tag": "finalized"
+      }
+    },
+    {
+      "aliases": [],
+      "blockSeconds": 0.2,
+      "browserRpcUrl": "https://base-sepolia-rpc.publicnode.com",
+      "canonical": "base-sepolia",
+      "chainId": 84532,
+      "coingeckoId": "ethereum",
+      "credits": {
+        "tokenWeights": {
+          "economy": 5,
+          "instant": 15,
+          "standard": 10
+        }
+      },
+      "deposit": {
+        "expectedSeconds": 180,
+        "kind": "tag",
+        "tag": "safe"
+      },
+      "enabled": true,
+      "environment": "testnet",
+      "explorer": {
+        "address": "https://sepolia.basescan.org/address/{address}",
+        "name": "Basescan",
+        "tx": "https://sepolia.basescan.org/tx/{hash}"
+      },
+      "family": "evm",
+      "gas": {
+        "l1DataFee": "op-stack",
+        "model": "eip1559"
+      },
+      "gasLimits": {
+        "cancel": 21000,
+        "native": 100000,
+        "token": 84000
+      },
+      "gasPriceCapWei": "1000000000",
+      "l1FeeCapWei": "500000000000000",
+      "label": "Base Sepolia",
+      "ledger": "base-sepolia",
+      "nativeDecimals": 18,
+      "nativeGasReserve": "720000000000000",
+      "nativeSymbol": "ETH",
+      "pool": {
+        "symbol": "eth"
+      },
+      "providerRpcEnv": "ALCHEMY_BASE_SEPOLIA_URL",
+      "publicRpcUrls": [
+        "https://base-sepolia-rpc.publicnode.com",
+        "https://sepolia.base.org",
+        "https://base-sepolia.drpc.org",
+        "https://84532.rpc.thirdweb.com",
+        "https://base-sepolia-public.nodies.app"
+      ],
+      "rotationCycleSeconds": 120,
+      "scanner": {
+        "intervalMs": 15000,
+        "lookbackBlocks": 3000,
+        "maxBlocksPerCycle": 300,
+        "nativeFetchConcurrency": 8,
+        "resumeFloorBlock": 53539900,
+        "rpcUrls": [
+          "https://base-sepolia-rpc.publicnode.com",
+          "https://sepolia.base.org"
+        ],
+        "tickPath": "/internal/base-sepolia-scan-tick"
+      },
+      "shortLabel": "Base Sepolia",
+      "withdrawal": {
+        "expectedSeconds": 180,
+        "kind": "tag",
+        "tag": "safe"
+      }
+    },
+    {
+      "aliases": [],
+      "blockSeconds": 0.25,
+      "browserRpcUrl": "https://arbitrum-sepolia-rpc.publicnode.com",
+      "canonical": "arb-sepolia",
+      "chainId": 421614,
+      "coingeckoId": "ethereum",
+      "credits": {
+        "tokenWeights": {
+          "economy": 5,
+          "instant": 15,
+          "standard": 10
+        }
+      },
+      "deposit": {
+        "expectedSeconds": 900,
+        "kind": "tag",
+        "tag": "safe"
+      },
+      "enabled": true,
+      "environment": "testnet",
+      "explorer": {
+        "address": "https://sepolia.arbiscan.io/address/{address}",
+        "name": "Arbiscan",
+        "tx": "https://sepolia.arbiscan.io/tx/{hash}"
+      },
+      "family": "evm",
+      "gas": {
+        "l1DataFee": "arbitrum",
+        "maxTipWei": "0",
+        "model": "eip1559"
+      },
+      "gasLimits": {
+        "cancel": 1500000,
+        "native": 1500000,
+        "token": 1500000
+      },
+      "gasPriceCapWei": "1000000000",
+      "label": "Arbitrum Sepolia",
+      "ledger": "arb-sepolia",
+      "nativeDecimals": 18,
+      "nativeGasReserve": "1800000000000000",
+      "nativeSymbol": "ETH",
+      "pool": {
+        "symbol": "eth"
+      },
+      "providerRpcEnv": "ALCHEMY_ARB_SEPOLIA_URL",
+      "publicRpcUrls": [
+        "https://arbitrum-sepolia-rpc.publicnode.com",
+        "https://sepolia-rollup.arbitrum.io/rpc",
+        "https://arbitrum-sepolia.drpc.org",
+        "https://421614.rpc.thirdweb.com"
+      ],
+      "rotationCycleSeconds": 120,
+      "scanner": {
+        "intervalMs": 30000,
+        "lookbackBlocks": 2000,
+        "maxBlocksPerCycle": 600,
+        "nativeFetchConcurrency": 12,
+        "rpcOrder": "priority",
+        "rpcUrls": [
+          "https://arbitrum-sepolia-rpc.publicnode.com",
+          "https://arbitrum-sepolia.drpc.org",
+          "https://421614.rpc.thirdweb.com"
+        ],
+        "tickPath": "/internal/arb-sepolia-scan-tick"
+      },
+      "shortLabel": "Arb Sepolia",
+      "withdrawal": {
+        "expectedSeconds": 900,
+        "kind": "tag",
+        "tag": "safe"
+      }
+    },
+    {
+      "aliases": [],
+      "blockSeconds": 1,
+      "browserRpcUrl": "https://polygon-amoy-bor-rpc.publicnode.com",
+      "canonical": "polygon-amoy",
+      "chainId": 80002,
+      "coingeckoId": "polygon-ecosystem-token",
+      "credits": {
+        "tokenWeights": {
+          "economy": 5,
+          "instant": 15,
+          "standard": 10
+        }
+      },
+      "deposit": {
+        "blocksBelowTag": 32,
+        "expectedSeconds": 95,
+        "kind": "tag",
+        "tag": "finalized"
+      },
+      "enabled": true,
+      "environment": "testnet",
+      "explorer": {
+        "address": "https://amoy.polygonscan.com/address/{address}",
+        "name": "Polygonscan",
+        "tx": "https://amoy.polygonscan.com/tx/{hash}"
+      },
+      "family": "evm",
+      "gas": {
+        "maxTipWei": "60000000000",
+        "minTipWei": "30000000000",
+        "model": "eip1559"
+      },
+      "gasLimits": {
+        "cancel": 21000,
+        "native": 100000,
+        "token": 84000
+      },
+      "gasPriceCapWei": "200000000000",
+      "label": "Polygon Amoy",
+      "ledger": "polygon-amoy",
+      "nativeDecimals": 18,
+      "nativeGasReserve": "24000000000000000",
+      "nativeSymbol": "POL",
+      "pool": {
+        "symbol": "eth"
+      },
+      "providerRpcEnv": "ALCHEMY_POLYGON_AMOY_URL",
+      "publicRpcUrls": [
+        "https://polygon-amoy-bor-rpc.publicnode.com",
+        "https://polygon-amoy.drpc.org",
+        "https://80002.rpc.thirdweb.com",
+        "https://polygon-amoy-public.nodies.app"
+      ],
+      "rotationCycleSeconds": 120,
+      "scanner": {
+        "intervalMs": 30000,
+        "lookbackBlocks": 400,
+        "maxBlocksPerCycle": 200,
+        "nativeFetchConcurrency": 4,
+        "rpcUrls": [
+          "https://polygon-amoy-bor-rpc.publicnode.com",
+          "https://polygon-amoy.drpc.org",
+          "https://80002.rpc.thirdweb.com"
+        ],
+        "tickPath": "/internal/polygon-amoy-scan-tick"
+      },
+      "shortLabel": "Amoy",
+      "withdrawal": {
+        "blocksBelowTag": 32,
+        "expectedSeconds": 95,
+        "kind": "tag",
+        "tag": "finalized"
+      }
+    },
+    {
+      "aliases": [],
+      "blockSeconds": 2,
+      "browserRpcUrl": "https://base-rpc.publicnode.com",
+      "canonical": "base",
+      "chainId": 8453,
+      "coingeckoId": "ethereum",
+      "credits": {
+        "tokenWeights": {
+          "economy": 5,
+          "instant": 15,
+          "standard": 10
+        }
+      },
+      "deposit": {
+        "kind": "tag",
+        "tag": "finalized"
+      },
+      "enabled": false,
+      "environment": "production",
+      "explorer": {
+        "address": "https://basescan.org/address/{address}",
+        "name": "Basescan",
+        "tx": "https://basescan.org/tx/{hash}"
+      },
+      "family": "evm",
+      "gas": {
+        "l1DataFee": "op-stack",
+        "model": "eip1559"
+      },
+      "gasLimits": {
+        "cancel": 21000,
+        "native": 100000,
+        "token": 84000
+      },
+      "gasPriceCapWei": "1000000000",
+      "l1FeeCapWei": "500000000000000",
+      "label": "Base",
+      "ledger": "base",
+      "nativeDecimals": 18,
+      "nativeGasReserve": "720000000000000",
+      "nativeSymbol": "ETH",
+      "providerRpcEnv": "ALCHEMY_BASE_URL",
+      "publicRpcUrls": [
+        "https://base-rpc.publicnode.com",
+        "https://mainnet.base.org",
+        "https://base.drpc.org",
+        "https://8453.rpc.thirdweb.com"
+      ],
+      "rotationCycleSeconds": 120,
+      "shortLabel": "Base",
+      "withdrawal": {
+        "kind": "tag",
+        "tag": "finalized"
+      }
+    },
+    {
+      "aliases": [],
+      "blockSeconds": 0.25,
+      "browserRpcUrl": "https://arbitrum-one-rpc.publicnode.com",
+      "canonical": "arb",
+      "chainId": 42161,
+      "coingeckoId": "ethereum",
+      "credits": {
+        "tokenWeights": {
+          "economy": 5,
+          "instant": 15,
+          "standard": 10
+        }
+      },
+      "deposit": {
+        "kind": "tag",
+        "tag": "finalized"
+      },
+      "enabled": false,
+      "environment": "production",
+      "explorer": {
+        "address": "https://arbiscan.io/address/{address}",
+        "name": "Arbiscan",
+        "tx": "https://arbiscan.io/tx/{hash}"
+      },
+      "family": "evm",
+      "gas": {
+        "l1DataFee": "arbitrum",
+        "maxTipWei": "0",
+        "model": "eip1559"
+      },
+      "gasLimits": {
+        "cancel": 1500000,
+        "native": 1500000,
+        "token": 1500000
+      },
+      "gasPriceCapWei": "1000000000",
+      "label": "Arbitrum One",
+      "ledger": "arb",
+      "nativeDecimals": 18,
+      "nativeGasReserve": "1800000000000000",
+      "nativeSymbol": "ETH",
+      "providerRpcEnv": "ALCHEMY_ARB_URL",
+      "publicRpcUrls": [
+        "https://arbitrum-one-rpc.publicnode.com",
+        "https://arb1.arbitrum.io/rpc",
+        "https://arbitrum.drpc.org",
+        "https://42161.rpc.thirdweb.com"
+      ],
+      "rotationCycleSeconds": 120,
+      "shortLabel": "Arbitrum",
+      "withdrawal": {
+        "kind": "tag",
+        "tag": "finalized"
+      }
+    },
+    {
+      "aliases": [],
+      "blockSeconds": 2,
+      "browserRpcUrl": "https://polygon-bor-rpc.publicnode.com",
+      "canonical": "polygon",
+      "chainId": 137,
+      "coingeckoId": "polygon-ecosystem-token",
+      "credits": {
+        "tokenWeights": {
+          "economy": 5,
+          "instant": 15,
+          "standard": 10
+        }
+      },
+      "deposit": {
+        "blocksBelowTag": 32,
+        "kind": "tag",
+        "tag": "finalized"
+      },
+      "enabled": false,
+      "environment": "production",
+      "explorer": {
+        "address": "https://polygonscan.com/address/{address}",
+        "name": "Polygonscan",
+        "tx": "https://polygonscan.com/tx/{hash}"
+      },
+      "family": "evm",
+      "gas": {
+        "maxTipWei": "100000000000",
+        "minTipWei": "30000000000",
+        "model": "eip1559"
+      },
+      "gasLimits": {
+        "cancel": 21000,
+        "native": 100000,
+        "token": 84000
+      },
+      "gasPriceCapWei": "500000000000",
+      "label": "Polygon PoS",
+      "ledger": "polygon",
+      "nativeDecimals": 18,
+      "nativeGasReserve": "60000000000000000",
+      "nativeSymbol": "POL",
+      "providerRpcEnv": "ALCHEMY_POLYGON_URL",
+      "publicRpcUrls": [
+        "https://polygon-bor-rpc.publicnode.com",
+        "https://polygon.drpc.org",
+        "https://137.rpc.thirdweb.com"
+      ],
+      "rotationCycleSeconds": 120,
+      "shortLabel": "Polygon",
+      "withdrawal": {
+        "blocksBelowTag": 32,
+        "kind": "tag",
+        "tag": "finalized"
+      }
+    },
+    {
+      "aliases": [],
+      "bitcoin": {
+        "addressType": "p2wpkh",
+        "dustSats": "294",
+        "feeRateCapSatVb": {
+          "economy": 50,
+          "instant": 300,
+          "standard": 150
+        },
+        "genesis": "00000000da84f2bafbbc53dee25a72ae507ff4914b867c565be350b0da8bf043",
+        "hrp": "tb",
+        "minCreditSats": "10000",
+        "referenceVbytes": 141,
+        "uriScheme": "bitcoin"
+      },
+      "blockSeconds": 600,
+      "canonical": "btc-testnet4",
+      "coingeckoId": "bitcoin",
+      "deposit": {
+        "blocks": 6,
+        "kind": "depth"
+      },
+      "enabled": false,
+      "environment": "testnet",
+      "explorer": {
+        "address": "https://mempool.space/testnet4/address/{address}",
+        "name": "mempool.space",
+        "tx": "https://mempool.space/testnet4/tx/{hash}"
+      },
+      "family": "bitcoin",
+      "label": "Bitcoin Testnet4",
+      "ledger": "btc-testnet4",
+      "nativeDecimals": 8,
+      "nativeGasReserve": "0",
+      "nativeSymbol": "BTC",
+      "pool": {
+        "symbol": "btc"
+      },
+      "providerRpcEnv": "BTC_TESTNET4_RPC_URLS",
+      "publicRpcUrls": [
+        "https://mempool.space/testnet4/api"
+      ],
+      "rotationCycleSeconds": 120,
+      "shortLabel": "Testnet4",
+      "withdrawal": {
+        "blocks": 6,
+        "kind": "depth"
+      }
+    },
+    {
+      "aliases": [],
+      "bitcoin": {
+        "addressType": "p2wpkh",
+        "dustSats": "294",
+        "feeRateCapSatVb": {
+          "economy": 2,
+          "instant": 10,
+          "standard": 5
+        },
+        "genesis": "00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef6",
+        "hrp": "tb",
+        "minCreditSats": "10000",
+        "referenceVbytes": 141,
+        "uriScheme": "bitcoin"
+      },
+      "blockSeconds": 600,
+      "canonical": "btc-signet",
+      "coingeckoId": "bitcoin",
+      "deposit": {
+        "blocks": 3,
+        "kind": "depth"
+      },
+      "enabled": true,
+      "environment": "testnet",
+      "explorer": {
+        "address": "https://mempool.space/signet/address/{address}",
+        "name": "mempool.space",
+        "tx": "https://mempool.space/signet/tx/{hash}"
+      },
+      "family": "bitcoin",
+      "label": "Bitcoin Signet",
+      "ledger": "btc-signet",
+      "nativeDecimals": 8,
+      "nativeGasReserve": "0",
+      "nativeSymbol": "BTC",
+      "pool": {
+        "symbol": "btc"
+      },
+      "providerRpcEnv": "BTC_SIGNET_RPC_URLS",
+      "publicRpcUrls": [
+        "https://mempool.space/signet/api"
+      ],
+      "rotationCycleSeconds": 120,
+      "shortLabel": "Signet",
+      "withdrawal": {
+        "blocks": 3,
+        "kind": "depth"
+      }
+    }
+  ]
+}

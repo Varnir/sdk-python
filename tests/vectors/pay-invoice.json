@@ -1,0 +1,1837 @@
+{
+  "builds": [
+    {
+      "name": "usdt-nile",
+      "input": {
+        "contract": "8c1f3a5b7d9e0f2a4c6e8a0b2d4f6081a3c5e7092b4d6f8a1c3e5072941b6d83",
+        "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+        "invoice": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000",
+        "namespace": "varnir"
+      },
+      "expireAt": 1800000180000,
+      "expected": {
+        "$namespace": "varnir",
+        "$contract": "8c1f3a5b7d9e0f2a4c6e8a0b2d4f6081a3c5e7092b4d6f8a1c3e5072941b6d83@1",
+        "$entry": "payinvoice",
+        "$i": {
+          "owner": {
+            "$stream": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+            "network": "TRX-NILE",
+            "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+            "amount": "2500000",
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+          }
+        },
+        "$o": {
+          "invoice": {
+            "$stream": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+          },
+          "wallet": {
+            "$stream": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+          },
+          "to": {
+            "$stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+          }
+        },
+        "$expire": 1800000180000
+      },
+      "json": "{\"$namespace\":\"varnir\",\"$contract\":\"8c1f3a5b7d9e0f2a4c6e8a0b2d4f6081a3c5e7092b4d6f8a1c3e5072941b6d83@1\",\"$entry\":\"payinvoice\",\"$i\":{\"owner\":{\"$stream\":\"7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7\",\"network\":\"TRX-NILE\",\"token\":\"9b28202c90af764ffa36279857a6d7cd928bb06c\",\"amount\":\"2500000\",\"invoiceId\":\"c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1\",\"ref\":\"c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1\"}},\"$o\":{\"invoice\":{\"$stream\":\"c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1\"},\"wallet\":{\"$stream\":\"9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1\"},\"to\":{\"$stream\":\"3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256\"}},\"$expire\":1800000180000}"
+    },
+    {
+      "name": "native-sepolia",
+      "input": {
+        "contract": "8c1f3a5b7d9e0f2a4c6e8a0b2d4f6081a3c5e7092b4d6f8a1c3e5072941b6d83",
+        "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+        "invoice": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "network": "SEP",
+        "token": "#native",
+        "amount": "1500000000000000",
+        "namespace": "varnir"
+      },
+      "expireAt": 1800000180000,
+      "expected": {
+        "$namespace": "varnir",
+        "$contract": "8c1f3a5b7d9e0f2a4c6e8a0b2d4f6081a3c5e7092b4d6f8a1c3e5072941b6d83@1",
+        "$entry": "payinvoice",
+        "$i": {
+          "owner": {
+            "$stream": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+            "network": "SEP",
+            "token": "#native",
+            "amount": "1500000000000000",
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+          }
+        },
+        "$o": {
+          "invoice": {
+            "$stream": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+          },
+          "wallet": {
+            "$stream": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+          },
+          "to": {
+            "$stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+          }
+        },
+        "$expire": 1800000180000
+      },
+      "json": "{\"$namespace\":\"varnir\",\"$contract\":\"8c1f3a5b7d9e0f2a4c6e8a0b2d4f6081a3c5e7092b4d6f8a1c3e5072941b6d83@1\",\"$entry\":\"payinvoice\",\"$i\":{\"owner\":{\"$stream\":\"7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7\",\"network\":\"SEP\",\"token\":\"#native\",\"amount\":\"1500000000000000\",\"invoiceId\":\"c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1\",\"ref\":\"c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1\"}},\"$o\":{\"invoice\":{\"$stream\":\"c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1\"},\"wallet\":{\"$stream\":\"9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1\"},\"to\":{\"$stream\":\"3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256\"}},\"$expire\":1800000180000}"
+    },
+    {
+      "name": "max-30-digit-amount",
+      "input": {
+        "contract": "8c1f3a5b7d9e0f2a4c6e8a0b2d4f6081a3c5e7092b4d6f8a1c3e5072941b6d83",
+        "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+        "invoice": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "network": "SEP",
+        "token": "#native",
+        "amount": "999999999999999999999999999999",
+        "namespace": "varnir"
+      },
+      "expireAt": 1800000180000,
+      "expected": {
+        "$namespace": "varnir",
+        "$contract": "8c1f3a5b7d9e0f2a4c6e8a0b2d4f6081a3c5e7092b4d6f8a1c3e5072941b6d83@1",
+        "$entry": "payinvoice",
+        "$i": {
+          "owner": {
+            "$stream": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+            "network": "SEP",
+            "token": "#native",
+            "amount": "999999999999999999999999999999",
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "ref": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+          }
+        },
+        "$o": {
+          "invoice": {
+            "$stream": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+          },
+          "wallet": {
+            "$stream": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+          },
+          "to": {
+            "$stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
+          }
+        },
+        "$expire": 1800000180000
+      },
+      "json": "{\"$namespace\":\"varnir\",\"$contract\":\"8c1f3a5b7d9e0f2a4c6e8a0b2d4f6081a3c5e7092b4d6f8a1c3e5072941b6d83@1\",\"$entry\":\"payinvoice\",\"$i\":{\"owner\":{\"$stream\":\"7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7\",\"network\":\"SEP\",\"token\":\"#native\",\"amount\":\"999999999999999999999999999999\",\"invoiceId\":\"c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1\",\"ref\":\"c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1\"}},\"$o\":{\"invoice\":{\"$stream\":\"c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1\"},\"wallet\":{\"$stream\":\"9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1\"},\"to\":{\"$stream\":\"3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256\"}},\"$expire\":1800000180000}"
+    }
+  ],
+  "checks": [
+    {
+      "name": "ok",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": null,
+      "expectedFields": {
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      }
+    },
+    {
+      "name": "ok-balance-above",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "99999999999"
+            }
+          }
+        }
+      },
+      "expected": null,
+      "expectedFields": {
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      }
+    },
+    {
+      "name": "ok-tenant-id-absent",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": null,
+      "expectedFields": {
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      }
+    },
+    {
+      "name": "not-an-invoice",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.wallet",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "NOT_FOUND",
+        "message": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1 is not an invoice."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "own-invoice",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "an invoice cannot be paid by its own creator."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "paid",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "paid",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "ALREADY_SETTLED",
+        "message": "this invoice is paid, not open."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "cancelled",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "cancelled",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "ALREADY_SETTLED",
+        "message": "this invoice is cancelled, not open."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "state-expired",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "expired",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "ALREADY_SETTLED",
+        "message": "this invoice is expired, not open."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "open-but-past-expiry",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1799999999999,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "ALREADY_SETTLED",
+        "message": "this invoice has expired."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "expires-exactly-now",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000000000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "ALREADY_SETTLED",
+        "message": "this invoice has expired."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "expires-not-a-number",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": "1800000060000",
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "ALREADY_SETTLED",
+        "message": "this invoice has expired."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "tenancy-invoice",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": "acme",
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "this invoice belongs to a tenancy: paying it from a balance is not supported yet, pay its address on L1. Nothing was signed."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "no-wallet",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "the invoice names no wallet or creator."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "creator-not-hex",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "nope",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "the invoice names no wallet or creator."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "tenant-id-empty-string-is-a-tenancy",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": "",
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "this invoice belongs to a tenancy: paying it from a balance is not supported yet, pay its address on L1. Nothing was signed."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "wallet-63-hex",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "the invoice names no wallet or creator."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "wallet-65-hex",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f10",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "the invoice names no wallet or creator."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "wallet-upper-case-hex-refused",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9A1D4C0F7B23E8D6A5C4B3920E1F8D7C6B5A49382716F0E9D8C7B6A5948372F1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "the invoice names no wallet or creator."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "creator-63-hex",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "the invoice names no wallet or creator."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "creator-65-hex",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d2560",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "the invoice names no wallet or creator."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "creator-upper-case-hex-refused",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518A21E0E856E212DD79AB6E381D598388794C9B76F05258845FD2F07B4D256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "the invoice names no wallet or creator."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "network-not-a-string",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": 5,
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "the invoice has no readable asset or amount."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "token-not-a-string",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": null,
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "the invoice has no readable asset or amount."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "amount-zero",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "0"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "the invoice has no readable asset or amount."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "amount-non-digit",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "12a"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "the invoice has no readable asset or amount."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "key-not-a-string",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": 123,
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "ALREADY_SETTLED",
+        "message": "the merchant's wallet no longer lists this invoice as open."
+      },
+      "expectedFields": {
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      }
+    },
+    {
+      "name": "reserved-null-still-reserved",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000,
+            "reserved": null
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "a payment of this invoice is already held; it is paid or returned when that hold ends."
+      },
+      "expectedFields": {
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      }
+    },
+    {
+      "name": "reserved-false-still-reserved",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000,
+            "reserved": false
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "a payment of this invoice is already held; it is paid or returned when that hold ends."
+      },
+      "expectedFields": {
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      }
+    },
+    {
+      "name": "reserved-empty-string-still-reserved",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000,
+            "reserved": ""
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "a payment of this invoice is already held; it is paid or returned when that hold ends."
+      },
+      "expectedFields": {
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      }
+    },
+    {
+      "name": "amount-with-leading-zero",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "0100"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "the invoice has no readable asset or amount."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "amount-not-a-string",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": 2500000
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "the invoice has no readable asset or amount."
+      },
+      "expectedFields": null
+    },
+    {
+      "name": "index-missing",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {},
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "ALREADY_SETTLED",
+        "message": "the merchant's wallet no longer lists this invoice as open."
+      },
+      "expectedFields": {
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      }
+    },
+    {
+      "name": "wallet-unreadable",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": null,
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "ALREADY_SETTLED",
+        "message": "the merchant's wallet no longer lists this invoice as open."
+      },
+      "expectedFields": {
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      }
+    },
+    {
+      "name": "index-entry-names-another-invoice",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "ALREADY_SETTLED",
+        "message": "the merchant's wallet no longer lists this invoice as open."
+      },
+      "expectedFields": {
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      }
+    },
+    {
+      "name": "index-has-no-entry-for-key",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {}
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "ALREADY_SETTLED",
+        "message": "the merchant's wallet no longer lists this invoice as open."
+      },
+      "expectedFields": {
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      }
+    },
+    {
+      "name": "reserved-by-a-hold",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000,
+            "reserved": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2500000"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "message": "a payment of this invoice is already held; it is paid or returned when that hold ends."
+      },
+      "expectedFields": {
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      }
+    },
+    {
+      "name": "balance-one-short",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "2499999"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "INSUFFICIENT_BALANCE",
+        "message": "the balance is below the invoice amount (a payment is never split between the balance and L1). Nothing was signed."
+      },
+      "expectedFields": {
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      }
+    },
+    {
+      "name": "balance-zero",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "0"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "INSUFFICIENT_BALANCE",
+        "message": "the balance is below the invoice amount (a payment is never split between the balance and L1). Nothing was signed."
+      },
+      "expectedFields": {
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      }
+    },
+    {
+      "name": "balance-absent-is-zero",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {}
+      },
+      "expected": {
+        "code": "INSUFFICIENT_BALANCE",
+        "message": "the balance is below the invoice amount (a payment is never split between the balance and L1). Nothing was signed."
+      },
+      "expectedFields": {
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      }
+    },
+    {
+      "name": "balance-malformed-is-zero",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": {
+        "layer2": {
+          "TRX-NILE": {
+            "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+              "balance": "12.5"
+            }
+          }
+        }
+      },
+      "expected": {
+        "code": "INSUFFICIENT_BALANCE",
+        "message": "the balance is below the invoice amount (a payment is never split between the balance and L1). Nothing was signed."
+      },
+      "expectedFields": {
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      }
+    },
+    {
+      "name": "payer-doc-unreadable",
+      "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+      "payer": "7f3e9d2b1a4c5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7",
+      "now": 1800000000000,
+      "invoice": {
+        "kind": "varnir.invoice",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "state": "open",
+        "expires": 1800000060000,
+        "tenantId": null,
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "key": "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      },
+      "wallet": {
+        "openInvoices": {
+          "niles:9b28202c90af764ffa36279857a6d7cd928bb06c:2500000": {
+            "invoiceId": "c0ffee0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+            "expires": 1800000060000
+          }
+        }
+      },
+      "payerDoc": null,
+      "expected": {
+        "code": "INSUFFICIENT_BALANCE",
+        "message": "the balance is below the invoice amount (a payment is never split between the balance and L1). Nothing was signed."
+      },
+      "expectedFields": {
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2138 @@
+{
+  "$comment": "Generated from @varnir/chain-client by generate-markets.ts - do not hand-edit. Prediction-market orders, refusals, ledger builds and finality; see the generator header.",
+  "fixture": {
+    "now": 1800000000000,
+    "marketsContractId": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "namespace": "varnir",
+    "privateKey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+    "publicKey": "0x03ab5d2e79cfd621b1b027ffb24e2453ed7fb571ba9a841ff0e2473466cabd168d",
+    "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+    "market": {
+      "kind": "varnir.market",
+      "marketId": "1111111111111111111111111111111111111111111111111111111111111111",
+      "tenantId": "7777777777777777777777777777777777777777777777777777777777777777",
+      "question": "Will it?",
+      "rules": "Rules.",
+      "closeAt": 1800003600000,
+      "resolveBy": 1800090000000,
+      "collateral": {
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "decimals": 6
+      },
+      "tick": 100,
+      "caps": {
+        "maxCollateral": "5000000000",
+        "maxPerUser": "1000000000",
+        "maxOrder": "500000000"
+      },
+      "allowJ": [],
+      "resolution": {
+        "kind": "set",
+        "resolvers": [
+          "9999999999999999999999999999999999999999999999999999999999999999"
+        ],
+        "threshold": 1,
+        "disputeWindowMs": 0,
+        "votes": {},
+        "proposal": null
+      },
+      "locked": "0",
+      "supply": {
+        "yes": "0",
+        "no": "0"
+      },
+      "pausedAt": null,
+      "pausedBy": null
+    },
+    "master": {
+      "kind": "varnir.tenant",
+      "tenantId": "7777777777777777777777777777777777777777777777777777777777777777",
+      "suspended": false,
+      "feeConfig": {
+        "shards": 2,
+        "rates": {
+          "market.fill": {
+            "bps": 100,
+            "flat": "0"
+          }
+        }
+      },
+      "markets": {
+        "ceiling": "resolve",
+        "mode": "trade",
+        "feeCapBps": 200,
+        "floorDeny": [
+          "KP"
+        ],
+        "allowJ": [],
+        "denyJ": [
+          "US"
+        ],
+        "eligibilityEpoch": 0,
+        "pausedAt": null
+      }
+    },
+    "makerState": {
+      "layer2": {
+        "TRX-NILE": {
+          "9b28202c90af764ffa36279857a6d7cd928bb06c": {
+            "balance": "1000000000"
+          }
+        }
+      },
+      "el": {
+        "a3d4afbf74b20de82a03b23e1f849fd42a5ab8d29d10566b7a4cd761cbdad1f1": {
+          "tier": "trade",
+          "j": "GB",
+          "issued": 1799999999000,
+          "expires": 1800086400000,
+          "epoch": 0
+        }
+      },
+      "mkt": {
+        "1111111111111111111111111111111111111111111111111111111111111111": {
+          "y": "20000000",
+          "n": "20000000"
+        }
+      }
+    },
+    "nodes": 4
+  },
+  "orders": [
+    {
+      "name": "buy-yes-at-40",
+      "input": {
+        "name": "buy-yes-at-40",
+        "side": "buy",
+        "outcome": "yes",
+        "shares": "10000000",
+        "priceCents": 40,
+        "expire": 1800003600000,
+        "salt": "01",
+        "maxBps": 100
+      },
+      "expected": {
+        "order": {
+          "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+          "give": {
+            "network": "TRX-NILE",
+            "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+            "amount": "4000000"
+          },
+          "want": {
+            "network": "market",
+            "token": "1111111111111111111111111111111111111111111111111111111111111111.yes",
+            "amount": "10000000"
+          },
+          "expire": 1800003600000,
+          "salt": "01",
+          "domain": {
+            "namespace": "varnir",
+            "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          "fee": {
+            "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+            "maxBps": 100
+          }
+        },
+        "json": "{\"maker\":\"dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246\",\"give\":{\"network\":\"TRX-NILE\",\"token\":\"9b28202c90af764ffa36279857a6d7cd928bb06c\",\"amount\":\"4000000\"},\"want\":{\"network\":\"market\",\"token\":\"1111111111111111111111111111111111111111111111111111111111111111.yes\",\"amount\":\"10000000\"},\"expire\":1800003600000,\"salt\":\"01\",\"domain\":{\"namespace\":\"varnir\",\"contract\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"},\"fee\":{\"tenant\":\"7777777777777777777777777777777777777777777777777777777777777777\",\"maxBps\":100}}",
+        "orderHash": "d3eee87ba47e066ef866ce4e8e134ec98b11a232b32468bd009baf36eee6a573",
+        "sig": "MEQCIDnlnOskZCB5bBOrl3Otuxc8uE68gEFtQFiCkbE/OoXMAiAeL4Wi9WkrOIhug4YbbRs1wFM3RVtZjPJzLGxmqpA8sw=="
+      }
+    },
+    {
+      "name": "buy-no-at-1",
+      "input": {
+        "name": "buy-no-at-1",
+        "side": "buy",
+        "outcome": "no",
+        "shares": "1000000",
+        "priceCents": 1,
+        "expire": 1800003599000,
+        "salt": "ab",
+        "maxBps": 0
+      },
+      "expected": {
+        "order": {
+          "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+          "give": {
+            "network": "TRX-NILE",
+            "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+            "amount": "10000"
+          },
+          "want": {
+            "network": "market",
+            "token": "1111111111111111111111111111111111111111111111111111111111111111.no",
+            "amount": "1000000"
+          },
+          "expire": 1800003599000,
+          "salt": "ab",
+          "domain": {
+            "namespace": "varnir",
+            "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          "fee": {
+            "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+            "maxBps": 0
+          }
+        },
+        "json": "{\"maker\":\"dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246\",\"give\":{\"network\":\"TRX-NILE\",\"token\":\"9b28202c90af764ffa36279857a6d7cd928bb06c\",\"amount\":\"10000\"},\"want\":{\"network\":\"market\",\"token\":\"1111111111111111111111111111111111111111111111111111111111111111.no\",\"amount\":\"1000000\"},\"expire\":1800003599000,\"salt\":\"ab\",\"domain\":{\"namespace\":\"varnir\",\"contract\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"},\"fee\":{\"tenant\":\"7777777777777777777777777777777777777777777777777777777777777777\",\"maxBps\":0}}",
+        "orderHash": "a565d33ef8d8b286d40a4bc16184e683c801030cbb9df16da9110d5b69834e1c",
+        "sig": "MEUCIQDQNZWOsbk8m4v6WHy60miHgUp/MxJNQ6RA8iTl+DbPAgIgV0UdIwrwkNEXHKbplyUmllG2izroF/Coj0iP+f/3Mm0="
+      }
+    },
+    {
+      "name": "sell-yes-at-99",
+      "input": {
+        "name": "sell-yes-at-99",
+        "side": "sell",
+        "outcome": "yes",
+        "shares": "2000000",
+        "priceCents": 99,
+        "expire": 1800090000000,
+        "salt": "deadbeef",
+        "maxBps": 10000
+      },
+      "expected": {
+        "order": {
+          "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+          "give": {
+            "network": "market",
+            "token": "1111111111111111111111111111111111111111111111111111111111111111.yes",
+            "amount": "2000000"
+          },
+          "want": {
+            "network": "TRX-NILE",
+            "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+            "amount": "1980000"
+          },
+          "expire": 1800090000000,
+          "salt": "deadbeef",
+          "domain": {
+            "namespace": "varnir",
+            "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          "fee": {
+            "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+            "maxBps": 10000
+          }
+        },
+        "json": "{\"maker\":\"dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246\",\"give\":{\"network\":\"market\",\"token\":\"1111111111111111111111111111111111111111111111111111111111111111.yes\",\"amount\":\"2000000\"},\"want\":{\"network\":\"TRX-NILE\",\"token\":\"9b28202c90af764ffa36279857a6d7cd928bb06c\",\"amount\":\"1980000\"},\"expire\":1800090000000,\"salt\":\"deadbeef\",\"domain\":{\"namespace\":\"varnir\",\"contract\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"},\"fee\":{\"tenant\":\"7777777777777777777777777777777777777777777777777777777777777777\",\"maxBps\":10000}}",
+        "orderHash": "a25fec6a772e90a5bcf8aab1a2f3a8eb56a8ab71d5c409c2a203daa1ea8a8358",
+        "sig": "MEUCIQCCAzaKTCiHediaVbs86HnK0W3ZDmJ/paa3QFHZgqrFAwIgfx2mTtGONzEkriiCENQdsDKRuS6+qd2BpTiMLm5zVvM="
+      }
+    },
+    {
+      "name": "sell-no-at-55-odd-step",
+      "input": {
+        "name": "sell-no-at-55-odd-step",
+        "side": "sell",
+        "outcome": "no",
+        "shares": "1234500",
+        "priceCents": 55,
+        "expire": 1800003600000,
+        "salt": "0f",
+        "maxBps": 50
+      },
+      "expected": {
+        "order": {
+          "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+          "give": {
+            "network": "market",
+            "token": "1111111111111111111111111111111111111111111111111111111111111111.no",
+            "amount": "1234500"
+          },
+          "want": {
+            "network": "TRX-NILE",
+            "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+            "amount": "678975"
+          },
+          "expire": 1800003600000,
+          "salt": "0f",
+          "domain": {
+            "namespace": "varnir",
+            "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          "fee": {
+            "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+            "maxBps": 50
+          }
+        },
+        "json": "{\"maker\":\"dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246\",\"give\":{\"network\":\"market\",\"token\":\"1111111111111111111111111111111111111111111111111111111111111111.no\",\"amount\":\"1234500\"},\"want\":{\"network\":\"TRX-NILE\",\"token\":\"9b28202c90af764ffa36279857a6d7cd928bb06c\",\"amount\":\"678975\"},\"expire\":1800003600000,\"salt\":\"0f\",\"domain\":{\"namespace\":\"varnir\",\"contract\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"},\"fee\":{\"tenant\":\"7777777777777777777777777777777777777777777777777777777777777777\",\"maxBps\":50}}",
+        "orderHash": "f37c94b4abbd254153186d243ed434473e590e8cbd099db45ada604ee6ecbedd",
+        "sig": "MEQCIGkOCe/KrmBt4GI8FeeV+wgYnopRMvYaX9ysHIPNd0UEAiBEPoNZdQ1Klz/hlFsDRppDapryhpOX2r+EXWRUJVySnQ=="
+      }
+    }
+  ],
+  "buildRefusals": [
+    {
+      "name": "price-0",
+      "input": {
+        "name": "buy-yes-at-40",
+        "side": "buy",
+        "outcome": "yes",
+        "shares": "10000000",
+        "priceCents": 0,
+        "expire": 1800003600000,
+        "salt": "01",
+        "maxBps": 100
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "error": "Markets - Order price must be from 1 to 99 cents"
+      }
+    },
+    {
+      "name": "price-100",
+      "input": {
+        "name": "buy-yes-at-40",
+        "side": "buy",
+        "outcome": "yes",
+        "shares": "10000000",
+        "priceCents": 100,
+        "expire": 1800003600000,
+        "salt": "01",
+        "maxBps": 100
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "error": "Markets - Order price must be from 1 to 99 cents"
+      }
+    },
+    {
+      "name": "size-not-step",
+      "input": {
+        "name": "buy-yes-at-40",
+        "side": "buy",
+        "outcome": "yes",
+        "shares": "1000050",
+        "priceCents": 40,
+        "expire": 1800003600000,
+        "salt": "01",
+        "maxBps": 100
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "error": "Markets - Order size must be a multiple of 100 raw units"
+      }
+    },
+    {
+      "name": "size-below-min",
+      "input": {
+        "name": "buy-yes-at-40",
+        "side": "buy",
+        "outcome": "yes",
+        "shares": "999900",
+        "priceCents": 40,
+        "expire": 1800003600000,
+        "salt": "01",
+        "maxBps": 100
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "error": "Markets - Order size is below this market's minOrder (1000000)"
+      }
+    },
+    {
+      "name": "size-above-max",
+      "input": {
+        "name": "buy-yes-at-40",
+        "side": "buy",
+        "outcome": "yes",
+        "shares": "500000100",
+        "priceCents": 40,
+        "expire": 1800003600000,
+        "salt": "01",
+        "maxBps": 100
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "error": "Markets - Order is above this market's maxOrder (500000000)"
+      }
+    },
+    {
+      "name": "expire-past-grace",
+      "input": {
+        "name": "buy-yes-at-40",
+        "side": "buy",
+        "outcome": "yes",
+        "shares": "10000000",
+        "priceCents": 40,
+        "expire": 1800090000001,
+        "salt": "01",
+        "maxBps": 100
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "error": "Markets - Order expires more than a day after the market closes"
+      }
+    },
+    {
+      "name": "expired",
+      "input": {
+        "name": "buy-yes-at-40",
+        "side": "buy",
+        "outcome": "yes",
+        "shares": "10000000",
+        "priceCents": 40,
+        "expire": 1800000000000,
+        "salt": "01",
+        "maxBps": 100
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "error": "Markets - Order has expired"
+      }
+    },
+    {
+      "name": "fee-above-10000",
+      "input": {
+        "name": "buy-yes-at-40",
+        "side": "buy",
+        "outcome": "yes",
+        "shares": "10000000",
+        "priceCents": 40,
+        "expire": 1800003600000,
+        "salt": "01",
+        "maxBps": 10001
+      },
+      "expected": {
+        "code": "VALIDATION",
+        "error": "Markets - Order fee.maxBps must be a whole number from 0 to 10000"
+      }
+    }
+  ],
+  "refusals": [
+    {
+      "name": "not-an-object",
+      "order": null,
+      "expected": "Markets - Order is missing"
+    },
+    {
+      "name": "give-missing",
+      "order": {
+        "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+        "want": {
+          "network": "market",
+          "token": "1111111111111111111111111111111111111111111111111111111111111111.yes",
+          "amount": "10000000"
+        },
+        "expire": 1800003600000,
+        "salt": "01",
+        "domain": {
+          "namespace": "varnir",
+          "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "fee": {
+          "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+          "maxBps": 100
+        }
+      },
+      "expected": "Markets - Order give is missing"
+    },
+    {
+      "name": "want-no-token",
+      "order": {
+        "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+        "give": {
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "4000000"
+        },
+        "want": {
+          "network": "market",
+          "amount": "100"
+        },
+        "expire": 1800003600000,
+        "salt": "01",
+        "domain": {
+          "namespace": "varnir",
+          "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "fee": {
+          "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+          "maxBps": 100
+        }
+      },
+      "expected": "Markets - Order want must name network and token"
+    },
+    {
+      "name": "amount-not-integer",
+      "order": {
+        "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+        "give": {
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "1.5"
+        },
+        "want": {
+          "network": "market",
+          "token": "1111111111111111111111111111111111111111111111111111111111111111.yes",
+          "amount": "10000000"
+        },
+        "expire": 1800003600000,
+        "salt": "01",
+        "domain": {
+          "namespace": "varnir",
+          "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "fee": {
+          "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+          "maxBps": 100
+        }
+      },
+      "expected": "Markets - Order give amount must be a decimal integer in smallest units"
+    },
+    {
+      "name": "two-collateral-legs",
+      "order": {
+        "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+        "give": {
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "4000000"
+        },
+        "want": {
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "4000000"
+        },
+        "expire": 1800003600000,
+        "salt": "01",
+        "domain": {
+          "namespace": "varnir",
+          "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "fee": {
+          "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+          "maxBps": 100
+        }
+      },
+      "expected": "Markets - Order is not an order for this market (a position leg of this market against its collateral)"
+    },
+    {
+      "name": "other-market",
+      "order": {
+        "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+        "give": {
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "4000000"
+        },
+        "want": {
+          "network": "market",
+          "token": "2222222222222222222222222222222222222222222222222222222222222222.yes",
+          "amount": "10000000"
+        },
+        "expire": 1800003600000,
+        "salt": "01",
+        "domain": {
+          "namespace": "varnir",
+          "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "fee": {
+          "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+          "maxBps": 100
+        }
+      },
+      "expected": "Markets - Order is not an order for this market (a position leg of this market against its collateral)"
+    },
+    {
+      "name": "other-collateral",
+      "order": {
+        "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+        "give": {
+          "network": "SEP",
+          "token": "4ea636f3ba863577dcced852b749f618951f2cca",
+          "amount": "4000000"
+        },
+        "want": {
+          "network": "market",
+          "token": "1111111111111111111111111111111111111111111111111111111111111111.yes",
+          "amount": "10000000"
+        },
+        "expire": 1800003600000,
+        "salt": "01",
+        "domain": {
+          "namespace": "varnir",
+          "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "fee": {
+          "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+          "maxBps": 100
+        }
+      },
+      "expected": "Markets - Order is not an order for this market (a position leg of this market against its collateral)"
+    },
+    {
+      "name": "zero-shares",
+      "order": {
+        "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+        "give": {
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "4000000"
+        },
+        "want": {
+          "network": "market",
+          "token": "1111111111111111111111111111111111111111111111111111111111111111.yes",
+          "amount": "0"
+        },
+        "expire": 1800003600000,
+        "salt": "01",
+        "domain": {
+          "namespace": "varnir",
+          "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "fee": {
+          "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+          "maxBps": 100
+        }
+      },
+      "expected": "Markets - Order amounts must be greater than 0"
+    },
+    {
+      "name": "size-not-step",
+      "order": {
+        "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+        "give": {
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "400020"
+        },
+        "want": {
+          "network": "market",
+          "token": "1111111111111111111111111111111111111111111111111111111111111111.yes",
+          "amount": "1000050"
+        },
+        "expire": 1800003600000,
+        "salt": "01",
+        "domain": {
+          "namespace": "varnir",
+          "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "fee": {
+          "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+          "maxBps": 100
+        }
+      },
+      "expected": "Markets - Order size must be a multiple of 100 raw units"
+    },
+    {
+      "name": "off-grid-price",
+      "order": {
+        "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+        "give": {
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "4000001"
+        },
+        "want": {
+          "network": "market",
+          "token": "1111111111111111111111111111111111111111111111111111111111111111.yes",
+          "amount": "10000000"
+        },
+        "expire": 1800003600000,
+        "salt": "01",
+        "domain": {
+          "namespace": "varnir",
+          "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "fee": {
+          "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+          "maxBps": 100
+        }
+      },
+      "expected": "Markets - Order price is off the grid: it must be a whole cent"
+    },
+    {
+      "name": "price-100",
+      "order": {
+        "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+        "give": {
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "10000000"
+        },
+        "want": {
+          "network": "market",
+          "token": "1111111111111111111111111111111111111111111111111111111111111111.yes",
+          "amount": "10000000"
+        },
+        "expire": 1800003600000,
+        "salt": "01",
+        "domain": {
+          "namespace": "varnir",
+          "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "fee": {
+          "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+          "maxBps": 100
+        }
+      },
+      "expected": "Markets - Order price must be from 1 to 99 cents"
+    },
+    {
+      "name": "below-min-order",
+      "order": {
+        "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+        "give": {
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "200000"
+        },
+        "want": {
+          "network": "market",
+          "token": "1111111111111111111111111111111111111111111111111111111111111111.yes",
+          "amount": "500000"
+        },
+        "expire": 1800003600000,
+        "salt": "01",
+        "domain": {
+          "namespace": "varnir",
+          "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "fee": {
+          "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+          "maxBps": 100
+        }
+      },
+      "expected": "Markets - Order size is below this market's minOrder (1000000)"
+    },
+    {
+      "name": "above-max-order",
+      "order": {
+        "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+        "give": {
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "200400000"
+        },
+        "want": {
+          "network": "market",
+          "token": "1111111111111111111111111111111111111111111111111111111111111111.yes",
+          "amount": "501000000"
+        },
+        "expire": 1800003600000,
+        "salt": "01",
+        "domain": {
+          "namespace": "varnir",
+          "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "fee": {
+          "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+          "maxBps": 100
+        }
+      },
+      "expected": "Markets - Order is above this market's maxOrder (500000000)"
+    },
+    {
+      "name": "expire-not-integer",
+      "order": {
+        "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+        "give": {
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "4000000"
+        },
+        "want": {
+          "network": "market",
+          "token": "1111111111111111111111111111111111111111111111111111111111111111.yes",
+          "amount": "10000000"
+        },
+        "expire": "soon",
+        "salt": "01",
+        "domain": {
+          "namespace": "varnir",
+          "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "fee": {
+          "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+          "maxBps": 100
+        }
+      },
+      "expected": "Markets - Order expire must be whole milliseconds"
+    },
+    {
+      "name": "expire-past-grace",
+      "order": {
+        "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+        "give": {
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "4000000"
+        },
+        "want": {
+          "network": "market",
+          "token": "1111111111111111111111111111111111111111111111111111111111111111.yes",
+          "amount": "10000000"
+        },
+        "expire": 1800090000001,
+        "salt": "01",
+        "domain": {
+          "namespace": "varnir",
+          "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "fee": {
+          "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+          "maxBps": 100
+        }
+      },
+      "expected": "Markets - Order expires more than a day after the market closes"
+    },
+    {
+      "name": "fee-other-tenant",
+      "order": {
+        "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+        "give": {
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "4000000"
+        },
+        "want": {
+          "network": "market",
+          "token": "1111111111111111111111111111111111111111111111111111111111111111.yes",
+          "amount": "10000000"
+        },
+        "expire": 1800003600000,
+        "salt": "01",
+        "domain": {
+          "namespace": "varnir",
+          "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "fee": {
+          "tenant": "8888888888888888888888888888888888888888888888888888888888888888",
+          "maxBps": 100
+        }
+      },
+      "expected": "Markets - Order must carry fee {tenant, maxBps} naming this market's tenant"
+    },
+    {
+      "name": "fee-missing",
+      "order": {
+        "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+        "give": {
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "4000000"
+        },
+        "want": {
+          "network": "market",
+          "token": "1111111111111111111111111111111111111111111111111111111111111111.yes",
+          "amount": "10000000"
+        },
+        "expire": 1800003600000,
+        "salt": "01",
+        "domain": {
+          "namespace": "varnir",
+          "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      },
+      "expected": "Markets - Order must carry fee {tenant, maxBps} naming this market's tenant"
+    },
+    {
+      "name": "fee-negative",
+      "order": {
+        "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+        "give": {
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "4000000"
+        },
+        "want": {
+          "network": "market",
+          "token": "1111111111111111111111111111111111111111111111111111111111111111.yes",
+          "amount": "10000000"
+        },
+        "expire": 1800003600000,
+        "salt": "01",
+        "domain": {
+          "namespace": "varnir",
+          "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "fee": {
+          "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+          "maxBps": -1
+        }
+      },
+      "expected": "Markets - Order fee.maxBps must be a whole number from 0 to 10000"
+    },
+    {
+      "name": "fee-fractional",
+      "order": {
+        "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+        "give": {
+          "network": "TRX-NILE",
+          "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+          "amount": "4000000"
+        },
+        "want": {
+          "network": "market",
+          "token": "1111111111111111111111111111111111111111111111111111111111111111.yes",
+          "amount": "10000000"
+        },
+        "expire": 1800003600000,
+        "salt": "01",
+        "domain": {
+          "namespace": "varnir",
+          "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "fee": {
+          "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+          "maxBps": 1.5
+        }
+      },
+      "expected": "Markets - Order fee.maxBps must be a whole number from 0 to 10000"
+    }
+  ],
+  "builds": [
+    {
+      "name": "cancel",
+      "expected": {
+        "tx": {
+          "$contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc@1",
+          "$namespace": "varnir",
+          "$entry": "cancel",
+          "$i": {
+            "maker": {
+              "$stream": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+              "order": {
+                "maker": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+                "give": {
+                  "network": "TRX-NILE",
+                  "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+                  "amount": "4000000"
+                },
+                "want": {
+                  "network": "market",
+                  "token": "1111111111111111111111111111111111111111111111111111111111111111.yes",
+                  "amount": "10000000"
+                },
+                "expire": 1800003600000,
+                "salt": "01",
+                "domain": {
+                  "namespace": "varnir",
+                  "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                },
+                "fee": {
+                  "tenant": "7777777777777777777777777777777777777777777777777777777777777777",
+                  "maxBps": 100
+                }
+              }
+            }
+          }
+        },
+        "entryNode": 1,
+        "signers": [
+          "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246"
+        ]
+      }
+    },
+    {
+      "name": "mintPair",
+      "expected": {
+        "tx": {
+          "$contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc@1",
+          "$namespace": "varnir",
+          "$entry": "mintPair",
+          "$i": {
+            "owner": {
+              "$stream": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+              "amount": "5000000"
+            }
+          },
+          "$o": {
+            "market": {
+              "$stream": "1111111111111111111111111111111111111111111111111111111111111111"
+            },
+            "tenant": {
+              "$stream": "b98ba811c7e2cc765ccd5d998de52a603a6236b412c044f486e42c6580aa31ce"
+            }
+          },
+          "$r": {
+            "tenant": "7777777777777777777777777777777777777777777777777777777777777777"
+          }
+        },
+        "entryNode": 2,
+        "signers": [
+          "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246"
+        ]
+      }
+    },
+    {
+      "name": "mergePair",
+      "expected": {
+        "tx": {
+          "$contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc@1",
+          "$namespace": "varnir",
+          "$entry": "mergePair",
+          "$i": {
+            "owner": {
+              "$stream": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+              "amount": "2500000"
+            }
+          },
+          "$o": {
+            "market": {
+              "$stream": "1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          }
+        },
+        "entryNode": 2,
+        "signers": [
+          "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246"
+        ]
+      }
+    },
+    {
+      "name": "redeem",
+      "expected": {
+        "tx": {
+          "$contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc@1",
+          "$namespace": "varnir",
+          "$entry": "redeem",
+          "$i": {
+            "owner": {
+              "$stream": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246"
+            }
+          },
+          "$o": {
+            "market": {
+              "$stream": "1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          }
+        },
+        "entryNode": 2,
+        "signers": [
+          "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246"
+        ]
+      }
+    },
+    {
+      "name": "resolveVote",
+      "expected": {
+        "tx": {
+          "$contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc@1",
+          "$namespace": "varnir",
+          "$entry": "resolveVote",
+          "$i": {
+            "resolver": {
+              "$stream": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+              "outcome": "NO",
+              "evidenceHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+            }
+          },
+          "$o": {
+            "market": {
+              "$stream": "1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          }
+        },
+        "entryNode": 2,
+        "signers": [
+          "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246"
+        ]
+      }
+    }
+  ],
+  "finality": [
+    {
+      "name": "before close",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "proposal": null,
+          "disputeWindowMs": 0
+        }
+      },
+      "now": 999,
+      "expected": {
+        "state": "open",
+        "outcome": null,
+        "phase": null
+      }
+    },
+    {
+      "name": "at close (closeAt is closed: >=)",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "proposal": null,
+          "disputeWindowMs": 0
+        }
+      },
+      "now": 1000,
+      "expected": {
+        "state": "closed",
+        "outcome": null,
+        "phase": null
+      }
+    },
+    {
+      "name": "between close and resolveBy, no proposal",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "proposal": null,
+          "disputeWindowMs": 0
+        }
+      },
+      "now": 1999,
+      "expected": {
+        "state": "closed",
+        "outcome": null,
+        "phase": null
+      }
+    },
+    {
+      "name": "at resolveBy with no proposal: INVALID by rule",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "proposal": null,
+          "disputeWindowMs": 0
+        }
+      },
+      "now": 2000,
+      "expected": {
+        "state": "final",
+        "outcome": "INVALID",
+        "phase": "no-answer"
+      }
+    },
+    {
+      "name": "long after resolveBy, no proposal",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "proposal": null,
+          "disputeWindowMs": 0
+        }
+      },
+      "now": 9000000000000,
+      "expected": {
+        "state": "final",
+        "outcome": "INVALID",
+        "phase": "no-answer"
+      }
+    },
+    {
+      "name": "proposal, window 0 (v1): final at once",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "proposal": {
+            "outcome": "YES",
+            "at": 1500
+          },
+          "disputeWindowMs": 0
+        }
+      },
+      "now": 1500,
+      "expected": {
+        "state": "final",
+        "outcome": "YES",
+        "phase": "voted"
+      }
+    },
+    {
+      "name": "proposal survives resolveBy",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "proposal": {
+            "outcome": "NO",
+            "at": 1500
+          },
+          "disputeWindowMs": 0
+        }
+      },
+      "now": 5000,
+      "expected": {
+        "state": "final",
+        "outcome": "NO",
+        "phase": "voted"
+      }
+    },
+    {
+      "name": "proposal INVALID by vote",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "proposal": {
+            "outcome": "INVALID",
+            "at": 1600
+          },
+          "disputeWindowMs": 0
+        }
+      },
+      "now": 1600,
+      "expected": {
+        "state": "final",
+        "outcome": "INVALID",
+        "phase": "voted"
+      }
+    },
+    {
+      "name": "a later dispute window: pending inside it",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "proposal": {
+            "outcome": "YES",
+            "at": 1500
+          },
+          "disputeWindowMs": 100
+        }
+      },
+      "now": 1599,
+      "expected": {
+        "state": "pending",
+        "outcome": "YES",
+        "phase": "proposed"
+      }
+    },
+    {
+      "name": "a later dispute window: final at its end",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "proposal": {
+            "outcome": "YES",
+            "at": 1500
+          },
+          "disputeWindowMs": 100
+        }
+      },
+      "now": 1600,
+      "expected": {
+        "state": "final",
+        "outcome": "YES",
+        "phase": "voted"
+      }
+    },
+    {
+      "name": "clock stepped back below a proposal: pending, never open",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "proposal": {
+            "outcome": "YES",
+            "at": 1500
+          },
+          "disputeWindowMs": 0
+        }
+      },
+      "now": 900,
+      "expected": {
+        "state": "pending",
+        "outcome": "YES",
+        "phase": "proposed"
+      }
+    },
+    {
+      "name": "settled by a redeem wins over everything (clock stepped back)",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": {
+          "outcome": "INVALID",
+          "at": 2000
+        },
+        "resolution": {
+          "proposal": null,
+          "disputeWindowMs": 0
+        }
+      },
+      "now": 10,
+      "expected": {
+        "state": "final",
+        "outcome": "INVALID",
+        "phase": "no-answer"
+      }
+    },
+    {
+      "name": "a malformed proposal is ignored",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "proposal": {
+            "outcome": "MAYBE",
+            "at": 1
+          },
+          "disputeWindowMs": 0
+        }
+      },
+      "now": 1500,
+      "expected": {
+        "state": "closed",
+        "outcome": null,
+        "phase": null
+      }
+    },
+    {
+      "name": "oracle: latched by a redeem or settleBonds wins, clock stepped back (optimistic, phase latched)",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": {
+          "outcome": "NO",
+          "at": 1700,
+          "phase": "ruled"
+        },
+        "resolution": {
+          "kind": "optimistic",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 100,
+          "escalation": {
+            "kind": "arbiters",
+            "windowMs": 300,
+            "state": null
+          },
+          "votes": {},
+          "proposal": null,
+          "dispute": {
+            "at": 1500,
+            "proposal": {
+              "outcome": "YES",
+              "at": 1400
+            }
+          },
+          "ruling": {
+            "outcome": "NO",
+            "at": 1600
+          }
+        }
+      },
+      "now": 10,
+      "expected": {
+        "state": "final",
+        "outcome": "NO",
+        "phase": "ruled"
+      }
+    },
+    {
+      "name": "oracle: latched set market with a proposal reads as voted",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": {
+          "outcome": "YES",
+          "at": 1600
+        },
+        "resolution": {
+          "kind": "set",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 0,
+          "votes": {},
+          "proposal": {
+            "outcome": "YES",
+            "at": 1500
+          }
+        }
+      },
+      "now": 10,
+      "expected": {
+        "state": "final",
+        "outcome": "YES",
+        "phase": "voted"
+      }
+    },
+    {
+      "name": "oracle: latched set market without a proposal reads as no-answer",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": {
+          "outcome": "INVALID",
+          "at": 2000
+        },
+        "resolution": {
+          "kind": "set",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 0,
+          "votes": {},
+          "proposal": null
+        }
+      },
+      "now": 10,
+      "expected": {
+        "state": "final",
+        "outcome": "INVALID",
+        "phase": "no-answer"
+      }
+    },
+    {
+      "name": "oracle: ruled: final with the ruling, even inside the arbiters' window",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "optimistic",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 100,
+          "escalation": {
+            "kind": "arbiters",
+            "windowMs": 300,
+            "state": null
+          },
+          "votes": {},
+          "proposal": null,
+          "dispute": {
+            "at": 1500,
+            "proposal": {
+              "outcome": "YES",
+              "at": 1400
+            }
+          },
+          "ruling": {
+            "outcome": "NO",
+            "at": 1550
+          }
+        }
+      },
+      "now": 1600,
+      "expected": {
+        "state": "final",
+        "outcome": "NO",
+        "phase": "ruled"
+      }
+    },
+    {
+      "name": "oracle: ruled INVALID",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "optimistic",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 100,
+          "escalation": {
+            "kind": "arbiters",
+            "windowMs": 300,
+            "state": null
+          },
+          "votes": {},
+          "proposal": null,
+          "dispute": {
+            "at": 1500,
+            "proposal": {
+              "outcome": "YES",
+              "at": 1400
+            }
+          },
+          "ruling": {
+            "outcome": "INVALID",
+            "at": 1550
+          }
+        }
+      },
+      "now": 1600,
+      "expected": {
+        "state": "final",
+        "outcome": "INVALID",
+        "phase": "ruled"
+      }
+    },
+    {
+      "name": "oracle: a ruling wins over a timed-out window",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "optimistic",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 100,
+          "escalation": {
+            "kind": "arbiters",
+            "windowMs": 300,
+            "state": null
+          },
+          "votes": {},
+          "proposal": null,
+          "dispute": {
+            "at": 1500,
+            "proposal": {
+              "outcome": "YES",
+              "at": 1400
+            }
+          },
+          "ruling": {
+            "outcome": "YES",
+            "at": 1700
+          }
+        }
+      },
+      "now": 9000,
+      "expected": {
+        "state": "final",
+        "outcome": "YES",
+        "phase": "ruled"
+      }
+    },
+    {
+      "name": "oracle: arbiters silent: INVALID exactly at dispute.at + windowMs (>=)",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "optimistic",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 100,
+          "escalation": {
+            "kind": "arbiters",
+            "windowMs": 300,
+            "state": null
+          },
+          "votes": {},
+          "proposal": null,
+          "dispute": {
+            "at": 1500,
+            "proposal": {
+              "outcome": "YES",
+              "at": 1400
+            }
+          },
+          "ruling": null
+        }
+      },
+      "now": 1800,
+      "expected": {
+        "state": "final",
+        "outcome": "INVALID",
+        "phase": "timeout"
+      }
+    },
+    {
+      "name": "oracle: arbiters silent long after resolveBy",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "optimistic",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 100,
+          "escalation": {
+            "kind": "arbiters",
+            "windowMs": 300,
+            "state": null
+          },
+          "votes": {},
+          "proposal": null,
+          "dispute": {
+            "at": 1500,
+            "proposal": {
+              "outcome": "NO",
+              "at": 1400
+            }
+          },
+          "ruling": null
+        }
+      },
+      "now": 9000000000000,
+      "expected": {
+        "state": "final",
+        "outcome": "INVALID",
+        "phase": "timeout"
+      }
+    },
+    {
+      "name": "oracle: disputed, one ms before the arbiters' deadline: pending",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "optimistic",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 100,
+          "escalation": {
+            "kind": "arbiters",
+            "windowMs": 300,
+            "state": null
+          },
+          "votes": {},
+          "proposal": null,
+          "dispute": {
+            "at": 1500,
+            "proposal": {
+              "outcome": "YES",
+              "at": 1400
+            }
+          },
+          "ruling": null
+        }
+      },
+      "now": 1799,
+      "expected": {
+        "state": "pending",
+        "outcome": null,
+        "phase": "disputed"
+      }
+    },
+    {
+      "name": "oracle: disputed, past resolveBy but inside the arbiters' window: pending",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "optimistic",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 100,
+          "escalation": {
+            "kind": "arbiters",
+            "windowMs": 300,
+            "state": null
+          },
+          "votes": {},
+          "proposal": null,
+          "dispute": {
+            "at": 1900,
+            "proposal": {
+              "outcome": "YES",
+              "at": 1850
+            }
+          },
+          "ruling": null
+        }
+      },
+      "now": 2100,
+      "expected": {
+        "state": "pending",
+        "outcome": null,
+        "phase": "disputed"
+      }
+    },
+    {
+      "name": "oracle: disputed, clock stepped back below closeAt: pending, never open",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "optimistic",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 100,
+          "escalation": {
+            "kind": "arbiters",
+            "windowMs": 300,
+            "state": null
+          },
+          "votes": {},
+          "proposal": null,
+          "dispute": {
+            "at": 1500,
+            "proposal": {
+              "outcome": "YES",
+              "at": 1400
+            }
+          },
+          "ruling": null
+        }
+      },
+      "now": 900,
+      "expected": {
+        "state": "pending",
+        "outcome": null,
+        "phase": "disputed"
+      }
+    },
+    {
+      "name": "oracle: a malformed ruling is ignored: the dispute decides",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "optimistic",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 100,
+          "escalation": {
+            "kind": "arbiters",
+            "windowMs": 300,
+            "state": null
+          },
+          "votes": {},
+          "proposal": null,
+          "dispute": {
+            "at": 1500,
+            "proposal": {
+              "outcome": "YES",
+              "at": 1400
+            }
+          },
+          "ruling": {
+            "outcome": "MAYBE",
+            "at": 1550
+          }
+        }
+      },
+      "now": 1600,
+      "expected": {
+        "state": "pending",
+        "outcome": null,
+        "phase": "disputed"
+      }
+    },
+    {
+      "name": "oracle: undisputed: final exactly at proposal.at + disputeWindowMs (>=)",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "optimistic",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 100,
+          "escalation": {
+            "kind": "arbiters",
+            "windowMs": 300,
+            "state": null
+          },
+          "votes": {},
+          "proposal": {
+            "outcome": "YES",
+            "at": 1500
+          },
+          "dispute": null,
+          "ruling": null
+        }
+      },
+      "now": 1600,
+      "expected": {
+        "state": "final",
+        "outcome": "YES",
+        "phase": "undisputed"
+      }
+    },
+    {
+      "name": "oracle: undisputed INVALID by the reporter",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "optimistic",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 100,
+          "escalation": {
+            "kind": "arbiters",
+            "windowMs": 300,
+            "state": null
+          },
+          "votes": {},
+          "proposal": {
+            "outcome": "INVALID",
+            "at": 1500
+          },
+          "dispute": null,
+          "ruling": null
+        }
+      },
+      "now": 1700,
+      "expected": {
+        "state": "final",
+        "outcome": "INVALID",
+        "phase": "undisputed"
+      }
+    },
+    {
+      "name": "oracle: a proposal whose window runs past resolveBy finalises as proposed (row 5 before row 8)",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "optimistic",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 100,
+          "escalation": {
+            "kind": "arbiters",
+            "windowMs": 300,
+            "state": null
+          },
+          "votes": {},
+          "proposal": {
+            "outcome": "NO",
+            "at": 1990
+          },
+          "dispute": null,
+          "ruling": null
+        }
+      },
+      "now": 2090,
+      "expected": {
+        "state": "final",
+        "outcome": "NO",
+        "phase": "undisputed"
+      }
+    },
+    {
+      "name": "oracle: set market, window 0: final at once, voted",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "set",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 0,
+          "votes": {},
+          "proposal": {
+            "outcome": "YES",
+            "at": 1500
+          }
+        }
+      },
+      "now": 1500,
+      "expected": {
+        "state": "final",
+        "outcome": "YES",
+        "phase": "voted"
+      }
+    },
+    {
+      "name": "oracle: proposed, one ms before the window ends: pending with the proposed outcome",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "optimistic",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 100,
+          "escalation": {
+            "kind": "arbiters",
+            "windowMs": 300,
+            "state": null
+          },
+          "votes": {},
+          "proposal": {
+            "outcome": "YES",
+            "at": 1500
+          },
+          "dispute": null,
+          "ruling": null
+        }
+      },
+      "now": 1599,
+      "expected": {
+        "state": "pending",
+        "outcome": "YES",
+        "phase": "proposed"
+      }
+    },
+    {
+      "name": "oracle: proposed, past resolveBy but inside the window: still pending (row 6 before row 8)",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "optimistic",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 100,
+          "escalation": {
+            "kind": "arbiters",
+            "windowMs": 300,
+            "state": null
+          },
+          "votes": {},
+          "proposal": {
+            "outcome": "NO",
+            "at": 1990
+          },
+          "dispute": null,
+          "ruling": null
+        }
+      },
+      "now": 2050,
+      "expected": {
+        "state": "pending",
+        "outcome": "NO",
+        "phase": "proposed"
+      }
+    },
+    {
+      "name": "oracle: proposed, clock stepped back below closeAt: pending, never open",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "optimistic",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 100,
+          "escalation": {
+            "kind": "arbiters",
+            "windowMs": 300,
+            "state": null
+          },
+          "votes": {},
+          "proposal": {
+            "outcome": "YES",
+            "at": 1500
+          },
+          "dispute": null,
+          "ruling": null
+        }
+      },
+      "now": 900,
+      "expected": {
+        "state": "pending",
+        "outcome": "YES",
+        "phase": "proposed"
+      }
+    },
+    {
+      "name": "oracle: open before closeAt (optimistic)",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "optimistic",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 100,
+          "escalation": {
+            "kind": "arbiters",
+            "windowMs": 300,
+            "state": null
+          },
+          "votes": {},
+          "proposal": null,
+          "dispute": null,
+          "ruling": null
+        }
+      },
+      "now": 999,
+      "expected": {
+        "state": "open",
+        "outcome": null,
+        "phase": null
+      }
+    },
+    {
+      "name": "oracle: open before closeAt (set)",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "set",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 0,
+          "votes": {},
+          "proposal": null
+        }
+      },
+      "now": 999,
+      "expected": {
+        "state": "open",
+        "outcome": null,
+        "phase": null
+      }
+    },
+    {
+      "name": "oracle: reporter silent: INVALID exactly at resolveBy (no-answer)",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "optimistic",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 100,
+          "escalation": {
+            "kind": "arbiters",
+            "windowMs": 300,
+            "state": null
+          },
+          "votes": {},
+          "proposal": null,
+          "dispute": null,
+          "ruling": null
+        }
+      },
+      "now": 2000,
+      "expected": {
+        "state": "final",
+        "outcome": "INVALID",
+        "phase": "no-answer"
+      }
+    },
+    {
+      "name": "oracle: set market, nobody voted: INVALID at resolveBy",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "set",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 0,
+          "votes": {},
+          "proposal": null
+        }
+      },
+      "now": 2000,
+      "expected": {
+        "state": "final",
+        "outcome": "INVALID",
+        "phase": "no-answer"
+      }
+    },
+    {
+      "name": "oracle: closed at closeAt (>=), no proposal",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "optimistic",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 100,
+          "escalation": {
+            "kind": "arbiters",
+            "windowMs": 300,
+            "state": null
+          },
+          "votes": {},
+          "proposal": null,
+          "dispute": null,
+          "ruling": null
+        }
+      },
+      "now": 1000,
+      "expected": {
+        "state": "closed",
+        "outcome": null,
+        "phase": null
+      }
+    },
+    {
+      "name": "oracle: closed one ms before resolveBy",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "optimistic",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 100,
+          "escalation": {
+            "kind": "arbiters",
+            "windowMs": 300,
+            "state": null
+          },
+          "votes": {},
+          "proposal": null,
+          "dispute": null,
+          "ruling": null
+        }
+      },
+      "now": 1999,
+      "expected": {
+        "state": "closed",
+        "outcome": null,
+        "phase": null
+      }
+    },
+    {
+      "name": "oracle: a \"set\" market ignores a stray dispute and ruling (rows 2-4 are optimistic only)",
+      "market": {
+        "closeAt": 1000,
+        "resolveBy": 2000,
+        "settled": null,
+        "resolution": {
+          "kind": "set",
+          "resolvers": [],
+          "threshold": 1,
+          "disputeWindowMs": 0,
+          "votes": {},
+          "proposal": null,
+          "dispute": {
+            "at": 1100
+          },
+          "ruling": {
+            "outcome": "YES",
+            "at": 1200
+          }
+        }
+      },
+      "now": 1500,
+      "expected": {
+        "state": "closed",
+        "outcome": null,
+        "phase": null
+      }
+    }
+  ],
+  "ids": {
+    "directory": {
+      "tenantId": "7777777777777777777777777777777777777777777777777777777777777777",
+      "expected": "49316c51506bda3e4e1a501ec29d52104761493968e036e0f1b318b44fc827ba"
+    },
+    "eligibilityKey": {
+      "tenantId": "7777777777777777777777777777777777777777777777777777777777777777",
+      "userId": "dab1ec3465c6f9b92f36fc5334891ef54e7ecf2c2e6b5bbb7e2d40f666509246",
+      "expected": "a3d4afbf74b20de82a03b23e1f849fd42a5ab8d29d10566b7a4cd761cbdad1f1"
+    }
+  }
+}

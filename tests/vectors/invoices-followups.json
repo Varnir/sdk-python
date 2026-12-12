@@ -1,0 +1,973 @@
+{
+  "entryUmids": [
+    {
+      "name": "hub-usdt-nile",
+      "entry": {
+        "$tx": {
+          "$namespace": "varnir",
+          "$contract": "6957783681f591c5c85421bc778c483d9ffbdfb6cd4e8150adf3f61a0606a32e@1",
+          "$entry": "create",
+          "$i": {
+            "owner": {
+              "$stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+              "invoice": {
+                "network": "TRX-NILE",
+                "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+                "amount": "2500000",
+                "expires": 1802500000000
+              }
+            }
+          },
+          "$o": {
+            "wallet": {
+              "$stream": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+            }
+          },
+          "$expire": 1800000180000
+        },
+        "$sigs": {
+          "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256": "MEUCIQDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa="
+        }
+      },
+      "json": "{\"$tx\":{\"$namespace\":\"varnir\",\"$contract\":\"6957783681f591c5c85421bc778c483d9ffbdfb6cd4e8150adf3f61a0606a32e@1\",\"$entry\":\"create\",\"$i\":{\"owner\":{\"$stream\":\"3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256\",\"invoice\":{\"network\":\"TRX-NILE\",\"token\":\"9b28202c90af764ffa36279857a6d7cd928bb06c\",\"amount\":\"2500000\",\"expires\":1802500000000}}},\"$o\":{\"wallet\":{\"$stream\":\"9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1\"}},\"$expire\":1800000180000},\"$sigs\":{\"3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256\":\"MEUCIQDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa=\"}}",
+      "expected": [
+        "972845d6e4c45428d96ee37870e4557bd6af9fca8e1bbbdb46466138e0200d82",
+        "e906f5dfb53646ddb6efee6fd6c3978dac3d7dc87ef6d31c87911db289e92d40"
+      ]
+    },
+    {
+      "name": "hub-native-sepolia",
+      "entry": {
+        "$tx": {
+          "$namespace": "varnir",
+          "$contract": "6957783681f591c5c85421bc778c483d9ffbdfb6cd4e8150adf3f61a0606a32e@1",
+          "$entry": "create",
+          "$i": {
+            "owner": {
+              "$stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+              "invoice": {
+                "network": "SEP",
+                "token": "#native",
+                "amount": "1500000000000000",
+                "expires": 1802500000000
+              }
+            }
+          },
+          "$o": {
+            "wallet": {
+              "$stream": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+            }
+          },
+          "$expire": 1800000180000
+        },
+        "$sigs": {
+          "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256": "sig-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "json": "{\"$tx\":{\"$namespace\":\"varnir\",\"$contract\":\"6957783681f591c5c85421bc778c483d9ffbdfb6cd4e8150adf3f61a0606a32e@1\",\"$entry\":\"create\",\"$i\":{\"owner\":{\"$stream\":\"3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256\",\"invoice\":{\"network\":\"SEP\",\"token\":\"#native\",\"amount\":\"1500000000000000\",\"expires\":1802500000000}}},\"$o\":{\"wallet\":{\"$stream\":\"9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1\"}},\"$expire\":1800000180000},\"$sigs\":{\"3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256\":\"sig-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}}",
+      "expected": [
+        "6150b4252c0b49f5bab54d345bece56e991b4d2a48c99c74fa532182f19ffaad",
+        "193d2d47142ca6a941bad8061a3c6238ef711e87340e4cfc1648d6f4fe2a4c4a"
+      ]
+    }
+  ],
+  "invoiceTerms": [
+    {
+      "name": "current-config",
+      "master": {
+        "kind": "varnir.tenant",
+        "tenantId": "7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e",
+        "feeConfig": {
+          "version": 3,
+          "shards": 4,
+          "rates": {},
+          "invoiceFee": {
+            "memberSigned": true,
+            "service": {
+              "bps": 100,
+              "assets": {
+                "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                  "min": "250000",
+                  "flat": "0"
+                }
+              }
+            },
+            "deposit": {
+              "bps": 50,
+              "assets": {
+                "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                  "min": "100000",
+                  "flat": "0"
+                }
+              }
+            }
+          }
+        },
+        "invoiceFeeCeiling": {
+          "service": {
+            "bps": 120,
+            "assets": {
+              "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                "min": "500000",
+                "flat": "100000"
+              }
+            }
+          },
+          "deposit": {
+            "bps": 100,
+            "assets": {
+              "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                "min": "500000",
+                "flat": "0"
+              }
+            }
+          },
+          "version": 1
+        }
+      },
+      "version": 3,
+      "network": "TRX-NILE",
+      "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+      "expected": {
+        "service": {
+          "bps": 100,
+          "min": "250000",
+          "flat": "0"
+        },
+        "deposit": {
+          "bps": 50,
+          "min": "100000",
+          "flat": "0"
+        }
+      }
+    },
+    {
+      "name": "previous-config-by-version",
+      "master": {
+        "kind": "varnir.tenant",
+        "tenantId": "7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e",
+        "feeConfig": {
+          "version": 4,
+          "shards": 4,
+          "rates": {}
+        },
+        "invoiceFeeCeiling": {
+          "service": {
+            "bps": 120,
+            "assets": {
+              "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                "min": "500000",
+                "flat": "100000"
+              }
+            }
+          },
+          "deposit": {
+            "bps": 100,
+            "assets": {
+              "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                "min": "500000",
+                "flat": "0"
+              }
+            }
+          },
+          "version": 1
+        },
+        "previousFeeConfig": {
+          "version": 3,
+          "invoiceFee": {
+            "memberSigned": true,
+            "service": {
+              "bps": 100,
+              "assets": {
+                "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                  "min": "250000",
+                  "flat": "0"
+                }
+              }
+            },
+            "deposit": {
+              "bps": 50,
+              "assets": {
+                "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                  "min": "100000",
+                  "flat": "0"
+                }
+              }
+            }
+          }
+        }
+      },
+      "version": 3,
+      "network": "TRX-NILE",
+      "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+      "expected": {
+        "service": {
+          "bps": 100,
+          "min": "250000",
+          "flat": "0"
+        },
+        "deposit": {
+          "bps": 50,
+          "min": "100000",
+          "flat": "0"
+        }
+      }
+    },
+    {
+      "name": "lower-ceiling-clamps-zero-deposit-drops",
+      "master": {
+        "kind": "varnir.tenant",
+        "tenantId": "7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e",
+        "feeConfig": {
+          "version": 3,
+          "shards": 4,
+          "rates": {},
+          "invoiceFee": {
+            "memberSigned": true,
+            "service": {
+              "bps": 100,
+              "assets": {
+                "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                  "min": "250000",
+                  "flat": "0"
+                }
+              }
+            },
+            "deposit": {
+              "bps": 50,
+              "assets": {
+                "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                  "min": "100000",
+                  "flat": "0"
+                }
+              }
+            }
+          }
+        },
+        "invoiceFeeCeiling": {
+          "service": {
+            "bps": 80,
+            "assets": {
+              "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                "min": "200000",
+                "flat": "0"
+              }
+            }
+          },
+          "deposit": {
+            "bps": 0,
+            "assets": {}
+          }
+        }
+      },
+      "version": 3,
+      "network": "TRX-NILE",
+      "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+      "expected": {
+        "service": {
+          "bps": 80,
+          "min": "200000",
+          "flat": "0"
+        },
+        "deposit": null
+      }
+    },
+    {
+      "name": "upper-case-hex-token-is-lowered",
+      "master": {
+        "kind": "varnir.tenant",
+        "tenantId": "7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e",
+        "feeConfig": {
+          "version": 3,
+          "shards": 4,
+          "rates": {},
+          "invoiceFee": {
+            "memberSigned": true,
+            "service": {
+              "bps": 100,
+              "assets": {
+                "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                  "min": "250000",
+                  "flat": "0"
+                }
+              }
+            },
+            "deposit": {
+              "bps": 50,
+              "assets": {
+                "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                  "min": "100000",
+                  "flat": "0"
+                }
+              }
+            }
+          }
+        },
+        "invoiceFeeCeiling": {
+          "service": {
+            "bps": 120,
+            "assets": {
+              "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                "min": "500000",
+                "flat": "100000"
+              }
+            }
+          },
+          "deposit": {
+            "bps": 100,
+            "assets": {
+              "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                "min": "500000",
+                "flat": "0"
+              }
+            }
+          },
+          "version": 1
+        }
+      },
+      "version": 3,
+      "network": "TRX-NILE",
+      "token": "9B28202C90AF764FFA36279857A6D7CD928BB06C",
+      "expected": {
+        "service": {
+          "bps": 100,
+          "min": "250000",
+          "flat": "0"
+        },
+        "deposit": {
+          "bps": 50,
+          "min": "100000",
+          "flat": "0"
+        }
+      }
+    },
+    {
+      "name": "no-rule",
+      "master": {
+        "kind": "varnir.tenant",
+        "tenantId": "7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e",
+        "feeConfig": {
+          "version": 3
+        },
+        "invoiceFeeCeiling": {
+          "service": {
+            "bps": 120,
+            "assets": {
+              "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                "min": "500000",
+                "flat": "100000"
+              }
+            }
+          },
+          "deposit": {
+            "bps": 100,
+            "assets": {
+              "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                "min": "500000",
+                "flat": "0"
+              }
+            }
+          },
+          "version": 1
+        }
+      },
+      "version": 3,
+      "network": "TRX-NILE",
+      "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+      "error": "this tenancy has set no invoice fee: its members cannot create invoices until it does"
+    },
+    {
+      "name": "asset-not-invoiced",
+      "master": {
+        "kind": "varnir.tenant",
+        "tenantId": "7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e",
+        "feeConfig": {
+          "version": 3,
+          "shards": 4,
+          "rates": {},
+          "invoiceFee": {
+            "memberSigned": true,
+            "service": {
+              "bps": 100,
+              "assets": {
+                "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                  "min": "250000",
+                  "flat": "0"
+                }
+              }
+            },
+            "deposit": {
+              "bps": 50,
+              "assets": {
+                "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                  "min": "100000",
+                  "flat": "0"
+                }
+              }
+            }
+          }
+        },
+        "invoiceFeeCeiling": {
+          "service": {
+            "bps": 120,
+            "assets": {
+              "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                "min": "500000",
+                "flat": "100000"
+              }
+            }
+          },
+          "deposit": {
+            "bps": 100,
+            "assets": {
+              "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                "min": "500000",
+                "flat": "0"
+              }
+            }
+          },
+          "version": 1
+        }
+      },
+      "version": 3,
+      "network": "TRX-NILE",
+      "token": "#native",
+      "error": "this tenancy does not invoice TRX-NILE:#native"
+    },
+    {
+      "name": "default-ceiling-has-no-minimum",
+      "master": {
+        "kind": "varnir.tenant",
+        "tenantId": "7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e",
+        "feeConfig": {
+          "version": 3,
+          "shards": 4,
+          "rates": {},
+          "invoiceFee": {
+            "memberSigned": true,
+            "service": {
+              "bps": 100,
+              "assets": {
+                "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                  "min": "250000",
+                  "flat": "0"
+                }
+              }
+            },
+            "deposit": {
+              "bps": 50,
+              "assets": {
+                "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                  "min": "100000",
+                  "flat": "0"
+                }
+              }
+            }
+          }
+        }
+      },
+      "version": 3,
+      "network": "TRX-NILE",
+      "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+      "error": "Varnir's ceiling for this tenancy allows no service fee minimum on TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c: no invoice in it until Varnir lists it"
+    },
+    {
+      "name": "unknown-version",
+      "master": {
+        "kind": "varnir.tenant",
+        "tenantId": "7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e",
+        "feeConfig": {
+          "version": 3,
+          "shards": 4,
+          "rates": {},
+          "invoiceFee": {
+            "memberSigned": true,
+            "service": {
+              "bps": 100,
+              "assets": {
+                "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                  "min": "250000",
+                  "flat": "0"
+                }
+              }
+            },
+            "deposit": {
+              "bps": 50,
+              "assets": {
+                "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                  "min": "100000",
+                  "flat": "0"
+                }
+              }
+            }
+          }
+        },
+        "invoiceFeeCeiling": {
+          "service": {
+            "bps": 120,
+            "assets": {
+              "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                "min": "500000",
+                "flat": "100000"
+              }
+            }
+          },
+          "deposit": {
+            "bps": 100,
+            "assets": {
+              "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                "min": "500000",
+                "flat": "0"
+              }
+            }
+          },
+          "version": 1
+        }
+      },
+      "version": 9,
+      "network": "TRX-NILE",
+      "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+      "error": "this tenancy has set no invoice fee: its members cannot create invoices until it does"
+    },
+    {
+      "name": "malformed-bps",
+      "master": {
+        "kind": "varnir.tenant",
+        "tenantId": "7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e",
+        "feeConfig": {
+          "version": 3,
+          "invoiceFee": {
+            "service": {
+              "bps": 301,
+              "assets": {
+                "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                  "min": "1",
+                  "flat": "0"
+                }
+              }
+            }
+          }
+        },
+        "invoiceFeeCeiling": {
+          "service": {
+            "bps": 120,
+            "assets": {
+              "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                "min": "500000",
+                "flat": "100000"
+              }
+            }
+          },
+          "deposit": {
+            "bps": 100,
+            "assets": {
+              "TRX-NILE:9b28202c90af764ffa36279857a6d7cd928bb06c": {
+                "min": "500000",
+                "flat": "0"
+              }
+            }
+          },
+          "version": 1
+        }
+      },
+      "version": 3,
+      "network": "TRX-NILE",
+      "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+      "error": "the tenancy's invoice fee is malformed"
+    }
+  ],
+  "tenancyCreates": [
+    {
+      "name": "member-signed-usdt-nile",
+      "input": {
+        "contract": "6957783681f591c5c85421bc778c483d9ffbdfb6cd4e8150adf3f61a0606a32e",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000",
+        "expires": 1802500000000,
+        "namespace": "varnir",
+        "tenant": {
+          "id": "7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e",
+          "version": 3,
+          "shardId": "5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c",
+          "fees": {
+            "service": {
+              "bps": 100,
+              "min": "250000",
+              "flat": "0"
+            },
+            "deposit": {
+              "bps": 50,
+              "min": "100000",
+              "flat": "0"
+            }
+          },
+          "memberSigned": true
+        }
+      },
+      "expireAt": 1800000180000,
+      "expected": {
+        "$namespace": "varnir",
+        "$contract": "6957783681f591c5c85421bc778c483d9ffbdfb6cd4e8150adf3f61a0606a32e@1",
+        "$entry": "create",
+        "$i": {
+          "owner": {
+            "$stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+            "invoice": {
+              "network": "TRX-NILE",
+              "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+              "amount": "2500000",
+              "expires": 1802500000000
+            },
+            "tenant": {
+              "id": "7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e",
+              "version": 3,
+              "maxFee": "0",
+              "invoiceFee": {
+                "service": {
+                  "bps": 100,
+                  "min": "250000",
+                  "flat": "0"
+                },
+                "deposit": {
+                  "bps": 50,
+                  "min": "100000",
+                  "flat": "0"
+                }
+              }
+            }
+          }
+        },
+        "$o": {
+          "wallet": {
+            "$stream": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+          },
+          "tenant": {
+            "$stream": "5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c"
+          }
+        },
+        "$expire": 1800000180000,
+        "$r": {
+          "tenant": "7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e"
+        }
+      },
+      "json": "{\"$namespace\":\"varnir\",\"$contract\":\"6957783681f591c5c85421bc778c483d9ffbdfb6cd4e8150adf3f61a0606a32e@1\",\"$entry\":\"create\",\"$i\":{\"owner\":{\"$stream\":\"3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256\",\"invoice\":{\"network\":\"TRX-NILE\",\"token\":\"9b28202c90af764ffa36279857a6d7cd928bb06c\",\"amount\":\"2500000\",\"expires\":1802500000000},\"tenant\":{\"id\":\"7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e\",\"version\":3,\"maxFee\":\"0\",\"invoiceFee\":{\"service\":{\"bps\":100,\"min\":\"250000\",\"flat\":\"0\"},\"deposit\":{\"bps\":50,\"min\":\"100000\",\"flat\":\"0\"}}}}},\"$o\":{\"wallet\":{\"$stream\":\"9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1\"},\"tenant\":{\"$stream\":\"5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c\"}},\"$expire\":1800000180000,\"$r\":{\"tenant\":\"7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e\"}}"
+    },
+    {
+      "name": "member-signed-no-deposit-fee",
+      "input": {
+        "contract": "6957783681f591c5c85421bc778c483d9ffbdfb6cd4e8150adf3f61a0606a32e",
+        "creator": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+        "wallet": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1",
+        "network": "TRX-NILE",
+        "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+        "amount": "2500000",
+        "expires": 1802500000000,
+        "namespace": "varnir",
+        "tenant": {
+          "id": "7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e",
+          "version": 3,
+          "shardId": "5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c",
+          "fees": {
+            "service": {
+              "bps": 100,
+              "min": "250000",
+              "flat": "0"
+            },
+            "deposit": null
+          },
+          "memberSigned": true
+        }
+      },
+      "expireAt": 1800000180000,
+      "expected": {
+        "$namespace": "varnir",
+        "$contract": "6957783681f591c5c85421bc778c483d9ffbdfb6cd4e8150adf3f61a0606a32e@1",
+        "$entry": "create",
+        "$i": {
+          "owner": {
+            "$stream": "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256",
+            "invoice": {
+              "network": "TRX-NILE",
+              "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+              "amount": "2500000",
+              "expires": 1802500000000
+            },
+            "tenant": {
+              "id": "7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e",
+              "version": 3,
+              "maxFee": "0",
+              "invoiceFee": {
+                "service": {
+                  "bps": 100,
+                  "min": "250000",
+                  "flat": "0"
+                },
+                "deposit": null
+              }
+            }
+          }
+        },
+        "$o": {
+          "wallet": {
+            "$stream": "9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1"
+          },
+          "tenant": {
+            "$stream": "5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c"
+          }
+        },
+        "$expire": 1800000180000,
+        "$r": {
+          "tenant": "7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e"
+        }
+      },
+      "json": "{\"$namespace\":\"varnir\",\"$contract\":\"6957783681f591c5c85421bc778c483d9ffbdfb6cd4e8150adf3f61a0606a32e@1\",\"$entry\":\"create\",\"$i\":{\"owner\":{\"$stream\":\"3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256\",\"invoice\":{\"network\":\"TRX-NILE\",\"token\":\"9b28202c90af764ffa36279857a6d7cd928bb06c\",\"amount\":\"2500000\",\"expires\":1802500000000},\"tenant\":{\"id\":\"7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e\",\"version\":3,\"maxFee\":\"0\",\"invoiceFee\":{\"service\":{\"bps\":100,\"min\":\"250000\",\"flat\":\"0\"},\"deposit\":null}}}},\"$o\":{\"wallet\":{\"$stream\":\"9a1d4c0f7b23e8d6a5c4b3920e1f8d7c6b5a49382716f0e9d8c7b6a5948372f1\"},\"tenant\":{\"$stream\":\"5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c\"}},\"$expire\":1800000180000,\"$r\":{\"tenant\":\"7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e\"}}"
+    }
+  ],
+  "depositMinimums": [
+    {
+      "name": "sep-native-below",
+      "chain": "sep",
+      "token": "#native",
+      "symbol": "ETH",
+      "decimals": 18,
+      "amountRaw": "9999999999999",
+      "ledgerCode": "SEP",
+      "label": "Ethereum Sepolia",
+      "expected": "The minimum payment on Ethereum Sepolia is 0.00001 ETH. Smaller deposits are not registered, so this invoice could never be paid. Nothing was signed."
+    },
+    {
+      "name": "sep-native-at",
+      "chain": "sep",
+      "token": "#native",
+      "symbol": "ETH",
+      "decimals": 18,
+      "amountRaw": "10000000000000",
+      "ledgerCode": "SEP",
+      "label": "Ethereum Sepolia",
+      "expected": null
+    },
+    {
+      "name": "niles-native-below",
+      "chain": "niles",
+      "token": "#native",
+      "symbol": "TRX",
+      "decimals": 6,
+      "amountRaw": "99999",
+      "ledgerCode": "TRX-NILE",
+      "label": "Tron Nile",
+      "expected": "The minimum payment on Tron Nile is 0.1 TRX. Smaller deposits are not registered, so this invoice could never be paid. Nothing was signed."
+    },
+    {
+      "name": "niles-native-at",
+      "chain": "niles",
+      "token": "#native",
+      "symbol": "TRX",
+      "decimals": 6,
+      "amountRaw": "100000",
+      "ledgerCode": "TRX-NILE",
+      "label": "Tron Nile",
+      "expected": null
+    },
+    {
+      "name": "tbnb-native-below",
+      "chain": "tbnb",
+      "token": "#native",
+      "symbol": "BNB",
+      "decimals": 18,
+      "amountRaw": "99999999999999",
+      "ledgerCode": "tBNB",
+      "label": "BNB Smart Chain Testnet",
+      "expected": "The minimum payment on BNB Smart Chain Testnet is 0.0001 BNB. Smaller deposits are not registered, so this invoice could never be paid. Nothing was signed."
+    },
+    {
+      "name": "tbnb-native-at",
+      "chain": "tbnb",
+      "token": "#native",
+      "symbol": "BNB",
+      "decimals": 18,
+      "amountRaw": "100000000000000",
+      "ledgerCode": "tBNB",
+      "label": "BNB Smart Chain Testnet",
+      "expected": null
+    },
+    {
+      "name": "base-sepolia-native-below",
+      "chain": "base-sepolia",
+      "token": "#native",
+      "symbol": "ETH",
+      "decimals": 18,
+      "amountRaw": "9999999999999",
+      "ledgerCode": "base-sepolia",
+      "label": "Base Sepolia",
+      "expected": "The minimum payment on Base Sepolia is 0.00001 ETH. Smaller deposits are not registered, so this invoice could never be paid. Nothing was signed."
+    },
+    {
+      "name": "base-sepolia-native-at",
+      "chain": "base-sepolia",
+      "token": "#native",
+      "symbol": "ETH",
+      "decimals": 18,
+      "amountRaw": "10000000000000",
+      "ledgerCode": "base-sepolia",
+      "label": "Base Sepolia",
+      "expected": null
+    },
+    {
+      "name": "polygon-amoy-native-below",
+      "chain": "polygon-amoy",
+      "token": "#native",
+      "symbol": "POL",
+      "decimals": 18,
+      "amountRaw": "9999999999999999",
+      "ledgerCode": "polygon-amoy",
+      "label": "Polygon Amoy",
+      "expected": "The minimum payment on Polygon Amoy is 0.01 POL. Smaller deposits are not registered, so this invoice could never be paid. Nothing was signed."
+    },
+    {
+      "name": "polygon-amoy-native-at",
+      "chain": "polygon-amoy",
+      "token": "#native",
+      "symbol": "POL",
+      "decimals": 18,
+      "amountRaw": "10000000000000000",
+      "ledgerCode": "polygon-amoy",
+      "label": "Polygon Amoy",
+      "expected": null
+    },
+    {
+      "name": "arb-sepolia-native-below",
+      "chain": "arb-sepolia",
+      "token": "#native",
+      "symbol": "ETH",
+      "decimals": 18,
+      "amountRaw": "9999999999999",
+      "ledgerCode": "arb-sepolia",
+      "label": "Arbitrum Sepolia",
+      "expected": "The minimum payment on Arbitrum Sepolia is 0.00001 ETH. Smaller deposits are not registered, so this invoice could never be paid. Nothing was signed."
+    },
+    {
+      "name": "arb-sepolia-native-at",
+      "chain": "arb-sepolia",
+      "token": "#native",
+      "symbol": "ETH",
+      "decimals": 18,
+      "amountRaw": "10000000000000",
+      "ledgerCode": "arb-sepolia",
+      "label": "Arbitrum Sepolia",
+      "expected": null
+    },
+    {
+      "name": "btc-testnet4-native-not-gated",
+      "chain": "btc-testnet4",
+      "token": "#native",
+      "symbol": "BTC",
+      "decimals": 8,
+      "amountRaw": "1",
+      "ledgerCode": "btc-testnet4",
+      "label": "Bitcoin Testnet4",
+      "expected": null
+    },
+    {
+      "name": "btc-signet-native-not-gated",
+      "chain": "btc-signet",
+      "token": "#native",
+      "symbol": "BTC",
+      "decimals": 8,
+      "amountRaw": "1",
+      "ledgerCode": "btc-signet",
+      "label": "Bitcoin Signet",
+      "expected": null
+    },
+    {
+      "name": "nile-usdt-below",
+      "chain": "niles",
+      "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+      "symbol": "USDT",
+      "decimals": 6,
+      "amountRaw": "999999",
+      "ledgerCode": "TRX-NILE",
+      "label": "Tron Nile",
+      "expected": "The minimum payment on Tron Nile is 1 USDT. Smaller deposits are not registered, so this invoice could never be paid. Nothing was signed."
+    },
+    {
+      "name": "nile-usdt-at",
+      "chain": "niles",
+      "token": "9b28202c90af764ffa36279857a6d7cd928bb06c",
+      "symbol": "USDT",
+      "decimals": 6,
+      "amountRaw": "1000000",
+      "ledgerCode": "TRX-NILE",
+      "label": "Tron Nile",
+      "expected": null
+    },
+    {
+      "name": "tbnb-usdt-18-decimals-below",
+      "chain": "tbnb",
+      "token": "4ea636f3ba863577dcced852b749f618951f2cca",
+      "symbol": "USDT",
+      "decimals": 18,
+      "amountRaw": "999999999999999999",
+      "ledgerCode": "tBNB",
+      "label": "BNB Smart Chain Testnet",
+      "expected": "The minimum payment on BNB Smart Chain Testnet is 1 USDT. Smaller deposits are not registered, so this invoice could never be paid. Nothing was signed."
+    },
+    {
+      "name": "usdc-lower-case-symbol-below",
+      "chain": "sep",
+      "token": "1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "symbol": "usdc",
+      "decimals": 6,
+      "amountRaw": "1",
+      "ledgerCode": "SEP",
+      "label": "Ethereum Sepolia",
+      "expected": "The minimum payment on Ethereum Sepolia is 1 usdc. Smaller deposits are not registered, so this invoice could never be paid. Nothing was signed."
+    },
+    {
+      "name": "vusdc-below",
+      "chain": "niles",
+      "token": "1111111111111111111111111111111111111111",
+      "symbol": "VUSDC",
+      "decimals": 6,
+      "amountRaw": "1",
+      "ledgerCode": "TRX-NILE",
+      "label": "Tron Nile",
+      "expected": "The minimum payment on Tron Nile is 1 VUSDC. Smaller deposits are not registered, so this invoice could never be paid. Nothing was signed."
+    },
+    {
+      "name": "tether-symbol-below",
+      "chain": "niles",
+      "token": "2222222222222222222222222222222222222222",
+      "symbol": "Tether",
+      "decimals": 6,
+      "amountRaw": "1",
+      "ledgerCode": "TRX-NILE",
+      "label": "Tron Nile",
+      "expected": "The minimum payment on Tron Nile is 1 Tether. Smaller deposits are not registered, so this invoice could never be paid. Nothing was signed."
+    },
+    {
+      "name": "unpriced-token-not-gated",
+      "chain": "niles",
+      "token": "3333333333333333333333333333333333333333",
+      "symbol": "ZZZ",
+      "decimals": 6,
+      "amountRaw": "1",
+      "ledgerCode": "TRX-NILE",
+      "label": "Tron Nile",
+      "expected": null
+    },
+    {
+      "name": "stablecoin-zero-decimals-at",
+      "chain": "niles",
+      "token": "4444444444444444444444444444444444444444",
+      "symbol": "USDT",
+      "decimals": 0,
+      "amountRaw": "1",
+      "ledgerCode": "TRX-NILE",
+      "label": "Tron Nile",
+      "expected": null
+    }
+  ]
+}

@@ -1,0 +1,379 @@
+{
+  "$comment": "Generated from @varnir/chain-client by generate-readback.ts - do not hand-edit. Pins how a send reads back the streams its transaction created (read-after-write).",
+  "maxReadsPerStream": 6,
+  "cases": [
+    {
+      "name": "held-visible-at-once",
+      "created": [
+        "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+      ],
+      "answers": {
+        "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp": [
+          {
+            "kind": "doc",
+            "body": {
+              "requiresTreasury": true,
+              "umid": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+              "request": {
+                "network": "TRX-NILE",
+                "token": "#native",
+                "amount": "1500000",
+                "to": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+              },
+              "approved": null,
+              "expiresAt": "2999-01-01T00:00:00Z"
+            }
+          }
+        ]
+      },
+      "gateways": 2,
+      "umid": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "expected": {
+        "outcome": "held",
+        "proposalId": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+        "reads": {
+          "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp": 1
+        },
+        "readGateways": {
+          "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "held-behind-two-lagging-reads",
+      "created": [
+        "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+      ],
+      "answers": {
+        "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp": [
+          {
+            "kind": "notFound"
+          },
+          {
+            "kind": "notFound"
+          },
+          {
+            "kind": "doc",
+            "body": {
+              "requiresTreasury": true,
+              "umid": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+              "request": {
+                "network": "TRX-NILE",
+                "token": "#native",
+                "amount": "1500000",
+                "to": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+              },
+              "approved": null,
+              "expiresAt": "2999-01-01T00:00:00Z"
+            }
+          }
+        ]
+      },
+      "gateways": 2,
+      "umid": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "expected": {
+        "outcome": "held",
+        "proposalId": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+        "reads": {
+          "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp": 3
+        },
+        "readGateways": {
+          "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "never-visible",
+      "created": [
+        "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+      ],
+      "answers": {
+        "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp": [
+          {
+            "kind": "notFound"
+          }
+        ]
+      },
+      "gateways": 2,
+      "umid": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "expected": {
+        "outcome": "OUTCOME_UNKNOWN",
+        "committedUmid": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+        "reads": {
+          "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp": 6
+        },
+        "readGateways": {
+          "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "several-streams-second-lags",
+      "created": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "answers": {
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": [
+          {
+            "kind": "doc",
+            "body": {
+              "_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          }
+        ],
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": [
+          {
+            "kind": "notFound"
+          },
+          {
+            "kind": "notFound"
+          },
+          {
+            "kind": "doc",
+            "body": {
+              "_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          }
+        ]
+      },
+      "gateways": 2,
+      "umid": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "expected": {
+        "outcome": "settled",
+        "reads": {
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": 1,
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": 3
+        },
+        "readGateways": {
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": [
+            0
+          ],
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "several-streams-second-never-visible",
+      "created": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "answers": {
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": [
+          {
+            "kind": "doc",
+            "body": {
+              "_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          }
+        ],
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": [
+          {
+            "kind": "notFound"
+          }
+        ]
+      },
+      "gateways": 2,
+      "umid": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "expected": {
+        "outcome": "OUTCOME_UNKNOWN",
+        "committedUmid": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+        "reads": {
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": 1,
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": 6
+        },
+        "readGateways": {
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": [
+            0
+          ],
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "stops-at-the-proposal",
+      "created": [
+        "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "answers": {
+        "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp": [
+          {
+            "kind": "doc",
+            "body": {
+              "requiresTreasury": true,
+              "umid": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+              "request": {
+                "network": "TRX-NILE",
+                "token": "#native",
+                "amount": "1500000",
+                "to": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+              },
+              "approved": null,
+              "expiresAt": "2999-01-01T00:00:00Z"
+            }
+          }
+        ],
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": [
+          {
+            "kind": "doc",
+            "body": {
+              "_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          }
+        ]
+      },
+      "gateways": 2,
+      "umid": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "expected": {
+        "outcome": "held",
+        "proposalId": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+        "reads": {
+          "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp": 1,
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": 0
+        },
+        "readGateways": {
+          "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "failover-between-reads",
+      "created": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+      ],
+      "answers": {
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": [
+          {
+            "kind": "doc",
+            "body": {
+              "_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          }
+        ],
+        "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp": [
+          {
+            "kind": "transport"
+          },
+          {
+            "kind": "notFound"
+          },
+          {
+            "kind": "transport"
+          },
+          {
+            "kind": "doc",
+            "body": {
+              "requiresTreasury": true,
+              "umid": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+              "request": {
+                "network": "TRX-NILE",
+                "token": "#native",
+                "amount": "1500000",
+                "to": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+              },
+              "approved": null,
+              "expiresAt": "2999-01-01T00:00:00Z"
+            }
+          }
+        ]
+      },
+      "gateways": 2,
+      "umid": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "expected": {
+        "outcome": "held",
+        "proposalId": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+        "reads": {
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": 1,
+          "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp": 4
+        },
+        "readGateways": {
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": [
+            0
+          ],
+          "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp": [
+            0,
+            1,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "every-gateway-down-then-visible",
+      "created": [
+        "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+      ],
+      "answers": {
+        "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp": [
+          {
+            "kind": "transport"
+          },
+          {
+            "kind": "transport"
+          },
+          {
+            "kind": "doc",
+            "body": {
+              "requiresTreasury": true,
+              "umid": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+              "request": {
+                "network": "TRX-NILE",
+                "token": "#native",
+                "amount": "1500000",
+                "to": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+              },
+              "approved": null,
+              "expiresAt": "2999-01-01T00:00:00Z"
+            }
+          }
+        ]
+      },
+      "gateways": 2,
+      "umid": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "expected": {
+        "outcome": "held",
+        "proposalId": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+        "reads": {
+          "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp": 3
+        },
+        "readGateways": {
+          "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    }
+  ]
+}

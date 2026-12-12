@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "varnir"
+version = "0.10.0"
+description = "The Varnir SDK for Python - identities, wallets, balances, payments and policy-scoped keys on Varnir."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+keywords = ["varnir", "activeledger", "ledger", "payments", "post-quantum"]
+
+# The crypto layer is NOT reimplemented here. Canonical JSON, post-quantum
+# signing and transaction building all come from Activeledger's own SDK, the
+# same way @varnir/chain-client depends on @activeledger/sdk-node. There is
+# deliberately no canonical.py, no pq.py and no native code in this package:
+# a second implementation of byte-exact signing is a second thing that can
+# disagree, and a disagreement here is a rejected payment.
+#
+# Upstream publishes to PyPI as `activeledger` (renamed from `activeledger-sdk`
+# at 1.4.0; the import package was always `activeledger`), so this is a plain
+# registry pin - no git tag, no direct reference.
+#
+# `[ec]` is upstream's classical secp256k1 extra, and it is REQUIRED here
+# rather than optional: every Varnir identity that is not post-quantum signs
+# with it. Post-quantum stays opt-in below, for the liboqs reason.
+dependencies = [
+  "activeledger[ec]>=1.4.0,<2",
+  # Deriving a public key from a private one - the one thing upstream does not
+  # offer, since its from_keys takes both halves. Upstream's [ec] extra brings
+  # `ecdsa` too, but a transitive dependency is not a contract: this package
+  # imports it directly, so it declares it directly.
+  "ecdsa>=0.19",
+]
+
+[project.optional-dependencies]
+# Post-quantum is opt-in, mirroring upstream's own choice and for their reason:
+# liboqs-python does not bundle liboqs and builds it from source on first
+# import, needing git, CMake, a C compiler AND OpenSSL headers. Making that
+# mandatory would break `pip install` for anyone missing any of the four.
+# Classical (secp256k1) identities work without this extra.
+pq = ["activeledger[ec,pq]>=1.4.0,<2"]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://varnir.site"
+Documentation = "https://docs.varnir.site/sdk/getting-started"
+Source = "https://github.com/Varnir/sdk-python"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/varnir"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
