@@ -49,7 +49,7 @@ checkout of this repository:
 pip install -e .
 ```
 
-Activeledger's SDK is on PyPI as `activeledger` (1.4.0 and later), so `pip`
+Activeledger's SDK is on PyPI as `activeledger` (1.6.0 and later), so `pip`
 fetches it from there.
 
 Post-quantum identities (Falcon-512, ML-DSA-65) need one extra:
@@ -156,6 +156,18 @@ except VarnirError as err:
 ```
 
 See [the error taxonomy](https://docs.varnir.site/sdk/core-contract#6-error-taxonomy).
+
+## When to call again: `retryable`
+
+`retryable` on an error means the same call may be made again without checking
+anything. It is true on `NODE_UNREACHABLE` from a read, or before anything was
+sent. It is false when a write was submitted and nobody answered: a node may
+have committed it, and calling again signs a new transaction, which can pay
+twice. Check your balance or the ledger first. Three writes stay `true`,
+because repeating them is safe: `onboard`, `leave_tenant`, and
+`create_invoice` with a retry token (`fixed_expire_at`). An error raised after the
+call claimed a wallet is never retryable and names it in `wallet_id`: use that
+wallet, do not claim another.
 
 ## Payout speed on `send`: `speed`
 

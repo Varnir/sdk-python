@@ -8,6 +8,7 @@ that has not happened - a bug this project shipped once already.
 
 from __future__ import annotations
 
+import json
 from typing import Any, Dict
 
 import pytest
@@ -15,6 +16,9 @@ import pytest
 from varnir import VarnirErrorCode
 from varnir.client import VarnirClient
 from varnir.errors import VarnirError
+from varnir.keys import compute_identity
+from varnir.signing import public_key_for_private_key
+from varnir.transport import LedgerRejection
 
 ID = "3518a21e0e856e212dd79ab6e381d598388794c9b76f05258845fd2f07b4d256"
 KEY = "0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d"
@@ -159,3 +163,32 @@ def test_onboard_targets_a_custom_network_via_config_override(monkeypatch):
     assert client.config is custom
     assert seen_gateways
     assert seen_gateways[0] == ["https://custom-gateway.local"]
+
+
+@pytest.mark.parametrize(
+    "errors",
+    [
+        ["Deterministic Stream Name Exists"],
+        [
+            "Deterministic Stream Name Exists",
+            f"Result not confirmed, check {'c' * 64} before sending this transaction again",
+        ],
+    ],
+)
+def test_onboard_answers_with_the_keys_own_id_when_the_name_exists(monkeypatch, errors):
+    monkeypatch.setattr("varnir.client.gateway_get", lambda *_a, **_k: {"exists": False})
+    monkeypatch.setattr(
+        "varnir.transport._request",
+        lambda *_a, **_k: json.dumps({"$summary": {"commit": 0, "errors": errors}}),
+    )
+    assert VarnirClient.onboard(KEY).identity == compute_identity(public_key_for_private_key(KEY))
+
+
+def test_onboard_raises_when_the_outcome_is_unknown(monkeypatch):
+    monkeypatch.setattr("varnir.client.gateway_get", lambda *_a, **_k: {"exists": False})
+    monkeypatch.setattr(
+        "varnir.transport._request", lambda *_a, **_k: json.dumps({"error": "Request Failed"})
+    )
+    with pytest.raises(LedgerRejection) as excinfo:
+        VarnirClient.onboard(KEY)
+    assert excinfo.value.after_transport_failure

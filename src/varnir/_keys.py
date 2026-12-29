@@ -480,6 +480,11 @@ class KeysMixin:
             ):
                 return {"umid": None, "alreadyLeft": True}
             raise
+        except VarnirError as error:
+            if error.code == VarnirErrorCode.NODE_UNREACHABLE:
+                # Leaving again after a leave that did land answers alreadyLeft.
+                error.retryable = True
+            raise
         umid = response.get("$umid")
         if not umid:
             raise VarnirError(

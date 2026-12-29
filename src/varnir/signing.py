@@ -20,13 +20,19 @@ what broke** - not the transaction builders.
 
 **What is still ours:** deriving a public key from a private one. Upstream's
 ``from_keys`` requires both halves and offers no derivation, so that stays on
-``ecdsa`` here. It carries none of the hazards the signing path does - no
-nonce, no malleability, no encoding choice - which is exactly why it was the
-part that was safe to keep.
+``ecdsa`` here. It has none of the signing path's correctness hazards - no
+nonce, no malleability, no encoding choice - which is why it was the part we
+kept. It is not free of timing hazards: ``ecdsa`` is not constant-time, and
+PYSEC-2026-1325 (timing leakage, no fix planned upstream, which treats side
+channels as out of scope) covers key generation as well as signing. Each
+classical signature runs this derivation once, so a process that signs or
+derives where an attacker can time many operations is exposed. The signature
+itself is upstream's, on ``cryptography`` (OpenSSL) since 1.6.0, and
+post-quantum keys do not go through ``ecdsa``.
 
-``ecdsa`` rather than ``coincurve`` deliberately, and upstream chose it for the
-same two reasons: it is pure Python with no native build, and coincurve is
-libsecp256k1, which REJECTS the high-S signatures the ledger produces freely.
+``ecdsa`` rather than ``coincurve`` deliberately: it is pure Python with no
+native build, and coincurve is libsecp256k1, which REJECTS the high-S
+signatures the ledger produces freely.
 
 **The message is the canonical JSON bytes, and nothing else.** No hash prefix,
 no length prefix, no domain separator. A signature over bytes that differ by
@@ -65,7 +71,7 @@ def _prefixed(key: str) -> str:
 def _classical_pair(public_key: str, private_key: Optional[str] = None):
     """Upstream's secp256k1 key pair. Imported lazily, like the PQ one.
 
-    ``activeledger.ec`` needs the ``ecdsa`` package, which arrives with
+    ``activeledger.ec`` needs the ``cryptography`` package, which arrives with
     upstream's own ``[ec]`` extra. Importing this module must not require it.
     """
     from activeledger.ec import Secp256k1KeyPair
@@ -92,7 +98,7 @@ def _classical_sign(message: str, private_key_hex: str) -> str:
     **Low-S normalisation.** For any valid ``(r, s)``, ``(r, n - s)`` is an
     equally valid signature over the same message - ECDSA's malleability.
     ``@noble/curves``, which the TypeScript client signs with, always returns
-    the LOWER of the two; ``python-ecdsa`` returns whichever the maths
+    the LOWER of the two; OpenSSL returns whichever the maths
     produced, and anything verifying with noble's defaults rejects the high
     form. Roughly half of all signatures already agree without it, so an
     implementation missing it **works most of the time**.

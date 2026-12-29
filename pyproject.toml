@@ -26,10 +26,10 @@ keywords = ["varnir", "activeledger", "ledger", "payments", "post-quantum"]
 # rather than optional: every Varnir identity that is not post-quantum signs
 # with it. Post-quantum stays opt-in below, for the liboqs reason.
 dependencies = [
-  "activeledger[ec]>=1.4.0,<2",
+  "activeledger[ec]>=1.6.0,<2",
   # Deriving a public key from a private one - the one thing upstream does not
-  # offer, since its from_keys takes both halves. Upstream's [ec] extra brings
-  # `ecdsa` too, but a transitive dependency is not a contract: this package
+  # offer, since its from_keys takes both halves. Upstream's [ec] extra is
+  # `cryptography` since 1.6.0 and no longer brings `ecdsa`: this package
   # imports it directly, so it declares it directly.
   "ecdsa>=0.19",
 ]
@@ -40,7 +40,7 @@ dependencies = [
 # import, needing git, CMake, a C compiler AND OpenSSL headers. Making that
 # mandatory would break `pip install` for anyone missing any of the four.
 # Classical (secp256k1) identities work without this extra.
-pq = ["activeledger[ec,pq]>=1.4.0,<2"]
+pq = ["activeledger[ec,pq]>=1.6.0,<2"]
 dev = ["pytest>=7.0"]
 
 [project.urls]

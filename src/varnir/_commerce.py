@@ -720,10 +720,16 @@ class CommerceMixin:
                 queue = [self._invoice_wallet_view(claim_wallet(), cfg, True, ctx)]
                 claimed = True
         except VarnirError as error:
-            if claimed_ids and error.wallet_id is None:
+            if fixed_expire_at is not None and error.code == VarnirErrorCode.NODE_UNREACHABLE:
+                # The retry token makes the same call safe to repeat: it finds the first
+                # call's invoice, and never claims again.
+                error.retryable = True
+            if claimed_ids:
                 # This call claimed a wallet: say which, so the caller can look at it
-                # (and pass it as wallet_id).
-                error.wallet_id = claimed_ids[-1]
+                # (and pass it as wallet_id). The same call again would claim another.
+                if error.wallet_id is None:
+                    error.wallet_id = claimed_ids[-1]
+                error.retryable = False
             raise
 
     def _create_invoice_on(
@@ -2054,16 +2060,24 @@ class CommerceMixin:
                     or attempt >= self._new_wallet_invoice_retries
                     or not _WALLET_INDEX_LAG.search(error.message or "")
                 ):
+                    if error.code == VarnirErrorCode.NODE_UNREACHABLE:
+                        # It may have been created; the same call again creates a second one.
+                        error.retryable = False
+                    if created is not None:
+                        error.wallet_id = created[0].id
                     raise
                 attempt += 1
                 time.sleep(self._new_wallet_invoice_retry_delay)
 
         invoice_id, path = response.get("id"), response.get("url")
         if not invoice_id or not path:
-            raise VarnirError(
+            error = VarnirError(
                 VarnirErrorCode.CONTRACT_REJECTED,
                 "the invoice was accepted but came back without an id or URL.",
             )
+            if created is not None:
+                error.wallet_id = created[0].id
+            raise error
         return VarnirInvoice(
             id=invoice_id,
             path=path,

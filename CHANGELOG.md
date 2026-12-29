@@ -2,6 +2,67 @@
 
 ## Unreleased
 
+### Fixed: a write that nobody answered no longer says it is safe to call again (2026-12-29)
+
+`NODE_UNREACHABLE` had `retryable` true for reads and writes alike. After a write, a node may have committed it and lost the reply,
+and calling again signs a new transaction, so an app that trusted the flag could pay twice. The code is the same, but
+`retryable` is now false when a transaction, an order or a scanner invoice was sent and nobody answered. **If you retry on
+`retryable`, check your balance or the ledger before you send a write again.**
+
+- Still true: reads, failures before anything was sent, `onboard`, `leave_tenant`, and `create_invoice` with a retry token
+  (`fixed_expire_at`). Repeating those is safe.
+- An error raised after the call claimed a wallet is never retryable, and `wallet_id` names the wallet. Use it: the same call
+  again claims another. This now covers `create_scanner_invoice` with new wallets.
+- `post_order`: when none accepts and any gateway does not answer, the error is `NODE_UNREACHABLE`, `retryable` false, because that
+  gateway may have booked the order. It was `PLAN_LIMIT` or `TREASURY_GATED` if another gateway answered that.
+  - The message says that the order may be resting and to check your open orders first. The refusal of another gateway, `PLAN_LIMIT` or `TREASURY_GATED`, is its `__cause__`.
+  - Only an answer with status `ok` counts as booked. A proxy's page, or any other answer, is no answer. It counted as an accepted order.
+- `place_order`: when one gateway asks for approval and another does not answer, the same signed order is raised for approval, as when all of
+  them ask. If the proposal is refused, you get the `post_order` error, because the order may still be resting.
+- `fill_order`: when the ledger accepts the fill but returns no transaction id, the error is `OUTCOME_UNKNOWN`. It was
+  an answer with no `$umid`.
+
+### Fixed: `market_order` could fill a second order after a lost reply (2026-12-29)
+
+If a node took the fill and its reply was lost, the next node can refuse the same fill as already filled. `market_order`
+read that as someone else's fill and filled the next order too, so the buyer could pay twice. It now stops with that
+`LedgerRejection`, `after_transport_failure` set to `True`. **Check your balance or the ledger before you try again.** A clean "already
+filled" still moves on to the next order.
+
+A reply whose `commit` is not a number is an unknown outcome now. It raised `ValueError` or `TypeError`.
+
+### Fixed: answers that do not say a transaction failed are now an unknown outcome (2026-12-29)
+
+`send_to_any_node`, and every client method that sends through it, now gives a `LedgerRejection` with
+`after_transport_failure` set to true for these answers. They looked like clean refusals, so an app could send a payment twice.
+
+- `Result not confirmed, check <umid> before sending this transaction again`, which a coming Activeledger release adds as the
+  last error. Every error is read now, not only the first.
+- `Transaction Expired`: a node can answer it after an attempt that committed.
+- `Transaction Exists` and `Could not check whether <umid> was already accepted`: the same bytes were accepted before, or the
+  node could not tell.
+- No commits and no errors, or a reply with no `$summary` (an HTTP 500 `{error}`).
+
+`umid` is the transaction to look up when the answer names one, and `errors` is every error the node gave. When an
+answer is undecided, the message is the undecided error, and the code follows it. The SDK never sends the transaction again
+after such an answer. **Check the ledger before you do:** not finding the umid does not prove that nothing committed.
+
+`VarnirClient.onboard` answers with the key's own identity when the ledger says "Stream Name Exists". It raised before.
+
+### Changed: the bundled network registry (2026-12-29)
+
+`src/varnir/networks.json` is regenerated from `@varnir/network-codes`. Base Sepolia: `https://base-sepolia.drpc.org` (slow and
+rate-limited) is dropped from `publicRpcUrls`.
+
+### Changed: `activeledger` 1.6.0 or later (2026-12-26)
+
+Up from 1.4.0. Canonical JSON is stricter: an integer that would not keep its value as a JavaScript number (past 2^53,
+unless a double holds it exactly) is refused before signing. Send such a value as a string; every amount this SDK
+takes already is one.
+
+Classical (secp256k1) signing now runs on `cryptography` (prebuilt wheels, OpenSSL) instead of `ecdsa`; signatures are
+byte-identical. `ecdsa` is still installed, for deriving a public key from a private one.
+
 ### Removed (breaking): a guardian's withdraw is no longer offered (2026-12-07)
 
 `withdraw_recovery_approval` and the `social_recovery.recovery_withdraw_input` builder are removed from the public surface (port of the chain-client change). Varnir.Recovery keeps its

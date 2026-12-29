@@ -1,0 +1,59 @@
+# Publish the varnir package to PyPI when a v* tag is pushed.
+#
+# This repository is a one-way export from the Varnir monorepo: this file is
+# written by the export, and the monorepo's sync workflow pushes the tag.
+# The tag must equal "v" + the version in pyproject.toml, or nothing publishes.
+#
+# Set up once, by a person (PyPI trusted publishing, no token stored here):
+#   1. On pypi.org, project "varnir" -> Publishing -> add a GitHub publisher
+#      (or, before the first release, a pending publisher for "varnir"):
+#        Owner:             Varnir
+#        Repository name:   sdk-python
+#        Workflow name:     publish.yml
+#        Environment name:  pypi
+#   2. In this repository: Settings -> Environments -> new environment "pypi"
+#      (limited to tags v*, with required reviewers).
+#   Also: a tag ruleset on this repository restricting creation, update and
+#   deletion of v* tags to the sync account; a v* tag is the publish switch.
+name: Publish to PyPI
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: The tag matches pyproject.toml
+        run: test "v$(sed -n 's/^version *= *"\(.*\)"/\1/p' pyproject.toml | head -1)" = "$GITHUB_REF_NAME"
+      - run: python3 -m venv .venv && .venv/bin/pip install -q -e '.[dev]' && .venv/bin/pytest -q --ignore-glob='tests/test_node_read_*'
+      - run: python3 -m pip install -q build && python3 -m build --outdir dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: test-and-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

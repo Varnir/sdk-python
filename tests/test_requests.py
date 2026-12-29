@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import urllib.error
+import urllib.error
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -444,6 +445,34 @@ def test_create_scanner_invoice_new_wallets_creates_one_per_distinct_chain(clien
     assert body.endswith(',"newWallets":true}')
     assert [w.id for w in invoice.wallets] == ["W-sep", "W-niles"]
     assert invoice.url.endswith("/pay/INV1")
+
+
+def test_create_scanner_invoice_lost_after_the_wallets_were_assigned_names_the_wallet(client, sent, monkeypatch):
+    from varnir import CreateInvoiceNewWallets
+
+    _fake_claims(monkeypatch, client)
+
+    def down(*_args, **_kw):
+        raise urllib.error.URLError("connection reset")
+
+    monkeypatch.setattr("urllib.request.urlopen", down)
+    with pytest.raises(VarnirError) as excinfo:
+        client.create_scanner_invoice(new_wallets=CreateInvoiceNewWallets(chains=["niles"]), name="x", amount="1")
+    assert len(sent) == 1
+    assert excinfo.value.code is VarnirErrorCode.NODE_UNREACHABLE
+    assert excinfo.value.retryable is False
+    assert excinfo.value.wallet_id == "W-niles"
+
+
+def test_create_scanner_invoice_answered_without_an_invoice_names_the_wallet(client, monkeypatch):
+    from varnir import CreateInvoiceNewWallets
+
+    _fake_claims(monkeypatch, client)
+    monkeypatch.setattr(client, "_api_signed", lambda *_a, **_k: {})
+    with pytest.raises(VarnirError) as excinfo:
+        client.create_scanner_invoice(new_wallets=CreateInvoiceNewWallets(chains=["niles"]), name="x", amount="1")
+    assert excinfo.value.retryable is False
+    assert excinfo.value.wallet_id == "W-niles"
 
 
 def test_create_scanner_invoice_new_wallets_passes_the_key_method(client, monkeypatch):

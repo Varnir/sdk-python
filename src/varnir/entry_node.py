@@ -85,10 +85,9 @@ def send_to_stream_node(
     moves on, here to the next node in the label's order). A lock refusal is
     the one rejection retried: the identical signed bytes are sent again after
     a jittered wait, at most ``attempts`` times in all, then the refusal is
-    raised as it is. A refusal after a transport failure is never retried (the
-    earlier node may have committed it), and on a resend "Transaction Exists"
-    is marked an unknown outcome (``after_transport_failure``), never a clean
-    refusal the caller may edit and send again.
+    raised as it is. An unknown outcome (``after_transport_failure``, which
+    includes "Transaction Exists") is never retried: a node may have committed
+    it.
     """
     ordered = entry_node_order(nodes, tenant_entry_label(label))
     rand = rand or _random.random
@@ -99,10 +98,6 @@ def send_to_stream_node(
         try:
             return send_to_any_node(ordered, signed_body, **kwargs)
         except LedgerRejection as exc:
-            if attempt > 1 and "Transaction Exists" in exc.message:
-                raise LedgerRejection(
-                    exc.message, raw=exc.raw, after_transport_failure=True
-                ) from exc
             retry = (
                 not exc.after_transport_failure
                 and is_lock_refusal(exc.message)

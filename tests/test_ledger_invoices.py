@@ -1566,12 +1566,13 @@ def test_m1_a_claimed_wallet_a_node_has_not_applied_yet_is_read_again(env):
     assert inv.wallet_id == W3 and env.claimed == ["niles"] and len(env.sent) == 1
 
 
-def test_m1_a_claimed_wallet_that_stays_invisible_is_retryable_by_wallet_id_never_claimed_again(env):
+def test_m1_a_claimed_wallet_that_stays_invisible_is_not_retryable_and_names_the_wallet(env):
     env.wallets = []
     env.lag_owner[W3] = 99
     with pytest.raises(VarnirError) as e:
         env.client.create_invoice(chain="niles", name="x", amount="1", new_wallet=True)
     assert e.value.code == VarnirErrorCode.OUTCOME_UNKNOWN and e.value.wallet_id == W3
+    assert e.value.retryable is False
     assert not env.sent and env.claimed == ["niles"]
     env.lag_owner.clear()
     inv = env.client.create_invoice(wallet_id=W3, name="x", amount="1")

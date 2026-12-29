@@ -411,12 +411,12 @@ def test_a_lock_refusal_after_a_transport_failure_is_never_retried(monkeypatch):
 
 
 def test_transaction_exists_on_a_resend_is_an_unknown_outcome(monkeypatch):
-    seq = iter([LedgerRejection("IBL01 locked"), LedgerRejection("Transaction Exists")])
+    seq = iter(["IBL01 locked", "Transaction Exists"])
 
-    def fake(nodes, body, **_kw):
-        raise next(seq)
+    def fake(url, *, body, timeout):
+        return json.dumps({"$summary": {"commit": 0, "errors": [next(seq)]}})
 
-    monkeypatch.setattr("varnir.entry_node.send_to_any_node", fake)
+    monkeypatch.setattr("varnir.transport._request", fake)
     with pytest.raises(LedgerRejection) as excinfo:
         send_to_stream_node(NODES, "B", label=TENANT, sleep=lambda s: None)
     assert excinfo.value.after_transport_failure is True
@@ -575,7 +575,7 @@ def test_switch_on_the_first_refusal_is_raised_and_a_named_tenancy_is_never_retr
 
 
 def test_no_cap_fills_in_no_bound_and_a_cap_is_passed_through(monkeypatch):
-    """Cap optional (Adam 2026-11-30): no cap, no maxFee (the ledger's own limit applies); a cap goes through as
+    """Cap optional: no cap, no maxFee (the ledger's own limit applies); a cap goes through as
     maxFee; below the quote, refused before signing."""
     dear = _master(feeConfig={"version": 2, "shards": 4, "rates": {"transfer": {"bps": 500, "flat": "5"}}})
     net = Network(monkeypatch, {TENANT: dear, ID: _member_m(dear)})

@@ -386,7 +386,13 @@ class OrdersMixin:
             "$o": {"maker": {"$stream": maker, "order": signed.order, "sig": signed.sig}},
         }
         stamp_expiry(tx)
-        return self._submit(tx, sig_key=self.identity)
+        response = self._submit(tx, sig_key=self.identity)
+        if not response.get("$umid"):
+            raise VarnirError(
+                VarnirErrorCode.OUTCOME_UNKNOWN,
+                "The ledger accepted the fill but returned no transaction id to track it by.",
+            )
+        return response
 
     def match_orders(self, a: SignedOrder, b: SignedOrder) -> Dict[str, Any]:
         """Settle an auto-match: both parties rest, this client submits.
@@ -469,6 +475,7 @@ class OrdersMixin:
 
         failures: List[str] = []
         refusals: List[VarnirError] = []
+        unanswered = False
         posted = 0
         for gateway in self.config.gateways:
             try:
@@ -495,20 +502,49 @@ class OrdersMixin:
                         VarnirErrorCode.CONTRACT_REJECTED,
                         str(answer.get("error") or "order rejected"),
                     )
+                if not isinstance(answer, dict) or answer.get("status") != "ok":
+                    # Only "ok" says it is booked; anything else (a proxy's
+                    # page) says nothing.
+                    raise VarnirError(
+                        VarnirErrorCode.NODE_UNREACHABLE, "the gateway gave no readable answer"
+                    )
                 posted += 1
             except Exception as exc:  # every gateway is tried (allSettled)
                 failures.append(f"{gateway}: {_describe(exc)}")
-                if isinstance(exc, VarnirError):
+                if isinstance(exc, VarnirError) and exc.code in (
+                    VarnirErrorCode.PLAN_LIMIT,
+                    VarnirErrorCode.TREASURY_GATED,
+                    VarnirErrorCode.CONTRACT_REJECTED,
+                ):
                     refusals.append(exc)
+                else:
+                    unanswered = True
 
         if posted == 0:
-            for code in (VarnirErrorCode.PLAN_LIMIT, VarnirErrorCode.TREASURY_GATED):
-                for refusal in refusals:
-                    if refusal.code == code:
-                        raise refusal
+            if not failures:
+                raise VarnirError(VarnirErrorCode.NODE_UNREACHABLE, "no gateway to post the order to")
+            named = [
+                refusal
+                for code in (VarnirErrorCode.PLAN_LIMIT, VarnirErrorCode.TREASURY_GATED)
+                for refusal in refusals
+                if refusal.code == code
+            ]
+            # A gateway that did not answer may have booked the order, so a
+            # refusal from another is the answer only when every one refused.
+            if named and not unanswered:
+                raise named[0]
             raise VarnirError(
                 VarnirErrorCode.NODE_UNREACHABLE,
-                f"no gateway accepted the order: {'; '.join(failures)}",
+                (
+                    "the order may be resting: not every gateway answered. "
+                    "Check your open orders before placing it again. "
+                    if unanswered
+                    else "no gateway accepted the order: "
+                )
+                + "; ".join(failures),
+                cause=named[0] if named else None,
+                # One of them may have booked it; placing it again signs a second order.
+                retryable=False,
             )
 
     def _get_order_book_rows(self) -> List[Any]:
@@ -650,8 +686,10 @@ class OrdersMixin:
                 # the gateway's book can lag the on-ledger marker, and the live
                 # matcher may settle a resting maker first. Try the next best
                 # crossing maker rather than failing the whole market order. Any
-                # OTHER error is real and propagates.
-                if exc.code != VarnirErrorCode.ALREADY_SETTLED:
+                # OTHER error is real and propagates, and so does this one after
+                # a lost reply: it can be OUR fill that settled the order, and
+                # the next order would be a second payment.
+                if exc.code != VarnirErrorCode.ALREADY_SETTLED or getattr(exc, "after_transport_failure", False):
                     raise
                 saw_raced = True
                 continue
@@ -823,7 +861,10 @@ class OrdersMixin:
 
         When this client judged that no approval was needed but the gateways
         refuse the order with ``APPROVAL_REQUIRED`` (state changed between the
-        read and the post), it raises THAT signed order for approval once.
+        read and the post), it raises THAT signed order for approval once. The
+        same when one gateway asked for approval and another did not answer: the
+        proposal names the same order, so it settles once whatever that one
+        booked.
 
         NOT PINNED (the vectors stop at the reads): whether approval is needed,
         the posted / awaiting-approval results and the ``TREASURY_GATED``
@@ -837,6 +878,15 @@ class OrdersMixin:
         except VarnirError as error:
             if error.code == VarnirErrorCode.TREASURY_GATED:
                 return self._submit_order_proposal(signed)
+            refusal = error.__cause__
+            if not isinstance(refusal, VarnirError) or refusal.code != VarnirErrorCode.TREASURY_GATED:
+                raise
+            try:
+                return self._submit_order_proposal(signed)
+            except VarnirError as proposal:
+                if proposal.code == VarnirErrorCode.OUTCOME_UNKNOWN:
+                    raise
+            # A refused proposal does not settle whether the order is on a book.
             raise
         return PlacedOrder(order=signed.order, sig=signed.sig, order_hash=signed.order_hash)
 

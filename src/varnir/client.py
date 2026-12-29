@@ -1934,7 +1934,17 @@ class VarnirClient(
         )
         # 'otk', not the identity: no identity exists yet to key the signature
         # by, and it matches the `$i` key the transaction set.
-        client._submit(tx, sig_key="otk", self_sign=True)
+        try:
+            client._submit(tx, sig_key="otk", self_sign=True)
+        except VarnirError as error:
+            if error.code == VarnirErrorCode.NODE_UNREACHABLE:
+                # Onboarding the same key again returns the identity it already made.
+                error.retryable = True
+            # Onboarded between the check above and this submission ("Stream
+            # Name Exists"): the id is the key's own, whichever transaction
+            # made it.
+            if error.code != VarnirErrorCode.ALREADY_SETTLED:
+                raise
         return client
 
     def __repr__(self) -> str:

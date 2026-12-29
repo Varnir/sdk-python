@@ -67,6 +67,7 @@
         "code": "INSUFFICIENT_BALANCE",
         "afterTransportFailure": false,
         "priorUmid": null,
+        "umid": null,
         "calls": 1
       }
     },
@@ -95,6 +96,7 @@
         "code": "CONTRACT_REJECTED",
         "afterTransportFailure": true,
         "priorUmid": null,
+        "umid": null,
         "calls": 2
       }
     },
@@ -123,6 +125,37 @@
         "code": "INSUFFICIENT_BALANCE",
         "afterTransportFailure": true,
         "priorUmid": null,
+        "umid": null,
+        "calls": 2
+      }
+    },
+    {
+      "name": "empty-then-rejection",
+      "answers": [
+        {
+          "kind": "unreadable",
+          "text": ""
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$summary": {
+              "total": 4,
+              "vote": 0,
+              "commit": 0,
+              "errors": [
+                "Part-Balance to low : 0 < 1"
+              ]
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "INSUFFICIENT_BALANCE",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "umid": null,
         "calls": 2
       }
     },
@@ -151,6 +184,7 @@
         "code": "REPEAT_PAYMENT",
         "afterTransportFailure": true,
         "priorUmid": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "umid": null,
         "calls": 2
       }
     },
@@ -191,6 +225,7 @@
       "expected": {
         "outcome": "error",
         "code": "NODE_UNREACHABLE",
+        "retryable": false,
         "calls": 2
       }
     },
@@ -220,6 +255,7 @@
         "code": "INSUFFICIENT_BALANCE",
         "afterTransportFailure": true,
         "priorUmid": null,
+        "umid": null,
         "calls": 2
       }
     },
@@ -256,6 +292,1229 @@
         "code": "INSUFFICIENT_BALANCE",
         "afterTransportFailure": false,
         "priorUmid": null,
+        "umid": null,
+        "calls": 1
+      }
+    },
+    {
+      "name": "undecided-not-confirmed",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "",
+            "$summary": {
+              "total": 4,
+              "vote": 2,
+              "commit": 0,
+              "errors": [
+                "Result not confirmed, check cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc before sending this transaction again"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "CONTRACT_REJECTED",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "umid": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "message": "Result not confirmed, check cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc before sending this transaction again",
+        "errors": [
+          "Result not confirmed, check cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc before sending this transaction again"
+        ],
+        "calls": 1
+      }
+    },
+    {
+      "name": "undecided-not-confirmed-last",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "",
+            "$summary": {
+              "total": 4,
+              "vote": 2,
+              "commit": 0,
+              "errors": [
+                "Vote Failure - \"Repeat payment: identical to ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff at 2026-09-25T10:00:00.000Z. Send again with repeat:true if intended.\"",
+                "Part-Balance to low : 0 < 1",
+                "Result not confirmed, check cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc before sending this transaction again"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "CONTRACT_REJECTED",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "umid": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "message": "Result not confirmed, check cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc before sending this transaction again",
+        "errors": [
+          "Vote Failure - \"Repeat payment: identical to ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff at 2026-09-25T10:00:00.000Z. Send again with repeat:true if intended.\"",
+          "Part-Balance to low : 0 < 1",
+          "Result not confirmed, check cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc before sending this transaction again"
+        ],
+        "calls": 1
+      }
+    },
+    {
+      "name": "undecided-not-confirmed-beside-lock-refusal",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "",
+            "$summary": {
+              "total": 4,
+              "vote": 2,
+              "commit": 0,
+              "errors": [
+                "Busy Locks",
+                "Result not confirmed, check cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc before sending this transaction again"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "CONTRACT_REJECTED",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "umid": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "message": "Result not confirmed, check cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc before sending this transaction again",
+        "errors": [
+          "Busy Locks",
+          "Result not confirmed, check cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc before sending this transaction again"
+        ],
+        "calls": 1
+      }
+    },
+    {
+      "name": "undecided-not-confirmed-wins-over-exists",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "",
+            "$summary": {
+              "total": 4,
+              "vote": 2,
+              "commit": 0,
+              "errors": [
+                "Transaction Exists : aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "Result not confirmed, check cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc before sending this transaction again"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "CONTRACT_REJECTED",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "umid": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "message": "Result not confirmed, check cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc before sending this transaction again",
+        "errors": [
+          "Transaction Exists : aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "Result not confirmed, check cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc before sending this transaction again"
+        ],
+        "calls": 1
+      }
+    },
+    {
+      "name": "undecided-not-confirmed-after-non-string-error",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "",
+            "$summary": {
+              "total": 4,
+              "vote": 2,
+              "commit": 0,
+              "errors": [
+                42,
+                "Result not confirmed, check cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc before sending this transaction again"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "CONTRACT_REJECTED",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "umid": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "message": "Result not confirmed, check cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc before sending this transaction again",
+        "errors": [
+          "42",
+          "Result not confirmed, check cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc before sending this transaction again"
+        ],
+        "calls": 1
+      }
+    },
+    {
+      "name": "undecided-expired",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "",
+            "$summary": {
+              "total": 4,
+              "vote": 2,
+              "commit": 0,
+              "errors": [
+                "Transaction Expired : 1766966400000"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "CONTRACT_REJECTED",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "umid": null,
+        "message": "Transaction Expired : 1766966400000",
+        "errors": [
+          "Transaction Expired : 1766966400000"
+        ],
+        "calls": 1
+      }
+    },
+    {
+      "name": "undecided-expired-after-another-error",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "",
+            "$summary": {
+              "total": 4,
+              "vote": 2,
+              "commit": 0,
+              "errors": [
+                "Busy Locks",
+                "Transaction Expired : 1766966400000"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "CONTRACT_REJECTED",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "umid": null,
+        "message": "Transaction Expired : 1766966400000",
+        "errors": [
+          "Busy Locks",
+          "Transaction Expired : 1766966400000"
+        ],
+        "calls": 1
+      }
+    },
+    {
+      "name": "undecided-exists",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "",
+            "$summary": {
+              "total": 4,
+              "vote": 2,
+              "commit": 0,
+              "errors": [
+                "Transaction Exists : aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "CONTRACT_REJECTED",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "umid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "message": "Transaction Exists : aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "errors": [
+          "Transaction Exists : aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "calls": 1
+      }
+    },
+    {
+      "name": "undecided-exists-resent",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "",
+            "$summary": {
+              "total": 4,
+              "vote": 2,
+              "commit": 0,
+              "errors": [
+                "Transaction Exists : aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (resent as bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb)"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "CONTRACT_REJECTED",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "umid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "message": "Transaction Exists : aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (resent as bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb)",
+        "errors": [
+          "Transaction Exists : aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (resent as bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb)"
+        ],
+        "calls": 1
+      }
+    },
+    {
+      "name": "undecided-could-not-check",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "",
+            "$summary": {
+              "total": 4,
+              "vote": 2,
+              "commit": 0,
+              "errors": [
+                "Could not check whether aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa was already accepted, try again shortly"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "CONTRACT_REJECTED",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "umid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "message": "Could not check whether aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa was already accepted, try again shortly",
+        "errors": [
+          "Could not check whether aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa was already accepted, try again shortly"
+        ],
+        "calls": 1
+      }
+    },
+    {
+      "name": "undecided-no-errors",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "",
+            "$summary": {
+              "total": 4,
+              "vote": 2,
+              "commit": 0
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "CONTRACT_REJECTED",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "umid": null,
+        "message": null,
+        "errors": null,
+        "calls": 1
+      }
+    },
+    {
+      "name": "undecided-empty-errors",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "",
+            "$summary": {
+              "total": 4,
+              "vote": 2,
+              "commit": 0,
+              "errors": []
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "CONTRACT_REJECTED",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "umid": null,
+        "message": null,
+        "errors": null,
+        "calls": 1
+      }
+    },
+    {
+      "name": "undecided-errors-not-a-list",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "",
+            "$summary": {
+              "total": 4,
+              "vote": 2,
+              "commit": 0,
+              "errors": "Busy Locks"
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "CONTRACT_REJECTED",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "umid": null,
+        "message": null,
+        "errors": null,
+        "calls": 1
+      }
+    },
+    {
+      "name": "undecided-empty-summary",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$summary": {}
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "CONTRACT_REJECTED",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "umid": null,
+        "message": null,
+        "errors": null,
+        "calls": 1
+      }
+    },
+    {
+      "name": "undecided-no-summary-http-500",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "error": "Request Failed"
+          },
+          "status": 500
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "CONTRACT_REJECTED",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "umid": null,
+        "message": null,
+        "errors": null,
+        "calls": 1
+      }
+    },
+    {
+      "name": "undecided-no-summary-umid-only",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-x"
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "CONTRACT_REJECTED",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "umid": null,
+        "message": null,
+        "errors": null,
+        "calls": 1
+      }
+    },
+    {
+      "name": "undecided-null",
+      "answers": [
+        {
+          "kind": "body",
+          "body": null
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "CONTRACT_REJECTED",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "umid": null,
+        "message": null,
+        "errors": null,
+        "calls": 1
+      }
+    },
+    {
+      "name": "undecided-list",
+      "answers": [
+        {
+          "kind": "body",
+          "body": []
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "CONTRACT_REJECTED",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "umid": null,
+        "message": null,
+        "errors": null,
+        "calls": 1
+      }
+    },
+    {
+      "name": "stream-name-exists-beside-undecided",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "",
+            "$summary": {
+              "total": 4,
+              "vote": 2,
+              "commit": 0,
+              "errors": [
+                "Deterministic Stream Name Exists",
+                "Result not confirmed, check cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc before sending this transaction again"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "ALREADY_SETTLED",
+        "afterTransportFailure": true,
+        "priorUmid": null,
+        "umid": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "message": "Deterministic Stream Name Exists",
+        "errors": [
+          "Deterministic Stream Name Exists",
+          "Result not confirmed, check cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc before sending this transaction again"
+        ],
+        "calls": 1
+      }
+    },
+    {
+      "name": "stream-name-exists",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "",
+            "$summary": {
+              "total": 4,
+              "vote": 2,
+              "commit": 0,
+              "errors": [
+                "Deterministic Stream Name Exists"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "ALREADY_SETTLED",
+        "afterTransportFailure": false,
+        "priorUmid": null,
+        "umid": null,
+        "calls": 1
+      }
+    },
+    {
+      "name": "rejection-contract-expiry",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "",
+            "$summary": {
+              "total": 4,
+              "vote": 2,
+              "commit": 0,
+              "errors": [
+                "Order has expired"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "EXPIRED",
+        "afterTransportFailure": false,
+        "priorUmid": null,
+        "umid": null,
+        "calls": 1
+      }
+    },
+    {
+      "name": "rejection-quoting-an-undecided-text",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "",
+            "$summary": {
+              "total": 4,
+              "vote": 2,
+              "commit": 0,
+              "errors": [
+                "Vote Failure - \"Transaction Exists\""
+              ]
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "CONTRACT_REJECTED",
+        "afterTransportFailure": false,
+        "priorUmid": null,
+        "umid": null,
+        "calls": 1
+      }
+    }
+  ],
+  "marketOrders": [
+    {
+      "name": "lost-reply-then-already-filled",
+      "book": [
+        {
+          "order": {
+            "maker": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "give": {
+              "network": "TRX-NILE",
+              "token": "#native",
+              "amount": "300"
+            },
+            "want": {
+              "network": "SEP",
+              "token": "#native",
+              "amount": "20"
+            },
+            "expire": 9999999999999,
+            "salt": "0f",
+            "domain": {
+              "namespace": "varnir",
+              "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            }
+          },
+          "sig": "S",
+          "orderHash": "BEST",
+          "receivedAt": 1
+        },
+        {
+          "order": {
+            "maker": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "give": {
+              "network": "TRX-NILE",
+              "token": "#native",
+              "amount": "100"
+            },
+            "want": {
+              "network": "SEP",
+              "token": "#native",
+              "amount": "10"
+            },
+            "expire": 9999999999999,
+            "salt": "0f",
+            "domain": {
+              "namespace": "varnir",
+              "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            }
+          },
+          "sig": "S",
+          "orderHash": "NEXT",
+          "receivedAt": 1
+        }
+      ],
+      "give": {
+        "chain": "sep",
+        "amount": "0.000000000000000015"
+      },
+      "wantNetwork": "niles",
+      "answers": [
+        {
+          "kind": "transport"
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$summary": {
+              "total": 4,
+              "vote": 0,
+              "commit": 0,
+              "errors": [
+                "Order already filled or cancelled"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "rejection",
+        "code": "ALREADY_SETTLED",
+        "afterTransportFailure": true,
+        "message": "Order already filled or cancelled",
+        "calls": 2
+      }
+    },
+    {
+      "name": "already-filled-then-next-order",
+      "book": [
+        {
+          "order": {
+            "maker": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "give": {
+              "network": "TRX-NILE",
+              "token": "#native",
+              "amount": "300"
+            },
+            "want": {
+              "network": "SEP",
+              "token": "#native",
+              "amount": "20"
+            },
+            "expire": 9999999999999,
+            "salt": "0f",
+            "domain": {
+              "namespace": "varnir",
+              "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            }
+          },
+          "sig": "S",
+          "orderHash": "BEST",
+          "receivedAt": 1
+        },
+        {
+          "order": {
+            "maker": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "give": {
+              "network": "TRX-NILE",
+              "token": "#native",
+              "amount": "100"
+            },
+            "want": {
+              "network": "SEP",
+              "token": "#native",
+              "amount": "10"
+            },
+            "expire": 9999999999999,
+            "salt": "0f",
+            "domain": {
+              "namespace": "varnir",
+              "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            }
+          },
+          "sig": "S",
+          "orderHash": "NEXT",
+          "receivedAt": 1
+        }
+      ],
+      "give": {
+        "chain": "sep",
+        "amount": "0.000000000000000015"
+      },
+      "wantNetwork": "niles",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$summary": {
+              "total": 4,
+              "vote": 0,
+              "commit": 0,
+              "errors": [
+                "Order already filled or cancelled"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "committed",
+        "umid": "umid-ok",
+        "orderHash": "NEXT",
+        "calls": 2
+      }
+    },
+    {
+      "name": "no-node-answers",
+      "book": [
+        {
+          "order": {
+            "maker": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "give": {
+              "network": "TRX-NILE",
+              "token": "#native",
+              "amount": "300"
+            },
+            "want": {
+              "network": "SEP",
+              "token": "#native",
+              "amount": "20"
+            },
+            "expire": 9999999999999,
+            "salt": "0f",
+            "domain": {
+              "namespace": "varnir",
+              "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            }
+          },
+          "sig": "S",
+          "orderHash": "BEST",
+          "receivedAt": 1
+        },
+        {
+          "order": {
+            "maker": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "give": {
+              "network": "TRX-NILE",
+              "token": "#native",
+              "amount": "100"
+            },
+            "want": {
+              "network": "SEP",
+              "token": "#native",
+              "amount": "10"
+            },
+            "expire": 9999999999999,
+            "salt": "0f",
+            "domain": {
+              "namespace": "varnir",
+              "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            }
+          },
+          "sig": "S",
+          "orderHash": "NEXT",
+          "receivedAt": 1
+        }
+      ],
+      "give": {
+        "chain": "sep",
+        "amount": "0.000000000000000015"
+      },
+      "wantNetwork": "niles",
+      "answers": [
+        {
+          "kind": "transport"
+        },
+        {
+          "kind": "transport"
+        },
+        {
+          "kind": "transport"
+        },
+        {
+          "kind": "transport"
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "error",
+        "code": "NODE_UNREACHABLE",
+        "retryable": false,
+        "calls": 4
+      }
+    },
+    {
+      "name": "committed-without-an-id",
+      "book": [
+        {
+          "order": {
+            "maker": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "give": {
+              "network": "TRX-NILE",
+              "token": "#native",
+              "amount": "300"
+            },
+            "want": {
+              "network": "SEP",
+              "token": "#native",
+              "amount": "20"
+            },
+            "expire": 9999999999999,
+            "salt": "0f",
+            "domain": {
+              "namespace": "varnir",
+              "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            }
+          },
+          "sig": "S",
+          "orderHash": "BEST",
+          "receivedAt": 1
+        },
+        {
+          "order": {
+            "maker": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "give": {
+              "network": "TRX-NILE",
+              "token": "#native",
+              "amount": "100"
+            },
+            "want": {
+              "network": "SEP",
+              "token": "#native",
+              "amount": "10"
+            },
+            "expire": 9999999999999,
+            "salt": "0f",
+            "domain": {
+              "namespace": "varnir",
+              "contract": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            }
+          },
+          "sig": "S",
+          "orderHash": "NEXT",
+          "receivedAt": 1
+        }
+      ],
+      "give": {
+        "chain": "sep",
+        "amount": "0.000000000000000015"
+      },
+      "wantNetwork": "niles",
+      "answers": [
+        {
+          "kind": "body",
+          "body": {
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        },
+        {
+          "kind": "body",
+          "body": {
+            "$umid": "umid-ok",
+            "$summary": {
+              "total": 3,
+              "vote": 3,
+              "commit": 1
+            }
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "error",
+        "code": "OUTCOME_UNKNOWN",
+        "retryable": false,
         "calls": 1
       }
     }

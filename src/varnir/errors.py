@@ -102,8 +102,10 @@ class VarnirErrorCode(str, Enum):
 
 
 #: Only this code is safe to retry blindly - a node did not answer, another
-#: might. Everything else is either terminal or needs the caller to change
-#: something first, so retrying it unchanged just repeats the rejection.
+#: might - and only when nothing was submitted: the places that submit a write
+#: pass ``retryable=False``, because a node may have committed it. Everything
+#: else is either terminal or needs the caller to change something first, so
+#: retrying it unchanged just repeats the rejection.
 #: See core-contract section 7: a naive retry of `send()` after a throw rebuilds
 #: with a fresh expiry, producing a NEW umid - which is a DOUBLE SEND, not a
 #: retry.
@@ -124,6 +126,7 @@ class VarnirError(Exception):
         hold_id: Optional[str] = None,
         hold_until: Optional[str] = None,
         plan_limit: Optional[dict] = None,
+        retryable: Optional[bool] = None,
     ) -> None:
         super().__init__(message)
         self.code = code
@@ -132,7 +135,12 @@ class VarnirError(Exception):
         #: than for a balance or authority reason. Lets a caller tell "you are
         #: not allowed to move this much" from "you do not have this much".
         self.policy = policy
-        self.retryable = code in _BLINDLY_RETRYABLE
+        #: True only when the same call may be made again without checking
+        #: anything: ``NODE_UNREACHABLE`` from a read, or before anything was
+        #: sent. False when a submitted write got no answer: it may have
+        #: committed, and calling again signs a new transaction, which can pay
+        #: twice.
+        self.retryable = code in _BLINDLY_RETRYABLE if retryable is None else retryable
         self.__cause__ = cause
         #: Set only when ``code is REPEAT_PAYMENT``: the prior payment's umid
         #: and ISO time, as named in the refusal message. ``None`` otherwise.

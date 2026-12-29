@@ -23,12 +23,13 @@ from __future__ import annotations
 
 import http.client
 import json
+import re
 import socket
 import threading
 import time
 import urllib.error
 import urllib.request
-from typing import Any, Dict, Optional, Sequence
+from typing import Any, Dict, List, Optional, Sequence
 
 from .errors import VarnirError, VarnirErrorCode, classify_rejection_message
 
@@ -75,7 +76,13 @@ class LedgerRejection(VarnirError):
     """
 
     def __init__(
-        self, message: str, *, raw: Any = None, after_transport_failure: bool = False
+        self,
+        message: str,
+        *,
+        raw: Any = None,
+        after_transport_failure: bool = False,
+        umid: Optional[str] = None,
+        errors: Optional[Sequence[str]] = None,
     ) -> None:
         super().__init__(classify_rejection_message(message), message)
         self.raw = raw
@@ -86,8 +93,73 @@ class LedgerRejection(VarnirError):
         #: case this "rejection" is the next node refusing a duplicate or a
         #: now-stale stream position - the money may already have moved. A
         #: caller must then treat the outcome as unknown, not as a clean
-        #: refusal it can edit and retry.
+        #: refusal it can edit and retry. Also true, with no transport
+        #: failure, for an answer that does not say whether the transaction
+        #: committed: "Result not confirmed", "Transaction Expired",
+        #: "Transaction Exists", "Could not check whether ...", no commits
+        #: with no errors, or a reply with no ``$summary``.
         self.after_transport_failure = after_transport_failure
+        #: The transaction to look up, when an undecided answer names it (the
+        #: new umid when the node resent it under one). Not finding it does
+        #: not prove that nothing committed.
+        self.umid = umid
+        #: Every error the node gave, in its order. ``message`` is one of them.
+        self.errors: List[str] = list(errors) if errors else [message]
+
+
+#: The entry node's own answers that do not decide the transaction. Anchored: a
+#: contract's refusal that merely quotes one of them is still a refusal.
+_UNDECIDED = re.compile(
+    r"(Result not confirmed\b|Transaction (Expired|Exists)\b"
+    r"|Could not check whether [0-9a-f]{64} was already accepted\b)"
+)
+_NOT_CONFIRMED = re.compile(r"Result not confirmed\b")
+_STREAM_NAME_EXISTS = re.compile(r"Stream Name Exists", re.IGNORECASE)
+
+
+def _umid_named(error: str) -> Optional[str]:
+    """The umid an undecided answer names: the one the node resent the
+    transaction under when it says so."""
+    resent = re.search(r"\(resent as ([0-9a-f]{64})\)\Z", error)
+    if resent:
+        return resent.group(1)
+    named = re.search(r"[0-9a-f]{64}", error)
+    return named.group(0) if named else None
+
+
+def _rejection_of(parsed: Any, had_transport_failure: bool) -> LedgerRejection:
+    """The rejection for a node's answer in which nothing committed.
+
+    Every error is read: an undecided one is the message wherever it is in the
+    list, so ``code`` is never that of the refusal beside it (a caller would
+    act on that). The one exception is onboarding's "Stream Name Exists": that
+    name is taken whatever became of this transaction.
+    """
+    summary = parsed.get("$summary") if isinstance(parsed, dict) else None
+    listed = summary.get("errors") if isinstance(summary, dict) else None
+    errors = ["" if e is None else str(e) for e in listed] if isinstance(listed, list) else []
+    undecided = next((e for e in errors if _NOT_CONFIRMED.match(e)), None)
+    if undecided is None:
+        undecided = next((e for e in errors if _UNDECIDED.match(e)), None)
+    if undecided is not None:
+        return LedgerRejection(
+            next((e for e in errors if _STREAM_NAME_EXISTS.search(e)), undecided),
+            raw=parsed,
+            after_transport_failure=True,
+            umid=_umid_named(undecided),
+            errors=errors,
+        )
+    if errors:
+        return LedgerRejection(
+            errors[0], raw=parsed, after_transport_failure=had_transport_failure, errors=errors
+        )
+    if isinstance(summary, dict):
+        said = "the ledger answered no commits and no errors"
+    else:
+        said = f"the node answered without a result ({json.dumps(parsed)[:200]})"
+    return LedgerRejection(
+        f"{said}: the outcome is unknown", raw=parsed, after_transport_failure=True
+    )
 
 
 #: Sent on every request. urllib's own default ("Python-urllib/3.x") is refused with 403 by the testnet's edge, so
@@ -300,7 +372,8 @@ def send_to_any_node(
 
     Raises :class:`LedgerRejection` when the ledger refuses (an answer), and
     :class:`VarnirError` with ``NODE_UNREACHABLE`` when nobody answered (not an
-    answer).
+    answer), ``retryable`` false: a node may have committed it. A rejection with ``after_transport_failure`` is an unknown
+    outcome: check the ledger before sending again.
 
     This walks ``nodes`` itself rather than going through :func:`_walk`,
     because a later node's rejection must know whether an EARLIER node in this
@@ -365,36 +438,17 @@ def send_to_any_node(
         # success - the response returns once the origin node commits rather
         # than waiting for the rest - so the test is `commit > 0`, never
         # `commit == total`.
-        if not isinstance(parsed, dict):
-            # Valid JSON but not an object (a list, string, number, null): an
-            # answer we can't read an outcome from. Like the no-commit/no-error
-            # case below, refuse to guess - and stop, never replaying these
-            # bytes to the next node.
-            raise VarnirError(
-                VarnirErrorCode.CONTRACT_REJECTED,
-                f"the ledger's reply was not a JSON object: {parsed!r}",
-            )
-        summary = parsed.get("$summary") or {}
-        if not isinstance(summary, dict):
-            summary = {}
-        committed = int(summary.get("commit") or 0) > 0
-        errors = summary.get("errors") or []
-
-        if not committed and errors:
-            raise LedgerRejection(
-                str(errors[0]),
-                raw=parsed,
-                after_transport_failure=had_transport_failure,
-            )
-        if not committed:
-            # No commit and no error is not a shape the ledger is known to
-            # produce; refusing to guess is better than reporting a payment
-            # either way. This is an answer (not a transport failure), so the
-            # loop stops here too.
-            raise VarnirError(
-                VarnirErrorCode.CONTRACT_REJECTED,
-                f"the ledger neither committed nor reported an error: {summary!r}",
-            )
+        # Any other answer (nothing committed, no `$summary`, JSON that is not
+        # an object) stops the loop too: these bytes are never replayed to the
+        # next node.
+        summary = parsed.get("$summary") if isinstance(parsed, dict) else None
+        commit = summary.get("commit") if isinstance(summary, dict) else None
+        try:
+            commits = int(commit or 0)
+        except (TypeError, ValueError, OverflowError):
+            commits = 0  # not a number, so it does not say that anything committed
+        if not commits > 0:
+            raise _rejection_of(parsed, had_transport_failure)
 
         # Errors on a COMMITTED transaction are left in place for a caller
         # that wants them. They are a signal about node health, not about
@@ -405,4 +459,6 @@ def send_to_any_node(
         VarnirErrorCode.NODE_UNREACHABLE,
         f"none of the {len(nodes)} nodes answered /: {last_transport_error}",
         cause=last_transport_error,
+        # Any of them may have committed it and lost the reply.
+        retryable=not had_transport_failure,
     )
