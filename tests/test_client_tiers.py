@@ -97,6 +97,34 @@ def test_the_owner_key_cannot_be_given_an_expiry(monkeypatch, client):
     assert "owner key" in str(excinfo.value)
 
 
+@pytest.mark.parametrize("role", ["proposer", "dual", "verifier", "readonly", "offledger"])
+def test_the_owner_key_cannot_be_added_again(monkeypatch, client, role):
+    """Adding an attached key replaces it: the identity would have no owner."""
+    from varnir.keys import compute_identity
+    from varnir.signing import public_key_for_private_key
+
+    sent = []
+    monkeypatch.setattr("varnir.client.send_to_any_node", lambda *a, **k: sent.append(a))
+    signer = public_key_for_private_key(KEY)
+    # The key the identity was computed from is the owner's, and so is the
+    # key that signs the change.
+    for identity, key in (
+        (compute_identity(OWNER_KEY), OWNER_KEY),
+        ("id0", signer),
+        ("id0", signer[2:].upper()),
+    ):
+        client.identity = identity
+        for call in (
+            lambda: client.add_key(AddKeyOptions(public_key=key, role=role)),
+            lambda: client.add_key(public_key=key),
+        ):
+            with pytest.raises(VarnirError) as excinfo:
+                call()
+            assert excinfo.value.code is VarnirErrorCode.VALIDATION
+            assert "own stake-100 owner key" in str(excinfo.value)
+    assert sent == []
+
+
 def test_expiring_the_last_permanent_key_is_refused(client):
     """THE lockout invariant.
 

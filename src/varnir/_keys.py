@@ -233,6 +233,7 @@ class KeysMixin:
         if expire is not None:
             self._check_key_expire(expire, on_wire_public_key(public_key))
             add["expire"] = expire
+        self._refuse_owner_key(on_wire_public_key(public_key))
 
         payload: Dict[str, Any] = {"add": add}
         if role_input:
@@ -268,6 +269,7 @@ class KeysMixin:
         if options.expire is not None:
             self._check_key_expire(options.expire, wire_key)
             add["expire"] = options.expire
+        self._refuse_owner_key(wire_key)
 
         _validate_policy(options.policy)
 
@@ -304,6 +306,23 @@ class KeysMixin:
         if restrictions is not None:
             payload["restrictions"] = restrictions
         return payload
+
+    def _refuse_owner_key(self, wire_key: str) -> None:
+        """Adding a key that is already attached REPLACES it.
+
+        Only the owner key can sign a key change, so the key signing this one
+        is the owner's too.
+        """
+        if compute_identity(wire_key) == self.identity or (
+            self.private_key
+            and same_public_key(public_key_for_private_key(self.private_key), wire_key)
+        ):
+            raise VarnirError(
+                VarnirErrorCode.VALIDATION,
+                "add_key: that is this identity's own stake-100 owner key. Adding "
+                "it would replace it with a lesser key, and nothing could re-key "
+                "the identity again.",
+            )
 
     def _check_key_expire(self, expire: str, wire_key: str) -> None:
         """Client-side fail-fast, mirroring ``Varnir.Keys``' own check."""
