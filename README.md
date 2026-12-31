@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme-header-dark.png">
+  <img alt="Varnir" src="assets/readme-header-light.png">
+</picture>
+
 # `varnir` — the Varnir SDK for Python
 
 Identities, wallets, balances, payments and policy-scoped keys on Varnir.
